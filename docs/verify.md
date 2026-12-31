@@ -15,6 +15,7 @@ python tools/inspect_fab.py
 python mechanical/case.py
 python mechanical/magnetic.py
 python tools/pack.py
+python tools/check_kits.py
 ```
 
 Python 工具另需系统的 Cairo 运行库。校验器检查的是本次导出的 C1 快照，读取 XML 网表、板级清单、Gerber、钻孔、BOM、坐标及基础固件引脚。它会刷新报告。修改原理图或 PCB 后先在 KiCad 同步并重新导出所有相关文件，更新贴片库角度与验证基线，不能只替换 Gerber。结构件脚本读取 [board.json](../hardware/board.json)，仅在器件坐标和封装包络同步后有效。
@@ -25,7 +26,10 @@ Python 工具另需系统的 Cairo 运行库。校验器检查的是本次导出
 npm install --no-save --no-package-lock three@0.181.2 playwright@1.56.1
 npx playwright install chromium
 node mechanical/showcase.cjs
+node tools/print.cjs
 ```
+
+打印工具读取 [装配页面](assembly.html)，验证四张纸卡尺寸、十个贴装标记和 M1 坐标后输出 [A4 手册](Nod-assembly.pdf)。如只需检查已下载的套件，可直接运行 `python tools/check_kits.py`。该工具从 ZIP 重新载入实际 STL，检查几何、螺钉通道与四枚磁铁的双面限位，不能据此推断吸附力。
 
 ## 基础固件
 

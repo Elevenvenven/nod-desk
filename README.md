@@ -19,6 +19,7 @@ A button-free USB-C desk companion with a 16 × 12 amber face, a segmented RGB b
 | --- | --- |
 | [嘉立创 PCB 与贴片套件](kits/Nod-C1-JLC.zip) | 先解压外层，再分别使用里面的 Gerber ZIP、BOM 和 CPL |
 | [C1 桌面与 M1 磁吸打印套件](kits/Nod-C1-M1-print.zip) | 6 个 STL，按 PRINT.csv 中的数量和用途选择。尺寸单位为毫米 |
+| [A4 装配手册与工位纸卡](docs/Nod-assembly.pdf) | 第 2 页核贴装极性，第 3 页核实寸孔位和试挂记录，第 4 页裁切四张状态卡 |
 | [磁吸安装与首件试验](docs/magnetic.md) · [文件校验值](kits/SHA256SUMS) | 装背架用 M3 × 25，只装正面板用 M3 × 12 |
 
 <p align="center">

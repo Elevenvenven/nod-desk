@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nod · 东小杏 / C1 + M1 装配手册与工位纸卡</title>
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#183638;--teal:#12675c;--line:#b2c5c2;--muted:#405f60;--sun:#ffc044;--foam:#e8f1ee}
+*{box-sizing:border-box}
+body{margin:0;background:#dfeae7;color:var(--ink);font:3.26mm/1.54 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+article{background:white;width:210mm;height:296.92mm;position:relative;overflow:hidden;break-after:page;margin:6mm auto}
+article:last-child{break-after:auto}
+@media print{article{margin:0}}
+h1,h2,h3,p{margin:0}h1{font-size:8.4mm;line-height:1.23;letter-spacing:-.3mm}
+h2{font-size:4.8mm;line-height:1.35;letter-spacing:-.08mm}h3{font-size:3.6mm}
+small,.small{font-size:2.84mm;color:var(--muted)}
+b,strong{font-weight:700}a{color:inherit;text-decoration:none}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:14mm;width:182mm}
+header{height:10mm;top:8mm;border-bottom:.35mm solid var(--ink)}
+footer{bottom:7.3mm;padding-top:2.2mm;border-top:.25mm solid var(--line);font-size:2.78mm;color:var(--muted)}
+.brand{display:flex;gap:2mm;align-items:center}
+.mono,.kicker,.brand{font:bold 2.83mm/1.2 "DejaVu Sans",Arial,sans-serif;letter-spacing:.34mm}
+.brand b{font-size:5.1mm;letter-spacing:.15mm}.kicker{color:var(--teal)}
+i.chip{display:inline-block;background:var(--sun);border-radius:65% 33% 70% 40%;width:5mm;height:5mm;transform:rotate(-27deg)}
+.block{position:absolute;left:14mm;width:182mm}
+.title{top:23mm}.title p{margin-top:2mm;color:var(--muted)}
+.hero{top:45mm;height:83mm;display:grid;grid-template-columns:83mm 99mm;align-items:center;background:var(--foam);border-radius:3mm;overflow:hidden}
+.hero .wall{position:absolute;width:112mm;height:90.6mm;left:-13mm;top:-4mm;object-fit:cover}
+.hero .heroimg{overflow:hidden;position:relative;height:83mm}
+.hero .heroimg span{bottom:2.2mm;right:3mm;font-size:2.4mm;color:white;position:absolute}
+.hero .summary{padding:0 5mm 0 6mm}
+.hero h2{margin-bottom:3.2mm}
+li{margin:0;padding:0}ul{list-style:none;margin:0;padding:0}
+.pieces li{display:grid;grid-template-columns:8mm auto;border-top:.22mm solid var(--line);padding:1.6mm 0;font-size:3.02mm}
+.pieces b{font-family:"DejaVu Sans",sans-serif;color:var(--teal)}
+.stack{top:134mm;display:grid;grid-template-columns:97mm 85mm;align-items:center}
+.stack img{width:98mm}
+.stack h2{margin-bottom:3mm}
+.stack ol{margin:0;padding:0 0 0 5mm}
+.stack li{margin-bottom:2.7mm;padding-left:.7mm}
+.stack li::marker{color:var(--teal);font-weight:700}
+.note{border-top:.45mm solid var(--ink);padding-top:3mm}
+.warn{background:#fff3d2;border-left:1.2mm solid #dda32c;padding:2.3mm 3.6mm;line-height:1.55}
+.probe{top:45mm;display:flex;justify-content:center;position:absolute;width:100%}
+.probe img{width:162mm;height:129.6mm}
+.pcb{position:relative;width:162mm;height:129.6mm}
+.pcb mark{display:flex;align-items:center;justify-content:center;position:absolute;border-radius:50%;background:#ffcb54;border:.45mm solid #fff;width:6.4mm;height:6.4mm;transform:translate(-50%,-50%);font:bold 3mm "DejaVu Sans",sans-serif;color:#152a2c;box-shadow:0 .25mm .7mm #1237}
+.pcb svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{top:181.1mm;display:grid;grid-template-columns:1fr 1fr;gap:1.8mm 7mm}
+.legend>div{border-top:.25mm solid var(--line);padding-top:1.7mm;display:grid;grid-template-columns:7.4mm 1fr;min-height:14.85mm}
+.legend b{font:bold 3.8mm "DejaVu Sans";color:var(--teal)}
+.legend strong{font-size:3.36mm}.legend p{font-size:2.84mm;color:var(--muted)}
+.scale{width:50mm;height:2mm;position:relative}
+.scale svg{position:absolute;inset:0;width:50mm;height:2mm;overflow:visible}
+.pattern{position:absolute;top:48mm;left:10mm;width:119mm;height:99mm}
+.gauges{position:absolute;top:50mm;left:132mm;width:62mm}
+.gauges p{margin:1.1mm 0 2.2mm}
+.sections{position:absolute;top:151mm;left:14mm;width:182mm;height:47mm;background:var(--foam);padding:3.4mm 4mm}
+.layers{display:flex;align-items:center;height:32.2mm;gap:6mm}
+.layers div{width:83mm}
+.layers p{line-height:1.58;font-size:3.09mm}
+.layers svg{width:83mm;height:29mm}
+.form{top:204mm}
+.writeline{display:inline-block;height:4.7mm;vertical-align:bottom;border-bottom:.25mm solid var(--muted);width:25mm}
+.form table{border-collapse:collapse;width:100%;margin:3.8mm 0 2.4mm;font-size:3.02mm;text-align:left}
+.form td,.form th{border-bottom:.25mm solid var(--line);width:20%;padding:1.35mm 0;height:7.6mm}
+.form th{background:var(--foam)}.form tr>:first-child{padding-left:2.2mm}
+.cardgrid{position:absolute;top:46.7mm;left:24mm;display:grid;grid-template-columns:74mm 74mm;grid-template-rows:106mm 106mm;gap:9mm 14mm}
+.card{position:relative;width:74mm;height:106mm;background:white}
+.card .face{background:var(--paper);height:22mm;padding:3.1mm 3mm 1.4mm}
+.face h3{font-size:4.95mm;line-height:1.48;letter-spacing:-.08mm}
+.face .english{font:bold 2.06mm "DejaVu Sans";letter-spacing:.19mm;margin-top:1.6mm}
+.face img{width:13.3mm;position:absolute;top:3.4mm;right:2.1mm}
+.card .missing{display:inline-block;width:6.45mm;border-bottom:.37mm solid;height:5.2mm}
+.card .lower{padding:3.3mm 3.4mm}
+.card .lower p{font-size:2.85mm;color:var(--muted);margin-top:1.5mm}
+.card .blank{height:9.6mm;border-bottom:.2mm solid var(--line)}
+.card .sign{position:absolute;bottom:4.5mm;left:3.4mm;right:3.4mm;display:flex;justify-content:space-between;font-size:2.51mm;color:var(--muted)}
+.card .sub{font-size:3.3mm;font-weight:700}
+.card .lower b{font-size:2.8mm}
+.card .row{display:flex;justify-content:space-between;margin-top:2.7mm;font-size:2.72mm}
+</style>
+</head>
+<body>
+<article>
+<div class="block title"><h1>一块工牌，两种摆法</h1><p>装好磁吸背架，可以从钢制隔板取下，连同背架一起放回桌面底座。</p></div>
+<div class="block hero">
+ <div class="heroimg"><img class="wall" src="../media/Nod-M1-wall.png" alt="磁吸工牌"><span>装配渲染 · 未做实物承重测试</span></div>
+ <div class="summary"><h2>磁吸版另备这些零件</h2>
+ <ul class="pieces">
+  <li><b>1+1</b><span>内压板与外壳，各打印一件绝缘韧性树脂</span></li>
+  <li><b>4×</b><span>Ø15 × 3 mm 圆片磁铁，轴向充磁，参考 N45</span></li>
+  <li><b>4×</b><span>Ø18 × 0.30 mm 防滑贴，厚度含胶层</span></li>
+  <li><b>4×</b><span>Ø13–14 mm 可压缩绝缘泡棉，按实际间隙配</span></li>
+  <li><b>4×</b><span>M3 × 25 尼龙螺钉，配对边 5.5、厚 2.4 mm 的薄螺母。单装面板改用 M3 × 12。</span></li>
+ </ul></div>
+</div>
+<div class="block stack">
+ <div><img src="../media/Nod-M1-parts.png" alt="背架分解"><p class="small">图中由右向左为工牌、内压板、磁铁、外壳与防滑贴。</p></div>
+ <div><h2>从背面封住四颗磁铁</h2><ol>
+ <li>拔掉 USB，取下短螺钉。先空装一次，确认四角支柱接触板面，插头能完全插入。</li>
+ <li>外壳圆槽向上，逐枚放入磁铁。圆片平面朝钢面，磁铁与压板间放软垫防止晃动。</li>
+ <li>支柱朝 PCB，合起两片背架。托住夹层，从正面穿长螺钉，螺母入六角槽，对角轻拧。</li>
+ <li>四个外圆面贴防滑垫。检查壳体合缝，螺钉不突出，沿线缆预留松弛量。</li>
+ </ol></div>
+</div>
+<div class="block note" style="top:225mm"><h2>先低处试挂，再决定放在哪里</h2><p style="margin:2mm 0 3.4mm">在有防坠保护的低处，用实际钢面和原线缆完成第 3 页检查。向下滑动、开裂或异响时改用桌面底座。取下时托住整机，从侧边缓慢翘起，别拽线。铝、玻璃和部分不锈钢不能直接吸附。</p>
+<div class="warn"><strong>强磁小件</strong>　装配时防夹手与碰碎。远离儿童和宠物，避免误吞。请遵循植入式医疗器械厂商对磁场的限制。不在头顶、人员上方或易造成坠落损伤的地方使用。</div></div>
+</article>
+
+<article>
+<div class="block title"><h1>贴片方向核对</h1><p>板正面朝向自己，左边是 USB-C，上边是天线。图由 C1 制造文件生成，已放大，不能用作钻孔模板。</p></div>
+<div class="probe"><div class="pcb"><img src="../media/PCB-front.png" alt="PCB 铜层和丝印"><svg viewBox="0 0 100 80" id="leaders"></svg></div></div>
+<div class="block legend">
+ <div><b>1</b><section><strong>J1 · USB-C</strong><p>插接开口朝左。确认 4 个外壳固定槽和 2 个定位孔。</p></section></div>
+ <div><b>2</b><section><strong>U3 · ESP32-S3</strong><p>天线在板上边。保留下方四层净空及 12 个散热孔。</p></section></div>
+ <div><b>3</b><section><strong>D101–D292 · 琥珀色点阵</strong><p>左上为 D101，192 个像素的 K 端朝上。D5 独立核对。</p></section></div>
+ <div><b>4</b><section><strong>MK1 · 麦克风</strong><p>顶面进声，1 脚在左下。不要封孔、喷涂或进清洗液。</p></section></div>
+ <div><b>5</b><section><strong>U9 · 光线和红外反射</strong><p>发射端朝上，1 脚在右下。上方矩形窗口保持通透。</p></section></div>
+ <div><b>6</b><section><strong>SP1 · 扬声器</strong><p>左下为正，右下为负。上方为固定片。两端均不可接地。</p></section></div>
+ <div><b>7</b><section><strong>U10 · 温湿度</strong><p>1 脚左上。中心留空，不能补加锡膏。保留面板气隙。</p></section></div>
+ <div><b>8</b><section><strong>U8 · RGB 驱动</strong><p>1 脚靠左上，中心为四开窗锡膏。右侧 U4 的 1 脚靠右下。</p></section></div>
+ <div><b>9</b><section><strong>D301–D312 · 共阳彩灯</strong><p>缺角在左下，为 4 脚正极。右上 R，左上 G，右下 B。</p></section></div>
+ <div><b>10</b><section><strong>R28 · USB 入口采样</strong><p>复核阻值 50 mΩ。左侧为 VBUS 端，右侧接负载开关。</p></section></div>
+</div>
+<div class="block warn" style="top:266mm"><strong>工艺要求</strong>　4 层，1.6 mm，正面 284 处贴装。33 个散热盘中孔需树脂塞孔、电镀盖帽并整平。<br>板左上角坐标为 (+50, −40) mm。仅解开套件外层，保留 Gerber ZIP，BOM 和 CPL 分开上传。</div>
+</article>
+
+<article>
+<div class="block title"><h1>背架实寸校对与试挂记录</h1><p>在 A4 纸上选择 100% 实际尺寸，关闭“适应页面”。先量 50 mm 标尺，再比对孔位。</p></div>
+<svg class="pattern" viewBox="0 0 119 99" xmlns="http://www.w3.org/2000/svg">
+ <g transform="translate(10 10)" stroke="#1b4140" stroke-width=".25" fill="none">
+  <rect x="0" y="0" width="100" height="80" rx="4"/>
+  <path d="M4.5 1V-7M95.5 1V-7M4.5 -5H95.5M1 4.5H-8M1 75.5H-8M-6 4.5V75.5" stroke="#599086"/>
+  <rect x="40" y="-7.4" width="20" height="4.4" fill="white" stroke="none"/>
+  <text x="50" y="-4.05" font-size="3.1" text-anchor="middle" fill="#163739" stroke="none">91 mm</text>
+  <text x="-7.05" y="40" transform="rotate(-90 -7.05 40)" font-size="3.1" text-anchor="middle" fill="#163739" stroke="none">71 mm</text>
+  <g id="holes"></g><g id="discs"></g>
+  <g font-size="3.05" text-anchor="middle" stroke="none" fill="#285e58">
+   <text x="50" y="11">上边 · 天线方向</text>
+   <text x="50" y="37.5" font-weight="bold">M1　背面观察</text>
+   <text x="50" y="42.2">100 × 80 mm　原大</text>
+   <text x="50" y="70">四角沿用 Ø3.2 mm 孔</text>
+   <text x="104.3" y="23.36" transform="rotate(-90 104.3 23.36)">USB-C</text>
+  </g><path d="M100 18V28" stroke="#e68816" stroke-width="1"/>
+ </g>
+</svg>
+<div class="gauges"><div class="kicker">CHECK &nbsp; / &nbsp; 1:1</div><div class="scale" style="margin:5mm 0 1mm"></div><b>50 mm</b>
+<p>点划环为防滑贴位置，实线圆为磁铁实际直径。四角十字为螺钉中心。</p>
+<p>背面朝向自己时，USB-C 在右。图形仅用于核对。无需给板子钻孔。</p>
+<p>磁铁在壳内受到两侧限位，成品净空间 Ø15.70 × 3.55 mm。泡棉只需填满轴向间隙。</p>
+</div>
+<div class="sections"><h3>单个磁位剖面　<span class="small">沿厚度方向示意，比例已放大</span></h3>
+<div class="layers">
+<svg viewBox="0 0 84 29" xmlns="http://www.w3.org/2000/svg">
+ <rect x="2" y="1" width="80" height="3.6" fill="#287468"/><rect x="10" y="4.6" width="64" height="1.7" fill="#287468"/>
+ <path d="M3 4.6H8V20.3H76V4.6H81V24H3Z" fill="#133536"/>
+ <rect x="11" y="6.5" width="62" height="1.9" rx=".55" fill="#f4b342"/>
+ <rect x="10" y="8.5" width="64" height="11.8" rx=".7" fill="#b0c7c9"/>
+ <rect x="5" y="24" width="74" height="1.3" fill="#597277"/><rect x="0" y="25.3" width="84" height="3" fill="#78868c"/>
+ <g font-size="2.8" text-anchor="middle"><text x="42" y="4.1" fill="white">内压板</text>
+ <text x="42" y="15.5" fill="#173336" font-weight="bold">磁铁  Ø15 × 3</text>
+ <text x="42" y="23.2" fill="white">封口 1.05</text></g>
+</svg>
+<div><p><b>上方靠近 PCB</b>　绿色支承面托住缓冲垫，圆片两面分别朝板和钢面。无需给钢面配对磁极。</p>
+<p><b>下方为钢面</b>　封口外贴 0.30 mm 防滑垫。PCB 背面到钢面约 17.05 mm。螺钉尾端须低于接触面。</p></div>
+</div></div>
+<div class="block form"><h2>用自己的钢板和线缆试挂</h2>
+<p style="margin-top:1.8mm">日期　<span class="writeline"></span>　整机质量　<span class="writeline"></span> g　钢板厚度　<span class="writeline"></span> mm　涂层　<span class="writeline"></span></p>
+<table><thead><tr><th>条件</th><th>1 min 下滑量</th><th>10 min 下滑量</th><th>1 h 下滑量</th><th>翘起 / 异响</th></tr></thead><tbody><tr><td>断电空挂</td><td></td><td></td><td></td><td></td></tr><tr><td>接入线缆</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p>复核　□ 无下滑与翘起　 □ 螺母无松动　 □ 垫片无移位　 □ 拾音与扬声器无新增杂音</p>
+<p class="small" style="margin-top:3mm">纸面记录只适用于这次样机和实际使用表面。试验必须有人看护并有防坠保护。不要把标称拉脱力当成竖直承重。</p>
+</div>
+</article>
+<article>
+<div class="block title"><h1>离线工位纸卡</h1><p>按虚线裁成 74 × 106 mm，字朝前插入后槽。薄纸可贴在非金属卡纸上，总厚建议 0.4–0.8 mm。</p></div>
+<div class="cardgrid"></div>
+<div class="block" style="top:273mm;display:flex;gap:6mm;align-items:center"><div class="scale"></div><span class="small">50 mm 校准线　·　A4，100% 实际尺寸　·　下栏用于写下离开前的调试进度</span></div>
+</article>
+<script>
+const pick=q=>document.querySelector(q);
+for(const el of document.querySelectorAll(".scale")){
+ el.innerHTML='<svg preserveAspectRatio="none" viewBox="0 0 50 2"><path d="M0 0V2M0 1H50M50 0V2" fill="none" stroke="#183638" stroke-width=".23"/></svg>';
+}
+const pages=["MOUNT","ASSEMBLY","FIT CHECK","PAPER CARDS"];
+document.querySelectorAll("article").forEach((a,i)=>{
+ a.insertAdjacentHTML("afterbegin",'<header><div class="brand"><i class="chip"></i><b>Nod</b> / C1 + M1</div><span class="kicker">0'+(i+1)+'　'+pages[i]+'</span></header>');
+ a.insertAdjacentHTML("beforeend",'<footer><b>东小杏　/　石佚　·　YI SHI</b><a href="https://github.com/Elevenvenven/nod-desk">github.com/Elevenvenven/nod-desk</a><span>0'+(i+1)+' / 04</span></footer>');
+});
+const points=[[4,23.36,3.5,13],[27.25,10.5,23,6],[39,12,33,8],[93.5,13,95,7.6],[52,5,46.5,5],[14.5,51,9,47],[4.2,65.6,6,71],[52,59.65,45,57.7],[33.2,67.8,40,73],[4.2,30.55,4.5,36.6]];
+for(const [i,[x,y,px,py]] of points.entries()){
+ pick("#leaders").innerHTML+='<path d="M'+px+' '+py+' L'+x+' '+y+'" stroke="#ffc645" stroke-width=".35"/><circle cx="'+x+'" cy="'+y+'" r=".64" fill="#ffbf2d" stroke="white" stroke-width=".22"/>';
+ pick(".pcb").insertAdjacentHTML("beforeend",'<mark style="left:'+px+'%;top:'+yval(py)+'%">'+(i+1)+'</mark>');
+}
+function yval(py){return py/80*100}
+for(const x of [4.5,95.5])for(const y of [4.5,75.5])pick("#holes").innerHTML+='<g transform="translate('+x+' '+y+')"><circle r="1.6"/><path d="M-2.6 0H2.6M0 -2.6V2.6"/></g>';
+for(const [x,y] of [[11.35,21.3],[88.65,21.3],[37,54.8],[63,54.8]])pick("#discs").innerHTML+='<g transform="translate('+x+' '+y+')"><circle r="9" stroke-dasharray=".95 .75"/><circle r="7.5" fill="#eef5f0"/><path d="M-2 0H2M0 -2V2"/></g>';
+const clock='<span class="missing"></span> : <span class="missing"></span>';
+const tags=[
+ ["去实验室了　"+clock+" 回","IN THE LAB   /   BACK AT","#ffc54d","离开前的最后一步","正在测哪块板？","上一次正常的读数"],
+ ["专注调试中","FOCUS   /   PLEASE MESSAGE FIRST","#a1e1d1","等我量完这个点","预期值与容差","下一对测点"],
+ ["开会中　"+clock+" 回","IN A MEETING   /   BACK AT","#b9d9fa","回来接着做","还没验证的假设","最小复现步骤"],
+ ["","LEAVE A NOTE","#f7d4c8","给下一位同事","板号与固件版本","不能碰的电源或探针"]
+];
+for(const [n,en,color,sub,a,b] of tags){
+ const line=n||'<span class="missing" style="width:49mm;height:5.45mm"></span>';
+ pick(".cardgrid").insertAdjacentHTML("beforeend",'<section class="card" style="--paper:'+color+'"><div class="face"><h3>'+line+'</h3><div class="english">'+en+'</div><img src="../mechanical/Xiaoxing.svg" alt="东小杏"></div><div class="lower"><div class="sub">'+sub+'</div><p>'+a+'</p><div class="blank"></div><div class="blank"></div><p>'+b+'</p><div class="blank"></div><div class="blank"></div><div class="row"><span>□ 已记录</span><span>□ 已断电</span><span>□ 已归位</span></div></div><div class="sign"><b>Nod　 /　 C1</b><span>石佚　·　YI SHI</span></div></section>');
+}
+pick(".cardgrid").insertAdjacentHTML("beforeend",'<svg style="position:absolute;top:0;left:0;overflow:visible;width:162mm;height:221mm" viewBox="0 0 162 221" stroke="#617b78" fill="none" stroke-width=".16" stroke-dasharray=".6 .7"><rect width="74" height="106"/><rect x="88" width="74" height="106"/><rect y="115" width="74" height="106"/><rect x="88" y="115" width="74" height="106"/></svg>');
+</script>
+</body></html>
