@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nod · 东小杏 / C1 + M1 装配手册与工位纸卡</title>
+<title>Nod · 东小杏 / C2 + M2 装配手册与工位纸卡</title>
 <style>
 @page{size:A4;margin:0}
 :root{--ink:#183638;--teal:#12675c;--line:#b2c5c2;--muted:#405f60;--sun:#ffc044;--foam:#e8f1ee}
@@ -86,18 +86,18 @@ li{margin:0;padding:0}ul{list-style:none;margin:0;padding:0}
 <article>
 <div class="block title"><h1>一块工牌，两种摆法</h1><p>装好磁吸背架，可以从钢制隔板取下，连同背架一起放回桌面底座。</p></div>
 <div class="block hero">
- <div class="heroimg"><img class="wall" src="../media/Nod-M1-wall.png" alt="磁吸工牌"><span>装配渲染 · 未做实物承重测试</span></div>
+ <div class="heroimg"><img class="wall" src="../media/Nod-M2-wall.png" alt="磁吸工牌"><span>装配渲染 · 未做实物承重测试</span></div>
  <div class="summary"><h2>磁吸版另备这些零件</h2>
  <ul class="pieces">
   <li><b>1+1</b><span>内压板与外壳，各打印一件绝缘韧性树脂</span></li>
   <li><b>4×</b><span>Ø15 × 3 mm 圆片磁铁，轴向充磁，参考 N45</span></li>
-  <li><b>4×</b><span>Ø18 × 0.30 mm 防滑贴，厚度含胶层</span></li>
+  <li><b>4×</b><span>Ø18 × 0.30 mm 哑光硅胶贴，厚度含胶层</span></li>
   <li><b>4×</b><span>Ø13–14 mm 可压缩绝缘泡棉，按实际间隙配</span></li>
   <li><b>4×</b><span>M3 × 25 尼龙螺钉，配对边 5.5、厚 2.4 mm 的薄螺母。单装面板改用 M3 × 12。</span></li>
  </ul></div>
 </div>
 <div class="block stack">
- <div><img src="../media/Nod-M1-parts.png" alt="背架分解"><p class="small">图中由右向左为工牌、内压板、磁铁、外壳与防滑贴。</p></div>
+ <div><img src="../media/Nod-M2-parts.png" alt="背架分解"><p class="small">图中由右向左为工牌、内压板、磁铁、外壳与防滑贴。</p></div>
  <div><h2>从背面封住四颗磁铁</h2><ol>
  <li>拔掉 USB，取下短螺钉。先空装一次，确认四角支柱接触板面，插头能完全插入。</li>
  <li>外壳圆槽向上，逐枚放入磁铁。圆片平面朝钢面，磁铁与压板间放软垫防止晃动。</li>
@@ -110,7 +110,7 @@ li{margin:0;padding:0}ul{list-style:none;margin:0;padding:0}
 </article>
 
 <article>
-<div class="block title"><h1>贴片方向核对</h1><p>板正面朝向自己，左边是 USB-C，上边是天线。图由 C1 制造文件生成，已放大，不能用作钻孔模板。</p></div>
+<div class="block title"><h1>贴片方向核对</h1><p>板正面朝向自己，左边是 USB-C，上边是天线。图由 C2 制造文件生成，已放大，不能用作钻孔模板。</p></div>
 <div class="probe"><div class="pcb"><img src="../media/PCB-front.png" alt="PCB 铜层和丝印"><svg viewBox="0 0 100 80" id="leaders"></svg></div></div>
 <div class="block legend">
  <div><b>1</b><section><strong>J1 · USB-C</strong><p>插接开口朝左。确认 4 个外壳固定槽和 2 个定位孔。</p></section></div>
@@ -124,7 +124,7 @@ li{margin:0;padding:0}ul{list-style:none;margin:0;padding:0}
  <div><b>9</b><section><strong>D301–D312 · 共阳彩灯</strong><p>缺角在左下，为 4 脚正极。右上 R，左上 G，右下 B。</p></section></div>
  <div><b>10</b><section><strong>R28 · USB 入口采样</strong><p>复核阻值 50 mΩ。左侧为 VBUS 端，右侧接负载开关。</p></section></div>
 </div>
-<div class="block warn" style="top:266mm"><strong>工艺要求</strong>　4 层，1.6 mm，正面 284 处贴装。33 个散热盘中孔需树脂塞孔、电镀盖帽并整平。<br>板左上角坐标为 (+50, −40) mm。仅解开套件外层，保留 Gerber ZIP，BOM 和 CPL 分开上传。</div>
+<div class="block warn" style="top:266mm"><strong>工艺要求</strong>　四层 3313，1.6 mm，沉金，正面 284 处。33 个散热盘中孔需树脂填孔、电镀盖铜并整平。<br>板左上角坐标为 (+50, −40) mm。仅解开套件外层，保留 Gerber ZIP，BOM 和 CPL 分开上传。</div>
 </article>
 
 <article>
@@ -139,7 +139,7 @@ li{margin:0;padding:0}ul{list-style:none;margin:0;padding:0}
   <g id="holes"></g><g id="discs"></g>
   <g font-size="3.05" text-anchor="middle" stroke="none" fill="#285e58">
    <text x="50" y="11">上边 · 天线方向</text>
-   <text x="50" y="37.5" font-weight="bold">M1　背面观察</text>
+   <text x="50" y="37.5" font-weight="bold">M2　背面观察</text>
    <text x="50" y="42.2">100 × 80 mm　原大</text>
    <text x="50" y="70">四角沿用 Ø3.2 mm 孔</text>
    <text x="104.3" y="23.36" transform="rotate(-90 104.3 23.36)">USB-C</text>
@@ -149,7 +149,7 @@ li{margin:0;padding:0}ul{list-style:none;margin:0;padding:0}
 <div class="gauges"><div class="kicker">CHECK &nbsp; / &nbsp; 1:1</div><div class="scale" style="margin:5mm 0 1mm"></div><b>50 mm</b>
 <p>点划环为防滑贴位置，实线圆为磁铁实际直径。四角十字为螺钉中心。</p>
 <p>背面朝向自己时，USB-C 在右。图形仅用于核对。无需给板子钻孔。</p>
-<p>磁铁在壳内受到两侧限位，成品净空间 Ø15.70 × 3.55 mm。泡棉只需填满轴向间隙。</p>
+<p>磁铁在壳内受到两侧限位，成品净空间 Ø15.70 × 3.55 mm。泡棉按磁铁厚度试配。</p>
 </div>
 <div class="sections"><h3>单个磁位剖面　<span class="small">沿厚度方向示意，比例已放大</span></h3>
 <div class="layers">
@@ -164,7 +164,7 @@ li{margin:0;padding:0}ul{list-style:none;margin:0;padding:0}
  <text x="42" y="23.2" fill="white">封口 1.05</text></g>
 </svg>
 <div><p><b>上方靠近 PCB</b>　绿色支承面托住缓冲垫，圆片两面分别朝板和钢面。无需给钢面配对磁极。</p>
-<p><b>下方为钢面</b>　封口外贴 0.30 mm 防滑垫。PCB 背面到钢面约 17.05 mm。螺钉尾端须低于接触面。</p></div>
+<p><b>下方为钢面</b>　封口外贴 0.30 mm 防滑垫。PCB 背面到钢面约 18.40 mm。螺钉尾端须低于接触面。</p></div>
 </div></div>
 <div class="block form"><h2>用自己的钢板和线缆试挂</h2>
 <p style="margin-top:1.8mm">日期　<span class="writeline"></span>　整机质量　<span class="writeline"></span> g　钢板厚度　<span class="writeline"></span> mm　涂层　<span class="writeline"></span></p>
@@ -178,15 +178,58 @@ li{margin:0;padding:0}ul{list-style:none;margin:0;padding:0}
 <div class="cardgrid"></div>
 <div class="block" style="top:273mm;display:flex;gap:6mm;align-items:center"><div class="scale"></div><span class="small">50 mm 校准线　·　A4，100% 实际尺寸　·　下栏用于写下离开前的调试进度</span></div>
 </article>
+<article>
+<div class="block title"><h1>背面探针图与首件验收</h1><p>图为 100 × 80 mm 板的背视图。将工牌取下，离开钢面与底座，USB-C 在右。拔线后再安放或撤掉治具。</p></div>
+<div class="block" style="top:48mm;display:flex;gap:10mm;align-items:center">
+ <div>
+ <svg width="100mm" height="80mm" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible">
+  <rect x=".09" y=".09" width="99.82" height="79.82" rx="4" fill="#f2f7f5" stroke="#193e3a" stroke-width=".18"/>
+  <g id="probes"></g>
+  <path d="M100 18V28" stroke="#e68816" stroke-width=".9"/>
+  <g font-size="2.9" text-anchor="middle" fill="#18403e">
+   <text x="45" y="17" font-weight="bold">板背　/　探针中心</text><text x="45" y="22">数字对应 TP 编号</text>
+   <text x="96" y="23.36" transform="rotate(-90 96 23.36)">USB-C</text>
+   <text x="50" y="75">100 mm</text>
+  </g>
+ </svg>
+ <div style="display:flex;align-items:center;gap:4mm;margin-top:4mm"><div class="scale"></div><span class="small">50 mm　打印比例 100%</span></div>
+ </div>
+ <div style="width:71mm">
+ <h2>25 个测点</h2>
+ <p style="margin:2mm 0">绝缘针杆外径 ≤2 mm，可伸入长度 ≥22 mm。只露出针尖。先在断电状态试对位。</p>
+ <p><b>电源</b>　TP2 入口、TP24 采样电阻后、TP3 / 8 为 3.3 V。地为 1、11、14、16。</p>
+ <p style="margin-top:2mm"><b>USB 下载</b>　先试原生 ROM。需要强制下载时用治具将橙色 21 接 11，插线进入 ROM 后释放。</p>
+ <p style="margin-top:2mm"><b>音频</b>　TP15 麦克风门控、TP13 功放使能。扬声器两端均不能直接接地。</p>
+ </div>
+</div>
+<div class="block" style="top:146mm;display:flex;gap:10mm;align-items:center;background:var(--foam);padding:5mm">
+ <svg width="61mm" height="49mm" viewBox="0 0 61 49" xmlns="http://www.w3.org/2000/svg" style="flex:none">
+  <rect x="5" y="5" width="51" height="39" fill="white" stroke="#143d35" stroke-dasharray="1 .7" stroke-width=".2"/>
+  <g font-size="3.25" text-anchor="middle" fill="#1f4744"><text x="30.5" y="20">扩散膜裁切样板</text><text x="30.5" y="26" font-weight="bold">51 × 39 mm</text><text x="30.5" y="32">仅比对尺寸</text></g>
+ </svg>
+ <div>
+  <h2>在面板正面贴乳白扩散膜</h2>
+  <p style="margin-top:2mm">选哑光高雾度自粘 PET，含胶厚 0.20 ± 0.05 mm。正面左上为原点，贴膜左上角向右 36.75 mm、向下 9.55 mm，定位及裁切误差合计不超过 0.25 毫米。</p>
+  <p style="margin-top:2mm">覆盖 192 个像素孔，留出上方光感窗。先试单点和棋盘格，确认串光与侧看效果再压实，膜上不印图文。</p>
+ </div>
+</div>
+<div class="block note" style="top:211mm">
+<h2>记录验收结果</h2>
+<p style="margin:2.5mm 0">供电　□ 无短路　□ 正反插枚举　　3V3 最低 <span class="writeline"></span> V　挂起 <span class="writeline"></span> mA</p>
+<p>灯光　□ 逐点无缺行　□ 60 cm 正面　□ 左右 30°　□ 左右 45°　　串光 <span class="writeline"></span></p>
+<p style="margin:2.5mm 0">音频　□ 上电锁麦　□ 经授权拾音且亮红灯　□ 再锁后静音　□ 装磁铁前后对比无新增杂音</p>
+<div class="warn">先裸板测试，再装背架。务必先核对板号和测点，勿拿纸样直接穿刺带电板。软件锁可以由主机解除，完全断电请拔 USB。测试记录留给实物样机填写。</div>
+</div>
+</article>
 <script>
 const pick=q=>document.querySelector(q);
 for(const el of document.querySelectorAll(".scale")){
  el.innerHTML='<svg preserveAspectRatio="none" viewBox="0 0 50 2"><path d="M0 0V2M0 1H50M50 0V2" fill="none" stroke="#183638" stroke-width=".23"/></svg>';
 }
-const pages=["MOUNT","ASSEMBLY","FIT CHECK","PAPER CARDS"];
+const pages=["MOUNT","ASSEMBLY","FIT CHECK","PAPER CARDS","PROBE MAP"];
 document.querySelectorAll("article").forEach((a,i)=>{
- a.insertAdjacentHTML("afterbegin",'<header><div class="brand"><i class="chip"></i><b>Nod</b> / C1 + M1</div><span class="kicker">0'+(i+1)+'　'+pages[i]+'</span></header>');
- a.insertAdjacentHTML("beforeend",'<footer><b>东小杏　/　石佚　·　YI SHI</b><a href="https://github.com/Elevenvenven/nod-desk">github.com/Elevenvenven/nod-desk</a><span>0'+(i+1)+' / 04</span></footer>');
+ a.insertAdjacentHTML("afterbegin",'<header><div class="brand"><i class="chip"></i><b>Nod</b> / C2 + M2</div><span class="kicker">0'+(i+1)+'　'+pages[i]+'</span></header>');
+ a.insertAdjacentHTML("beforeend",'<footer><b>东小杏　/　石佚　·　YI SHI</b><a href="https://github.com/Elevenvenven/nod-desk">github.com/Elevenvenven/nod-desk</a><span>0'+(i+1)+' / 05</span></footer>');
 });
 const points=[[4,23.36,3.5,13],[27.25,10.5,23,6],[39,12,33,8],[93.5,13,95,7.6],[52,5,46.5,5],[14.5,51,9,47],[4.2,65.6,6,71],[52,59.65,45,57.7],[33.2,67.8,40,73],[4.2,30.55,4.5,36.6]];
 for(const [i,[x,y,px,py]] of points.entries()){
@@ -195,7 +238,15 @@ for(const [i,[x,y,px,py]] of points.entries()){
 }
 function yval(py){return py/80*100}
 for(const x of [4.5,95.5])for(const y of [4.5,75.5])pick("#holes").innerHTML+='<g transform="translate('+x+' '+y+')"><circle r="1.6"/><path d="M-2.6 0H2.6M0 -2.6V2.6"/></g>';
-for(const [x,y] of [[11.35,21.3],[88.65,21.3],[37,54.8],[63,54.8]])pick("#discs").innerHTML+='<g transform="translate('+x+' '+y+')"><circle r="9" stroke-dasharray=".95 .75"/><circle r="7.5" fill="#eef5f0"/><path d="M-2 0H2M0 -2V2"/></g>';
+for(const [x,y] of [[24.5,18],[75.5,18],[11.75,55.2],[88.25,55.2]])pick("#discs").innerHTML+='<g transform="translate('+x+' '+y+')"><circle r="9" stroke-dasharray=".95 .75"/><circle r="7.5" fill="#eef5f0"/><path d="M-2 0H2M0 -2V2"/></g>';
+const probes=[[1,97,42.5],[2,87.3,31.0],[3,71,40.5],[4,67,40.5],[5,90,14],[6,85,29.4],[7,60,52],[8,56,52],[9,52,52],[10,48,52],[11,44,52],[12,74,58],[13,74,62],[14,74,66],[15,6,36.5],[16,6,41],[17,66,57],[18,66,61],[19,59,3.8],[20,55,3.8],[21,64.5,45],[24,89.8,40.9],[22,89.4,3.7],[23,85.5,3.7],[25,57,64]];
+for(const [number,x,y] of probes){
+ const ink=number===11||number===21?"#ab4206":"#166357";
+ const dy=[2,7,8,9,10,11,19,20,21,22,23,24].includes(number)?3.65:-1.9;
+ const dx=[12,13,14,17,18].includes(number)?-3.55:[15,16].includes(number)?3.55:0;
+ pick("#probes").innerHTML+='<g transform="translate('+x+' '+y+')"><circle r=".75" fill="'+ink+'"/><text text-anchor="middle" font-weight="bold" font-size="2.5" x="'+dx+'" y="'+(dx ? .85 : dy)+'" fill="'+ink+'">'+number+'</text></g>';
+}
+for(const x of [4.5,95.5])for(const y of [4.5,75.5])pick("#probes").innerHTML+='<circle cx="'+x+'" cy="'+y+'" r="1.6" stroke="#455" fill="none" stroke-width=".18"/>';
 const clock='<span class="missing"></span> : <span class="missing"></span>';
 const tags=[
  ["去实验室了　"+clock+" 回","IN THE LAB   /   BACK AT","#ffc54d","离开前的最后一步","正在测哪块板？","上一次正常的读数"],
@@ -205,7 +256,7 @@ const tags=[
 ];
 for(const [n,en,color,sub,a,b] of tags){
  const line=n||'<span class="missing" style="width:49mm;height:5.45mm"></span>';
- pick(".cardgrid").insertAdjacentHTML("beforeend",'<section class="card" style="--paper:'+color+'"><div class="face"><h3>'+line+'</h3><div class="english">'+en+'</div><img src="../mechanical/Xiaoxing.svg" alt="东小杏"></div><div class="lower"><div class="sub">'+sub+'</div><p>'+a+'</p><div class="blank"></div><div class="blank"></div><p>'+b+'</p><div class="blank"></div><div class="blank"></div><div class="row"><span>□ 已记录</span><span>□ 已断电</span><span>□ 已归位</span></div></div><div class="sign"><b>Nod　 /　 C1</b><span>石佚　·　YI SHI</span></div></section>');
+ pick(".cardgrid").insertAdjacentHTML("beforeend",'<section class="card" style="--paper:'+color+'"><div class="face"><h3>'+line+'</h3><div class="english">'+en+'</div><img src="../mechanical/Xiaoxing.svg" alt="东小杏"></div><div class="lower"><div class="sub">'+sub+'</div><p>'+a+'</p><div class="blank"></div><div class="blank"></div><p>'+b+'</p><div class="blank"></div><div class="blank"></div><div class="row"><span>□ 已记录</span><span>□ 已断电</span><span>□ 已归位</span></div></div><div class="sign"><b>Nod　 /　 C2</b><span>石佚　·　YI SHI</span></div></section>');
 }
 pick(".cardgrid").insertAdjacentHTML("beforeend",'<svg style="position:absolute;top:0;left:0;overflow:visible;width:162mm;height:221mm" viewBox="0 0 162 221" stroke="#617b78" fill="none" stroke-width=".16" stroke-dasharray=".6 .7"><rect width="74" height="106"/><rect x="88" width="74" height="106"/><rect y="115" width="74" height="106"/><rect x="88" y="115" width="74" height="106"/></svg>');
 </script>

@@ -5,7 +5,7 @@ import json
 
 root=Path(__file__).resolve().parents[1]
 b=root/"build"
-path=root/"flash/Nod-D1-B1.bin"
+path=root/"flash/Nod-D1-C2.bin"
 fw=path.read_bytes()
 app=(b/"nod.bin").read_bytes()
 info=json.loads((b/"flasher_args.json").read_text())

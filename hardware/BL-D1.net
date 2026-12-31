@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "BL-D1.kicad_sch")
-		(date "2026-12-31T17:16:05")
+		(date "2026-12-31T18:37:50")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "NOD    /    XIAOXING    /    Yi Shi    /    USB desk companion")
 				(company "BenchLoop")
-				(rev "C1")
+				(rev "C2")
 				(date)
 				(source "BL-D1.kicad_sch")
 				(comment
@@ -160,11 +160,11 @@
 		)
 		(comp
 			(ref "C3")
-			(value "10nF")
+			(value "2.2nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "LCSC") "C57112")
+					(name "LCSC") "C16033")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
@@ -181,7 +181,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C57112")
+				(value "C16033")
 			)
 			(property
 				(name "Sheetname")
@@ -316,11 +316,11 @@
 		)
 		(comp
 			(ref "C6")
-			(value "22uF")
+			(value "10uF")
 			(footprint "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder")
 			(fields
 				(field
-					(name "LCSC") "C12891")
+					(name "LCSC") "C14860")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder")
 				(field
@@ -337,7 +337,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C12891")
+				(value "C14860")
 			)
 			(property
 				(name "Sheetname")
@@ -368,11 +368,11 @@
 		)
 		(comp
 			(ref "C7")
-			(value "10uF")
+			(value "2.2uF")
 			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(fields
 				(field
-					(name "LCSC") "C15850")
+					(name "LCSC") "C364318")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
@@ -389,7 +389,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15850")
+				(value "C364318")
 			)
 			(property
 				(name "Sheetname")
@@ -784,11 +784,11 @@
 		)
 		(comp
 			(ref "C15")
-			(value "10uF")
+			(value "4.7uF")
 			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(fields
 				(field
-					(name "LCSC") "C15850")
+					(name "LCSC") "C1779")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
@@ -805,7 +805,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15850")
+				(value "C1779")
 			)
 			(property
 				(name "Sheetname")
@@ -1356,11 +1356,11 @@
 		)
 		(comp
 			(ref "C26")
-			(value "10uF")
+			(value "2.2uF")
 			(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 			(fields
 				(field
-					(name "LCSC") "C15850")
+					(name "LCSC") "C364318")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder")
 				(field
@@ -1377,7 +1377,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15850")
+				(value "C364318")
 			)
 			(property
 				(name "Sheetname")
@@ -15546,11 +15546,11 @@
 		)
 		(comp
 			(ref "U1")
-			(value "TPS22918DBVR")
+			(value "TPS22917DBVR")
 			(footprint "Package_TO_SOT_SMD:SOT-23-6")
 			(fields
 				(field
-					(name "LCSC") "C131941")
+					(name "LCSC") "C2681320")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
@@ -15562,12 +15562,12 @@
 			)
 			(libsource
 				(lib "BenchLab")
-				(part "TPS22918DBVR")
+				(part "TPS22917DBVR")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C131941")
+				(value "C2681320")
 			)
 			(property
 				(name "Sheetname")
@@ -18055,12 +18055,12 @@
 		)
 		(libpart
 			(lib "BenchLab")
-			(part "TPS22918DBVR")
+			(part "TPS22917DBVR")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "TPS22918DBVR")
+					(name "Value") "TPS22917DBVR")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
 				(field
@@ -20595,11 +20595,6 @@
 			)
 			(node
 				(ref "C28")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C3")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -23422,6 +23417,11 @@
 			(node
 				(ref "C2")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node

@@ -1,0 +1,228 @@
+{
+  "product": "Nod C2",
+  "option": "M2",
+  "disc_centres_front_xy_mm": [
+    [
+      24.5,
+      18.0
+    ],
+    [
+      75.5,
+      18.0
+    ],
+    [
+      11.75,
+      55.2
+    ],
+    [
+      88.25,
+      55.2
+    ]
+  ],
+  "bolt_centres_front_xy_mm": [
+    [
+      4.5,
+      4.5
+    ],
+    [
+      95.5,
+      4.5
+    ],
+    [
+      4.5,
+      75.5
+    ],
+    [
+      95.5,
+      75.5
+    ]
+  ],
+  "disc_nominal_mm": [
+    15.0,
+    3.0
+  ],
+  "disc_count": 4,
+  "pocket_mm": [
+    15.7,
+    3.55
+  ],
+  "roof_mm": 1.05,
+  "nut_floor_mm": 1.7,
+  "keeper_height_mm": 13.5,
+  "nut_seat_mm": 12.95,
+  "bore_mm": 3.7,
+  "pad_material": "Matte high-friction silicone with adhesive",
+  "pad_centring_tolerance_mm": 0.35,
+  "access_front_xy_mm": {
+    "TP1": [
+      3,
+      42.5
+    ],
+    "TP2": [
+      12.7,
+      31.0
+    ],
+    "TP3": [
+      29,
+      40.5
+    ],
+    "TP4": [
+      33,
+      40.5
+    ],
+    "TP5": [
+      10,
+      14
+    ],
+    "TP6": [
+      15,
+      29.4
+    ],
+    "TP7": [
+      40,
+      52
+    ],
+    "TP8": [
+      44,
+      52
+    ],
+    "TP9": [
+      48,
+      52
+    ],
+    "TP10": [
+      52,
+      52
+    ],
+    "TP11": [
+      56,
+      52
+    ],
+    "TP12": [
+      26,
+      58
+    ],
+    "TP13": [
+      26,
+      62
+    ],
+    "TP14": [
+      26,
+      66
+    ],
+    "TP15": [
+      94,
+      36.5
+    ],
+    "TP16": [
+      94,
+      41
+    ],
+    "TP17": [
+      34,
+      57
+    ],
+    "TP18": [
+      34,
+      61
+    ],
+    "TP19": [
+      41,
+      3.8
+    ],
+    "TP20": [
+      45,
+      3.8
+    ],
+    "TP21": [
+      35.5,
+      45
+    ],
+    "TP24": [
+      10.2,
+      40.9
+    ],
+    "TP22": [
+      10.6,
+      3.7
+    ],
+    "TP23": [
+      14.5,
+      3.7
+    ],
+    "TP25": [
+      43,
+      64
+    ]
+  },
+  "probe_shaft_diameter_max_mm": 2.0,
+  "probe_reach_min_mm": 22.0,
+  "probe_clearance_radial_mm": 0.65,
+  "split_mm": 11.25,
+  "anti_slip_pad_mm": [
+    18,
+    0.3
+  ],
+  "nominal_rear_depth_mm": 18.1,
+  "pcb_back_to_steel_mm": 18.4,
+  "nominal_screw_with_fascia_mm": 25.0,
+  "fastener_acceptance": {
+    "measured_plus_minus_mm": {
+      "bolt": 0.2,
+      "fascia": 0.15,
+      "pcb": 0.16,
+      "assembled_seat": 0.15,
+      "nut": 0.05,
+      "assembled_depth": 0.15
+    },
+    "min_beyond_nut_mm": 0.09,
+    "min_recess_mm": 1.29
+  },
+  "intersection_mm3": {
+    "rear_probe_clearance": 0.0,
+    "inner_outer": 0.0,
+    "inner_magnets": 0.0,
+    "outer_magnets": 0.0,
+    "outer_nuts": 0.0,
+    "shaft_frame": 0.0,
+    "electronics_frame": 0.0,
+    "outside_contact": 0.0,
+    "stand_with_back": 0.0,
+    "stand_vertical_margin": 0.0,
+    "stand_lateral_margin": 0.0,
+    "note_with_back": 0.0,
+    "note_margin": 0.0,
+    "desk_plane": 0.0,
+    "disc_insertion": 0.0,
+    "nut_insertion": 0.0
+  },
+  "nominal_clearances": {
+    "closest_magnet_to_antenna_region_mm": 15.56,
+    "closest_magnet_to_speaker_region_mm": 15.1,
+    "closest_magnet_to_inductor_region_mm": 16.09,
+    "screw_tip_recess_mm": 1.95,
+    "thread_beyond_nut_mm": 0.8,
+    "table_clearance_mm": 1.375
+  },
+  "inner": {
+    "mm": [
+      99.46,
+      79.46,
+      13.5
+    ],
+    "cm3": 7.952,
+    "triangles": 7496,
+    "watertight": true
+  },
+  "outer": {
+    "mm": [
+      99.46,
+      79.46,
+      6.85
+    ],
+    "cm3": 7.652,
+    "triangles": 6806,
+    "watertight": true
+  },
+  "limits": "Nominal geometry only. No load, slip, drop, RF, audio, heat or print testing."
+}

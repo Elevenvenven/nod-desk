@@ -10,5 +10,5 @@ idf_component_register(
          "${TINY}/class/audio/audio_device.c" "${TINY}/class/hid/hid_device.c"
          "${DWC}/dcd_dwc2.c" "${DWC}/dwc2_common.c"
     INCLUDE_DIRS "." "${TINY}"
-    PRIV_REQUIRES esp_driver_gpio esp_driver_i2s esp_driver_i2c usb esp_timer esp_hw_support nvs_flash
+    PRIV_REQUIRES esp_driver_gpio esp_driver_i2s esp_driver_i2c usb esp_timer esp_hw_support esp_pm
 )

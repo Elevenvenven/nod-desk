@@ -1,7 +1,49 @@
 {
-  "revision": "C1",
+  "revision": "C2",
   "name": "石佚  ·  YI SHI",
   "mechanical_controls": 0,
+  "screen": {
+    "width_mm": 51.0,
+    "height_mm": 39.0,
+    "top_left_mm": [
+      36.75,
+      9.55
+    ],
+    "film_including_adhesive_mm": 0.2,
+    "thickness_tolerance_mm": 0.05,
+    "max_combined_edge_error_mm": 0.25,
+    "window_mm": [
+      2.15,
+      2.2
+    ],
+    "nominal_web_mm": [
+      0.95,
+      0.9
+    ],
+    "material": "Adhesive opal diffuser PET, matte outside. No opaque printing.",
+    "sample_targets": {
+      "haze_min_percent": 90,
+      "visible_transmission_min_percent": 50,
+      "ambient_lux": [
+        300,
+        500
+      ],
+      "range_cm": 60,
+      "angles_deg": [
+        -45,
+        -30,
+        0,
+        30,
+        45
+      ],
+      "patterns": [
+        "single lit pixel",
+        "checkerboard",
+        "expression"
+      ]
+    },
+    "limits": "Aperture and coverage only. Contrast, bleed, brightness and off-axis legibility are unmeasured."
+  },
   "nominal_intersections_mm3": {
     "pcb_vs_fascia": 0.0,
     "plug_vs_fascia": 0.0,
@@ -13,6 +55,7 @@
     "plug_vs_indicators": 0.0,
     "indicators_vs_stand": 0.0,
     "fascia_vs_bar": 0.0,
+    "fascia_vs_screen": 0.0,
     "fascia_vs_indicators": 0.0,
     "pcb_vs_stand": 0.0,
     "card_vs_stand": 0.0,
@@ -32,14 +75,15 @@
   ],
   "card_tilt_deg": 12.0,
   "card_gap_mm": 1.2,
+  "card_y_mm": 20.0,
   "stand": {
     "mm": [
       80.0,
       50.0,
       13.5
     ],
-    "cm3": 31.085,
-    "triangles": 2194,
+    "cm3": 30.691,
+    "triangles": 2204,
     "watertight": true
   },
   "fascia": {
@@ -48,18 +92,18 @@
       80.0,
       7.25
     ],
-    "cm3": 14.126,
-    "triangles": 82026,
+    "cm3": 15.044,
+    "triangles": 61968,
     "watertight": true
   },
   "bar": {
     "mm": [
       61.3,
-      5.2,
+      5.13,
       4.44
     ],
-    "cm3": 0.815,
-    "triangles": 5632,
+    "cm3": 0.723,
+    "triangles": 5620,
     "watertight": true
   },
   "indicator": {

@@ -14,7 +14,7 @@ from gerbonara.utils import MM
 
 HERE=Path(__file__).resolve().parents[1]/"hardware"
 data=json.loads((HERE/"board.json").read_text(encoding="utf8"))
-assert data["rev"]=="C1" and data["name"]=="BL-D1"
+assert data["rev"]=="C2" and data["name"]=="BL-D1"
 TARGET=HERE.parent/"media"
 TARGET.mkdir(exist_ok=True)
 proof=[]
@@ -85,7 +85,7 @@ def process(folder):
 if __name__=="__main__":
     if not __debug__:raise SystemExit("Use python without -O")
     with tempfile.TemporaryDirectory() as folder:
-        with zipfile.ZipFile(HERE.parent/"manufacturing/BL-D1-C1-Gerber.zip") as z:
+        with zipfile.ZipFile(HERE.parent/"manufacturing/BL-D1-C2-Gerber.zip") as z:
             assert len(z.namelist())==14 and all(Path(f).name==f for f in z.namelist())
             z.extractall(folder)
         process(Path(folder))

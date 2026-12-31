@@ -13,7 +13,7 @@ Nod · 东小杏 is a personal hardware project by 石佚 · Yi Shi. The authore
 | Function | Original documentation |
 | --- | --- |
 | Controller | [Espressif ESP32-S3 schematic checklist](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html) |
-| Power | [TPS22918](https://www.ti.com/lit/ds/symlink/tps22918.pdf), [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf), [INA219](https://www.ti.com/lit/ds/symlink/ina219.pdf) |
+| Power | [TPS22917](https://www.ti.com/lit/ds/symlink/tps22917.pdf), [TLV62569](https://www.ti.com/lit/ds/symlink/tlv62569.pdf), [INA219](https://www.ti.com/lit/ds/symlink/ina219.pdf) |
 | Amber and RGB LEDs | [IS31FL3733](https://www.lumissil.com/assets/pdf/core/IS31FL3733_DS.pdf), [IS31FL3237](https://www.lumissil.com/assets/pdf/core/IS31FL3237_DS.pdf), [C601699 RGB package](https://jlcpcb.com/partdetail/TOGIALED-TJ_S3528UG2W9TLCCYRGBA5/C601699) |
 | Optical and climate sensing | [VCNL4040](https://www.vishay.com/docs/84274/vcnl4040.pdf), [SHT4x](https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf) |
 | Audio | [MP34DT05-A](https://www.st.com/resource/en/datasheet/mp34dt05-a.pdf), [SN74LVC1G125](https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf), [MAX98357A](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf), [FS-1540](https://jlcpcb.com/partdetail/Fuet-FS1540/C482341) |

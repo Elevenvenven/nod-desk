@@ -11,7 +11,8 @@ enum {
 typedef struct {
     stream_t mic, speaker;
     _Atomic bool mounted, suspended, playing, capturing, permit, mic_mute, spk_mute, panel_ok;
-    _Atomic bool lock_requested, lock_stored, storage_error, gate_active, download;
+    // A zero-initialized device is locked. Never persist microphone consent.
+    _Atomic bool mic_unlocked, gate_active, download;
     _Atomic int mic_gain, spk_gain, level, mode, brightness;
     _Atomic uint32_t wink, generation, mic_seq, play_seq;
     _Atomic uint16_t custom[12];
@@ -20,11 +21,21 @@ typedef struct {
 
 extern nod_t nod;
 static inline bool mic_locked(void) {
-    // A pending lock takes effect immediately. An unlock waits for NVS.
-    return nod.lock_requested || nod.lock_stored || nod.storage_error || nod.download;
+    return !nod.mic_unlocked || nod.download;
 }
 static inline bool capture_wanted(void) {
     return nod.mounted && !nod.suspended && nod.capturing && !nod.mic_mute && !mic_locked();
+}
+static inline bool playback_wanted(void) {
+    return nod.mounted && !nod.suspended && nod.playing && !nod.spk_mute && !nod.download;
+}
+// Status tells a visitor what the owner selected. The red MIC lamp has its
+// own hardware signal and must never be interpreted as a meeting detector.
+static inline int status_lamp(int mode) {
+    if (mode==FREE || mode==DONE) return GPIO_FREE;
+    if (mode==FOCUS || mode==THINK) return GPIO_BUSY;
+    if (mode==CALL) return GPIO_CALL;
+    return -1;
 }
 void usb_start(void);
 void io_start(void);

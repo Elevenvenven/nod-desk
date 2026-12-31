@@ -21,11 +21,11 @@ const files={
    if(!file)return route.fulfill({contentType:"text/html",body:'<style>body{margin:0}</style><script type="importmap">{"imports":{"three":"/three.module.js"}}</script>'});
    if(files[file])return route.fulfill({contentType:"application/javascript",path:path.join(three,files[file])});
    if(file==="PCB-front.png"||file==="PCB-back.png")return route.fulfill({path:path.join(artwork,file)});
-   if(["Nod-stand.stl","Nod-fascia.stl","Nod-bar.stl","Nod-lens.stl","Nod-M1-keeper.stl","Nod-M1-shell.stl","Xiaoxing.svg"].includes(file))return route.fulfill({path:path.join(dir,file)});
+   if(["Nod-stand.stl","Nod-fascia.stl","Nod-bar.stl","Nod-lens.stl","Nod-M2-keeper.stl","Nod-M2-shell.stl","Xiaoxing.svg"].includes(file))return route.fulfill({path:path.join(dir,file)});
    return route.abort();
  });
  await page.goto("http://render.invalid/");
- await page.evaluate(async ({parts,mount})=>{
+ await page.evaluate(async ({parts,mount,screen})=>{
    const T=await import("three"),{STLLoader}=await import("/loader.js"),{RoomEnvironment}=await import("/lights.js"),{RoundedBoxGeometry}=await import("/round.js");
    const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
    renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
@@ -61,7 +61,7 @@ const files={
    // Paint-filled reliefs are optional. Plain resin is shown separately.
    const colors=[[.36,ink.color],[.43,new T.Color(0x282127)],[.27,new T.Color(0xfa8179)],
                  [.20,new T.Color(0xffc329)],[.13,new T.Color(0x168cde)]];
-   // Colour-fill engraved labels and the screen recess in the optional trim.
+   // Colour-fill engraved labels and the grid lands in the optional trim.
    const pos=face.attributes.position, colours=[];
    for(let i=0;i<pos.count;i+=3){
       let x=0,y=0,z=0;
@@ -74,10 +74,21 @@ const files={
    face.setAttribute("color",new T.Float32BufferAttribute(colours,3));
    const cover=add(panel,face,new T.MeshStandardMaterial({vertexColors:true,roughness:.72}),0,0,7.25);
    cover.rotation.x=Math.PI;
-   // Optional 50 x 38 mm smoke film, not part of the printed STL or PCB.
-   const filmMat=mat(0x0c161b,.42,.13);
-   filmMat.color.setHex(0x121c20);
-   const film=box(62.25,29.05,7.39,50,38,.25,filmMat,.1);film.castShadow=false;
+   // Model the laminated exit plane itself. The texture illustrates the
+   // pattern on the diffuser and is not an optical simulation.
+   const {width_mm:fw,height_mm:fh,top_left_mm:[fx,fy],
+          film_including_adhesive_mm:ft,window_mm:[ww,wh]}=screen;
+   function sheet(){
+     const canvas=document.createElement("canvas");
+     canvas.width=fw*20;canvas.height=fh*20;
+     const ctx=canvas.getContext("2d");ctx.scale(20,20);
+     const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
+     return {ctx,tex};
+   }
+   const opal=mat(0xcfdbd3,.72),pigment=sheet(),lit=sheet();
+   const diffuser=new T.MeshStandardMaterial({map:pigment.tex,emissiveMap:lit.tex,emissive:0xffffff,roughness:.73});
+   const film=add(panel,new T.BoxGeometry(fw,fh,ft),[opal,opal,opal,opal,diffuser,opal],fx+fw/2,-fy-fh/2,7.25+ft/2);
+   film.castShadow=false;
    const outline=new T.Shape();
    outline.moveTo(4,0);outline.lineTo(96,0);outline.quadraticCurveTo(100,0,100,-4);
    outline.lineTo(100,-76);outline.quadraticCurveTo(100,-80,96,-80);outline.lineTo(4,-80);
@@ -103,7 +114,7 @@ const files={
      const {x,y}=parts["D"+(301+i)];
      box(x,y,.97,2.78,3.48,1.91,white,.11);
      disk(x,y,1.92,1.07,.065,cream);
-     lamps.push(box(x,y,7.166,3.71,2.87,.116,frost,.057));
+     lamps.push(box(x,y,7.124,3.44,2.60,.012,frost,.005));
    }
    // Reverse slot takes a real 74 x 106 mm paper note. Printed face is illustrative.
    const ticket=document.createElement("canvas");ticket.width=888;ticket.height=1272;
@@ -118,7 +129,7 @@ const files={
    dc.beginPath();dc.moveTo(752,42);dc.quadraticCurveTo(812,-3,838,59);dc.lineTo(808,107);dc.fill();
    dc.fillStyle="#178cde";dc.beginPath();dc.ellipse(828,94,17,31,.8,0,Math.PI*2);dc.fill();
    const map=new T.CanvasTexture(ticket); map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
-   const memo=new T.Group();scene.add(memo);memo.position.set(0,17.8,2);memo.rotation.x=-Math.PI/15;
+   const memo=new T.Group();scene.add(memo);memo.position.set(0,20,2);memo.rotation.x=-Math.PI/15;
    add(memo,new RoundedBoxGeometry(74,.52,106,2,.24),mat(0xfff4cd),0,0,53);
    const label=add(memo,new T.PlaneGeometry(74,106),new T.MeshStandardMaterial({map,roughness:.89}),0,-.28,53);label.rotation.x=Math.PI/2;
    const fasteners=new T.Group();panel.add(fasteners);
@@ -131,31 +142,34 @@ const files={
    // The two printed clamp parts use opposite print orientations.
    const mountGroup=new T.Group();panel.add(mountGroup);
    const cold=mat(0x467172,.55,.10), polymer=mat(0x254344,.64), nickel=mat(0xb1bec5,.27,.78);
-   const keeper=add(mountGroup,await new STLLoader().loadAsync("Nod-M1-keeper.stl"),cold,0,0,-1.6-mount.keeper_height_mm);
-   const shell=add(mountGroup,await new STLLoader().loadAsync("Nod-M1-shell.stl"),polymer,0,0,-1.6-mount.split_mm);
-   shell.scale.z=-1;
+   const keeper=add(mountGroup,await new STLLoader().loadAsync("Nod-M2-keeper.stl"),cold,0,0,-1.6-mount.keeper_height_mm);
+   const shell=add(mountGroup,await new STLLoader().loadAsync("Nod-M2-shell.stl"),polymer,0,0,-1.6-mount.split_mm);
+   shell.rotation.x=Math.PI;
    const cores=new T.Group(),pads=new T.Group(),nuts=new T.Group();
    mountGroup.add(cores,pads,nuts);
+   const steelZ=-1.6-mount.pcb_back_to_steel_mm;
+   const padZ=-1.6-mount.nominal_rear_depth_mm;
+   const magZ=padZ+mount.roof_mm;
    for(const [x,y] of mount.disc_centres_front_xy_mm){
-     const part=disk(x,y,-15.80,7.5,3,nickel);cores.add(part);
-     cores.add(disk(x,y,-14.02,6.75,.48,white));
-     const pad=disk(x,y,-18.50,9,.30,mat(0x182526,.85));pads.add(pad);
+     const part=disk(x,y,magZ+1.50,7.5,3,nickel);cores.add(part);
+     cores.add(disk(x,y,magZ+3.275,6.75,.55,white));
+     const pad=disk(x,y,steelZ+.15,9,.30,mat(0x182526,.85));pads.add(pad);
    }
    for(const [x,y] of mount.bolt_centres_front_xy_mm){
-     const h=add(nuts,new T.CylinderGeometry(3.167,3.167,2.4,6),steel,x,-y,-16.15);
+     const h=add(nuts,new T.CylinderGeometry(3.167,3.167,2.4,6),steel,x,-y,-1.6-mount.nut_seat_mm-1.2);
      h.rotation.x=Math.PI/2;h.rotation.y=Math.PI/6;
-     nuts.add(disk(x,y,-17.37,1.48,.12,polymer));
+     nuts.add(disk(x,y,-1.6-mount.nut_seat_mm-2.42,1.48,.04,polymer));
    }
    // An example steel instrument enclosure and strain-relieved cable.
    const wall=new T.Group();panel.add(wall);
    const wallcoat=mat(0x51666a,.64,.2),edging=mat(0x34494d,.52,.27);
    const wallBox=(x,y,z,w,h,d,m,r)=>add(wall,new RoundedBoxGeometry(w,h,d,3,r),m,x,-y,z);
-   wallBox(0,0,-30.65,1100,680,18,edging,.4);
-   wallBox(-52,52,-20.65,380,382,4,wallcoat,1.45);
-   wallBox(326,52,-20.65,370,382,4,wallcoat,1.45);
+   wallBox(0,0,steelZ-12,1100,680,18,edging,.4);
+   wallBox(-52,52,steelZ-2,380,382,4,wallcoat,1.45);
+   wallBox(326,52,steelZ-2,370,382,4,wallcoat,1.45);
    for(let i=0;i<6;i++){
-     wallBox(112,18+7*i,-18.41,32,2.4,.6,edging,.29);
-     wallBox(112,17.1+7*i,-17.98,32,2.25,1.9,wallcoat,.86);
+     wallBox(112,18+7*i,steelZ+.24,32,2.4,.6,edging,.29);
+     wallBox(112,17.1+7*i,steelZ+.67,32,2.25,1.9,wallcoat,.86);
    }
    const boot=mat(0x19282a,.65);
    wallBox(-7.34,23.36,1.55,13.1,11.65,6.28,boot,.88);
@@ -198,17 +212,10 @@ const files={
    box(4.2,65.6,.45,1.5,1.5,.87,dark,.07);disk(4.2,65.6,.88,.23,.06,black);
    box(3.6,37.25,.87,4.89,3.84,1.64,black,.15);disk(1.88,38.5,1.7,.2,.04,slate);
    for(let j=0;j<4;j++)for(let side of [-1,1])box(1.695+1.27*j,37.25+2.4*side,.25,.38,1.26,.45,solder);
-   const led=[],glow=[];
-   const canvas=document.createElement("canvas");canvas.width=canvas.height=128;
-   const c=canvas.getContext("2d"),r=c.createRadialGradient(64,64,0,64,64,64);
-   r.addColorStop(0,"rgba(255,170,47,.93)");r.addColorStop(.39,"rgba(255,129,12,.48)");r.addColorStop(1,"rgba(255,112,11,0)");c.fillStyle=r;c.fillRect(0,0,128,128);
-   const flare=new T.SpriteMaterial({map:new T.CanvasTexture(canvas),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
-   const lit=[],cellDark=mat(0x202a2d,.63,.03),cellOn=new T.MeshBasicMaterial({color:0xffbc30});
+   const led=[];
    for(let i=0;i<192;i++){
      const {x,y}=parts["D"+(101+i)];
      led.push(box(x,y,.38,.8,1.6,.76,white,.1));
-     let light=new T.Sprite(flare);light.position.set(x,-y,7.55);light.scale.setScalar(5);light.renderOrder=4;panel.add(light);glow.push(light);
-     const window=box(x,y,7.57,1.99,2.07,.075,cellDark,.03);window.castShadow=false;lit.push(window);
    }
    const ground=add(scene,new T.PlaneGeometry(2000,2000),new T.ShadowMaterial({opacity:.17}),0,0,-.06);
    ground.castShadow=false;
@@ -247,7 +254,7 @@ const files={
      cover.visible=fasteners.visible=film.visible=withFace;
      cover.position.z=7.25+(split?49:0);
      fasteners.position.z=split?64:0;
-     film.position.z=7.39+(split?54:0);
+     film.position.z=7.25+ft/2+(split?54:0);
      cover.material.vertexColors=view!==4;cover.material.needsUpdate=true;
      cover.material.color.setHex(view===4?0xe3e5de:0xffffff);
      film.visible=withFace && view!==4;
@@ -262,20 +269,27 @@ const files={
      if(back){fill.position.set(43,140,183);fill.intensity=1.55;}
      else {fill.position.set(140,-55,65);fill.intensity=.82;}
      const rows=[0,0,0,0x1800,0x183c,0x1800,0,0,0x420,0x3e0,0x40,0];
+     pigment.ctx.fillStyle=split?"#d2dcd8":"#879997";
+     pigment.ctx.fillRect(0,0,fw,fh);
+     lit.ctx.fillStyle="#000";lit.ctx.fillRect(0,0,fw,fh);
      for(let i=0;i<192;i++){
         const active=live&&!!(rows[Math.floor(i/16)]&(1<<(15-i%16)));
-        led[i].material=active&&withFace&&!split?amber:white;glow[i].visible=active&&withFace&&!split;
-        lit[i].visible=withFace && view!==4;lit[i].material=active&&!split?cellOn:cellDark;
-        lit[i].position.z=7.57+(split?54:0);
-        glow[i].position.z=withFace?7.74:1;
+        led[i].material=active?amber:white;
+        if(split)continue;
+        const {x,y}=parts["D"+(101+i)];
+        for(const {ctx} of (active?[pigment,lit]:[pigment])){
+          ctx.fillStyle=ctx===lit.ctx?"#ffab11":active?"#cc7820":"#4b5a5b";
+          ctx.beginPath();ctx.roundRect(x-fx-ww/2,y-fy-wh/2,ww,wh,.25);ctx.fill();
+        }
      }
+     lit.tex.needsUpdate=pigment.tex.needsUpdate=true;
      renderer.render(scene,camera);
      return renderer.domElement.toDataURL('image/png').split(',')[1];
    };
- },{parts:JSON.parse(fs.readFileSync(path.join(dir,board))).parts,mount:JSON.parse(fs.readFileSync(path.join(dir,"M1.json")))});
+ },{parts:JSON.parse(fs.readFileSync(path.join(dir,board))).parts,mount:JSON.parse(fs.readFileSync(path.join(dir,"M2.json"))),screen:JSON.parse(fs.readFileSync(path.join(dir,"dimensions.json"))).screen});
  for (let i of (process.argv.length>2?process.argv.slice(2).map(Number):[0,1,2,3,4,5,6,7,8,9,10])) {
    let data=await page.evaluate((i)=>window.shot(i),i);
-   const names=["Nod-front","Nod-angle","Nod-bare","Nod-exploded","Nod-plain","Nod-note","Nod-off","Nod-M1-back","Nod-M1-parts","Nod-M1-wall","Nod-M1-note"];
+   const names=["Nod-front","Nod-angle","Nod-bare","Nod-exploded","Nod-plain","Nod-note","Nod-off","Nod-M2-back","Nod-M2-parts","Nod-M2-wall","Nod-M2-note"];
    fs.writeFileSync(path.join(artwork,names[i]+".png"),Buffer.from(data,'base64'));
  }
  } finally {await b.close();}

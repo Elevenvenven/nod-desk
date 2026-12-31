@@ -1,4 +1,4 @@
-"""Nod C1 mechanical parts in mm. Board upper left = 0,0. Front of PCB = z0.
+"""Nod C2 mechanical parts in mm. Board upper left = 0,0. Front of PCB = z0.
 Uses local geometry and portrait paths. No network.
 """
 from pathlib import Path
@@ -13,7 +13,7 @@ from geometry import (M,FRONT,SHEET,SLOT,TILT,FOOT,disc,rect,extrude,words,stand
 from identity import badge,signature,DEPTH,export
 
 data=json.loads((HERE.parent/"hardware/board.json").read_text(encoding="utf8"))
-assert data["rev"]=="C1"
+assert data["rev"]=="C2"
 parts=data["parts"]
 holes=[(parts[f"H{i}"]["x"],parts[f"H{i}"]["y"]) for i in range(1,5)]
 bar=[(parts[f"D{i}"]["x"],parts[f"D{i}"]["y"]) for i in range(301,313)]
@@ -27,7 +27,54 @@ CARD_LENGTH=106
 CARD_SLOT=1.20
 CARD_DEPTH=2.0
 CARD_TILT=12.0
-CARD_Y=17.80
+CARD_Y=20.0
+
+# The optical screen is a thin adhesive diffuser at the exit plane, not a
+# smoked filter below the rim. The stock has a matte, non-adhesive outer face.
+SCREEN_CENTER=(62.25,29.05)
+SCREEN_WIDTH,SCREEN_HEIGHT=51.,39.
+SCREEN_GAUGE=.20
+SCREEN_TOL=.25  # Combined edge location error, including cutting and placement.
+WINDOW_X,WINDOW_Y=1.075,1.10
+
+
+def screen_area(dx=0,dy=0):
+    x,y=SCREEN_CENTER
+    w,h=SCREEN_WIDTH/2+dx,SCREEN_HEIGHT/2+dy
+    return rect(x-w,y-h,x+w,y+h)
+
+
+def screen_geometry():
+    return extrude(screen_area(),FRONT,FRONT+SCREEN_GAUGE)
+
+
+def screen_template():
+    # A separate full-size template prevents printing dark outlines on the film.
+    w,h=SCREEN_WIDTH,SCREEN_HEIGHT
+    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="80mm" viewBox="0 0 100 80">
+    <g fill="#173a39" font-family="sans-serif" text-anchor="middle">
+    <text x="50" y="7" font-size="3.4">NOD C2   /   DIFFUSER   /   1:1</text>
+    <text x="50" y="12" font-size="2.3">Print on paper at 100% and measure the 50 mm line.</text>
+    <rect x="{50-w/2}" y="{37-h/2}" width="{w}" height="{h}" fill="none" stroke="#173a39" stroke-width=".16"/>
+    <text x="50" y="36" font-size="4.1">{w:g} x {h:g} mm</text>
+    <text x="50" y="41" font-size="2.6">CUT TO LINE CENTRE</text>
+    <text x="50" y="62" font-size="2.5">Use separate adhesive opal PET. Keep all printing off the film.</text>
+    <path d="M25 67V71 M25 69H75 M75 67V71" fill="none" stroke="#173a39" stroke-width=".16"/>
+    <text x="50" y="75" font-size="2.8">50 mm</text></g></svg>'''
+    (HERE/"Nod-diffuser.svg").write_text(svg+"\n",encoding="utf8")
+
+
+def screen_specs():
+    return dict(width_mm=SCREEN_WIDTH,height_mm=SCREEN_HEIGHT,
+                top_left_mm=[round(v,2) for v in (SCREEN_CENTER[0]-SCREEN_WIDTH/2,SCREEN_CENTER[1]-SCREEN_HEIGHT/2)],
+                film_including_adhesive_mm=SCREEN_GAUGE,thickness_tolerance_mm=.05,
+                max_combined_edge_error_mm=SCREEN_TOL,window_mm=[2*WINDOW_X,2*WINDOW_Y],
+                nominal_web_mm=[round(3.1-2*w,2) for w in [WINDOW_X,WINDOW_Y]],
+                material="Adhesive opal diffuser PET, matte outside. No opaque printing.",
+                sample_targets={"haze_min_percent":90,"visible_transmission_min_percent":50,
+                                "ambient_lux":[300,500],"range_cm":60,"angles_deg":[-45,-30,0,30,45],
+                                "patterns":["single lit pixel","checkerboard","expression"]},
+                limits="Aperture and coverage only. Contrast, bleed, brightness and off-axis legibility are unmeasured.")
 
 
 def paper(w,d,h,offset=0):
@@ -40,7 +87,7 @@ def foot():
     for x in (-30.5,30.5):
         body-=extrude(rect(x-7.0,15.25,x+7.0,22.85,2.6),1.65,4.55)
     # Open ends accommodate wide notes. 0.4–0.8 mm paper, no metal foils.
-    body+=extrude(rect(-37.7,-22.65,37.7,-14.6,2.5),3.55,13.5)
+    body+=extrude(rect(-37.7,-24.75,37.7,-17.25,2.5),3.55,13.5)
     return body-paper(84,CARD_SLOT,16)
 
 
@@ -65,30 +112,38 @@ def cover():
     for i in range(192):
         p=parts[f"D{i+101}"]
         x,y=p["x"],p["y"]
-        slots.append(rect(x-1.125,y-1.2,x+1.125,y+1.2,.25))
+        slots.append(rect(x-WINDOW_X,y-WINDOW_Y,x+WINDOW_X,y+WINDOW_Y,.25))
     matrix=unary_union(slots)
     assert len(matrix.geoms)==192
-    mask=rect(37.45,10.45,87.05,47.65)-matrix
-    body=extrude(outer-matrix,SHEET,FRONT)+extrude(mask,1.25,SHEET+.15)+extrude(pillars,0,SHEET+.2)
+    mask=rect(37.05,10.00,87.45,48.10)-matrix
+    # 0.90-0.95 mm grid ribs extend to within 0.35 mm of the LED
+    # envelope. Require the adhesive sheet to cover every exit with a
+    # continuous seating land even at the specified alignment tolerance.
+    inward=screen_area(-SCREEN_TOL,-SCREEN_TOL)
+    outward=screen_area(SCREEN_TOL,SCREEN_TOL)
+    assert inward.contains(matrix.buffer(.80))
+    assert outer.contains(outward.buffer(.25)), "screen overlaps a port"
+    body=extrude(outer-matrix,SHEET,FRONT)+extrude(mask,1.45,SHEET+.15)+extrude(pillars,0,SHEET+.2)
     # An opaque fence between every pair of coloured lamps. The bridge on
     # the single clear moulding runs above the fence, on the sheltered edge.
-    walls=[rect(x-.33,66.40,x+.33,70.92) for x in [30.6+5.2*i for i in range(13)]]
+    walls=[rect(x-.40,66.40,x+.40,70.92) for x in [30.6+5.2*i for i in range(13)]]
     walls.append(rect(30.27,70.12,93.33,70.92))
     body+=extrude(unary_union(walls),2.30,SHEET+.13)
     # Four light wells. The MIC well has no shared transparent path.
     for x,y in status:
         body+=extrude(disc(x,y,3.67)-disc(x,y,2.87),1.4,SHEET+.12)
     # Isolate the optical module from the neighbouring amber pixels.
-    body+=extrude(rect(48.6,9.04,55.4,9.82,.22),1.6,SHEET+.1)
+    body+=extrude(rect(48.6,9.04,55.4,10.20,.22),1.6,SHEET+.1)
     labels=unary_union([signature(),*[words(*v) for v in [
         (22.8,35.45,"XIAOXING",2.2,.40),(64,7.37,"MIC",1.66,.31),
         (72,7.37,"FREE",1.66,.31),(80,7.37,"FOCUS",1.66,.31),(88,7.37,"CALL",1.66,.31)
     ]]])
     art=[("ink",labels),*badge()]
     for kind,shape in art:
-        assert outer.contains(shape) and not shape.intersects(matrix),kind
+        assert outer.contains(shape) and not shape.intersects(outward),kind
         body-=extrude(shape,FRONT-DEPTH[kind],FRONT+.11)
-    export(art,HERE,"C1")
+    export(art,HERE,"C2")
+    screen_template()
     return body
 
 
@@ -96,8 +151,8 @@ def diffuser():
     # SLA in frosted clear. Seat with 0.15 mm tape only on the flat spine.
     bridge=extrude(rect(31.15,64.62,92.45,66.10,.4),4.32,5.40)
     for x,y in bar:
-        stem=rect(x-2.05,y-2.02,x+2.05,y+2.02,.70)
-        key=rect(x-1.86,y-1.44,x+1.86,y+1.44,.94)
+        stem=rect(x-1.86,y-1.95,x+1.86,y+1.95,.70)
+        key=rect(x-1.73,y-1.31,x+1.73,y+1.31,.81)
         bridge+=extrude(stem,2.68,5.4)+extrude(key,5.20,7.12)
     return bridge
 
@@ -150,6 +205,7 @@ def inspect(base,front,rail):
         pair("plug_vs_"+name,plug,part)
         pair(name+"_vs_stand",assembly_transform(part),base)
     pair("fascia_vs_bar",front,rail)
+    pair("fascia_vs_screen",front,screen_geometry())
     pair("fascia_vs_indicators",front,lenses)
     pair("pcb_vs_stand",assembly_transform(full),base)
     pair("card_vs_stand",note,base)
@@ -160,10 +216,10 @@ def inspect(base,front,rail):
 
 if __name__=="__main__":
     base,front,rail=foot(),cover(),diffuser()
-    report={"revision":"C1","name":"石佚  ·  YI SHI","mechanical_controls":0,
+    report={"revision":"C2","name":"石佚  ·  YI SHI","mechanical_controls":0,"screen":screen_specs(),
             "nominal_intersections_mm3":inspect(base,front,rail),
             "tilt_deg":TILT,"slot_mm":SLOT,"pcb_mm":1.60,"accessories":{"frosted_bar":1,"optional_indicator_lens":4},
-            "card_mm":[CARD_WIDTH,CARD_LENGTH,.8],"card_tilt_deg":CARD_TILT,"card_gap_mm":CARD_SLOT,
+            "card_mm":[CARD_WIDTH,CARD_LENGTH,.8],"card_tilt_deg":CARD_TILT,"card_gap_mm":CARD_SLOT,"card_y_mm":CARD_Y,
             "stand":write("Nod-stand.stl",base,HERE),
             "fascia":write("Nod-fascia.stl",front.rotate((180,0,0)).translate((0,0,FRONT)),HERE),
             "bar":write("Nod-bar.stl",rail.translate((0,0,-2.68)),HERE),

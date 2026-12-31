@@ -6,6 +6,7 @@
 #else
 #include "driver/gpio.h"
 #include "esp_mac.h"
+#include "esp_pm.h"
 #include "esp_private/usb_phy.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -26,7 +27,7 @@ const uint8_t *tud_hid_descriptor_report_cb(uint8_t instance) {return instance==
 const uint16_t *tud_descriptor_string_cb(uint8_t index,uint16_t lang) {
     (void)lang;
     static uint16_t buf[40];
-    const char *s[]={"","BenchLoop","Nod D1",serial,"Nod Speaker","Nod Mic","Nod Display"};
+    const char *s[]={"","BenchLoop","Nod D1 C2",serial,"Nod Speaker","Nod Mic","Nod Display"};
     if (index==0) {buf[0]=0x0304; buf[1]=0x0409; return buf;}
     if (index>=sizeof(s)/sizeof(s[0])) return NULL;
     int n=strlen(s[index]);
@@ -40,6 +41,7 @@ const uint16_t *tud_descriptor_string_cb(uint8_t index,uint16_t lang) {
 // tud_umount_cb(). The hook may run in an ISR: stores only, no FIFO access.
 static inline void revoke(void) {
     nod.mounted=false;
+    nod.mic_unlocked=false;
     nod.playing=false;
     nod.capturing=false;
     nod.permit=false;
@@ -79,6 +81,7 @@ bool tud_audio_set_itf_cb(uint8_t port,tusb_control_request_t const *r) {
     if (r->wValue>1) return false;
     if (r->wIndex==NOD_CAPTURE) {
         nod.capturing=r->wValue!=0;
+        nod.permit=false;
         nod.mic_seq++;
     } else if (r->wIndex==NOD_PLAY) {
         nod.playing=r->wValue!=0;
@@ -88,7 +91,10 @@ bool tud_audio_set_itf_cb(uint8_t port,tusb_control_request_t const *r) {
 }
 bool tud_audio_set_itf_close_EP_cb(uint8_t port,tusb_control_request_t const *r) {
     (void)port;
-    if (r->wIndex==NOD_CAPTURE) nod.capturing=false;
+    if (r->wIndex==NOD_CAPTURE) {
+        nod.capturing=false;
+        nod.permit=false;
+    }
     if (r->wIndex==NOD_PLAY) nod.playing=false;
     return true;
 }
@@ -129,7 +135,7 @@ bool tud_audio_set_req_entity_cb(uint8_t port,tusb_control_request_t const *r,ui
     if (id!=FU_PLAY && id!=FU_CAPTURE) return false;
     if (ctl==1 && r->wLength==1) {
         if (id==FU_PLAY) {nod.spk_mute=buf[0]!=0; nod.play_seq++;}
-        else {nod.mic_mute=buf[0]!=0; nod.mic_seq++;}
+        else {nod.mic_mute=buf[0]!=0; nod.permit=false; nod.mic_seq++;}
         return true;
     }
     if (ctl==2 && r->wLength==2) {
@@ -150,7 +156,7 @@ bool tud_audio_rx_done_post_read_cb(uint8_t port,uint16_t bytes,uint8_t fn,uint8
         return true;
     }
     unsigned count=tud_audio_read(pcm,bytes)/4;
-    if (!nod.playing || nod.suspended || nod.spk_mute) return true;
+    if (!playback_wanted()) return true;
     for (unsigned i=0;i<count;i++)
         mono[i]=(int16_t)(((int32_t)pcm[2*i]+pcm[2*i+1])/2);
     stream_push(&nod.speaker,mono,count);
@@ -181,11 +187,21 @@ void tud_hid_set_report_cb(uint8_t itf,uint8_t id,hid_report_type_t type,uint8_t
 }
 
 #ifndef NOD_HOST_TEST
+static esp_pm_lock_handle_t active_cpu;
+
 static void usb_loop(void *arg) {
     (void)arg;
     uint32_t last=0;
+    bool boosted=false;
     for (;;) {
         tud_task_ext(5,false);
+        // Change clocks only in task context. Keep the USB PHY and APB
+        // clock alive during suspend so a host resume can still interrupt.
+        bool active=nod.mounted && !nod.suspended;
+        if (active!=boosted) {
+            ESP_ERROR_CHECK(active ? esp_pm_lock_acquire(active_cpu) : esp_pm_lock_release(active_cpu));
+            boosted=active;
+        }
         uint32_t ms=esp_timer_get_time()/1000;
         if (ms-last>=125 && tud_mounted() && !tud_suspended() && tud_hid_ready()) {
             uint8_t data[NOD_REPORT];
@@ -197,6 +213,9 @@ static void usb_loop(void *arg) {
 }
 
 void usb_start(void) {
+    const esp_pm_config_t pm={.max_freq_mhz=160,.min_freq_mhz=80,.light_sleep_enable=false};
+    ESP_ERROR_CHECK(esp_pm_configure(&pm));
+    ESP_ERROR_CHECK(esp_pm_lock_create(ESP_PM_CPU_FREQ_MAX,0,"nod-usb",&active_cpu));
     static usb_phy_handle_t phy;
     uint8_t mac[6];
     ESP_ERROR_CHECK(esp_efuse_mac_get_default(mac));

@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>BL-D1.kicad_sch</source>
-    <date>2026-12-31T17:16:05</date>
+    <date>2026-12-31T18:37:50</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>NOD    /    XIAOXING    /    Yi Shi    /    USB desk companion</title>
         <company>BenchLoop</company>
-        <rev>C1</rev>
+        <rev>C2</rev>
         <date/>
         <source>BL-D1.kicad_sch</source>
         <comment number="1" value=""/>
@@ -73,16 +73,16 @@
       </units>
     </comp>
     <comp ref="C3">
-      <value>10nF</value>
+      <value>2.2nF</value>
       <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
       <fields>
-        <field name="LCSC">C57112</field>
+        <field name="LCSC">C16033</field>
         <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="BenchLab" part="Capacitor0603" description=""/>
-      <property name="LCSC" value="C57112"/>
+      <property name="LCSC" value="C16033"/>
       <property name="Sheetname" value="BL-D1"/>
       <property name="Sheetfile" value="BL-D1.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -145,16 +145,16 @@
       </units>
     </comp>
     <comp ref="C6">
-      <value>22uF</value>
+      <value>10uF</value>
       <footprint>Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</footprint>
       <fields>
-        <field name="LCSC">C12891</field>
+        <field name="LCSC">C14860</field>
         <field name="Footprint">Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="BenchLab" part="Capacitor1206" description=""/>
-      <property name="LCSC" value="C12891"/>
+      <property name="LCSC" value="C14860"/>
       <property name="Sheetname" value="BL-D1"/>
       <property name="Sheetfile" value="BL-D1.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -169,16 +169,16 @@
       </units>
     </comp>
     <comp ref="C7">
-      <value>10uF</value>
+      <value>2.2uF</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</footprint>
       <fields>
-        <field name="LCSC">C15850</field>
+        <field name="LCSC">C364318</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="BenchLab" part="Capacitor0805" description=""/>
-      <property name="LCSC" value="C15850"/>
+      <property name="LCSC" value="C364318"/>
       <property name="Sheetname" value="BL-D1"/>
       <property name="Sheetfile" value="BL-D1.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -361,16 +361,16 @@
       </units>
     </comp>
     <comp ref="C15">
-      <value>10uF</value>
+      <value>4.7uF</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</footprint>
       <fields>
-        <field name="LCSC">C15850</field>
+        <field name="LCSC">C1779</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="BenchLab" part="Capacitor0805" description=""/>
-      <property name="LCSC" value="C15850"/>
+      <property name="LCSC" value="C1779"/>
       <property name="Sheetname" value="BL-D1"/>
       <property name="Sheetfile" value="BL-D1.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -625,16 +625,16 @@
       </units>
     </comp>
     <comp ref="C26">
-      <value>10uF</value>
+      <value>2.2uF</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</footprint>
       <fields>
-        <field name="LCSC">C15850</field>
+        <field name="LCSC">C364318</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="BenchLab" part="Capacitor0805" description=""/>
-      <property name="LCSC" value="C15850"/>
+      <property name="LCSC" value="C364318"/>
       <property name="Sheetname" value="BL-D1"/>
       <property name="Sheetfile" value="BL-D1.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -7175,16 +7175,16 @@
       </units>
     </comp>
     <comp ref="U1">
-      <value>TPS22918DBVR</value>
+      <value>TPS22917DBVR</value>
       <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
       <fields>
-        <field name="LCSC">C131941</field>
+        <field name="LCSC">C2681320</field>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="BenchLab" part="TPS22918DBVR" description=""/>
-      <property name="LCSC" value="C131941"/>
+      <libsource lib="BenchLab" part="TPS22917DBVR" description=""/>
+      <property name="LCSC" value="C2681320"/>
       <property name="Sheetname" value="BL-D1"/>
       <property name="Sheetfile" value="BL-D1.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -8035,10 +8035,10 @@
         <pin num="5" name="FB" type="input"/>
       </pins>
     </libpart>
-    <libpart lib="BenchLab" part="TPS22918DBVR">
+    <libpart lib="BenchLab" part="TPS22917DBVR">
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">TPS22918DBVR</field>
+        <field name="Value">TPS22917DBVR</field>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -8562,7 +8562,6 @@
       <node ref="C26" pin="2" pintype="passive"/>
       <node ref="C27" pin="2" pintype="passive"/>
       <node ref="C28" pin="2" pintype="passive"/>
-      <node ref="C3" pin="2" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>
       <node ref="C5" pin="2" pintype="passive"/>
       <node ref="C6" pin="2" pintype="passive"/>
@@ -9129,6 +9128,7 @@
     </net>
     <net code="114" name="V_IN" class="Default">
       <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
       <node ref="R28" pin="2" pintype="passive"/>
       <node ref="TP24" pin="1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="VIN_1" pintype="power_in"/>

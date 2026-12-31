@@ -23,24 +23,43 @@ def require(ok,note):
 
 
 def check():
+    require(__debug__, "Do not run kit checks with python -O")
     kits=base/"kits"
     for row in (kits/"SHA256SUMS").read_text().splitlines():
         sig,file=row.split()
         require(sig==sha256((kits/file).read_bytes()).hexdigest(),file)
-    with ZipFile(kits/"Nod-C1-JLC.zip") as z:
+    with ZipFile(kits/"Nod-C2-JLC.zip") as z:
         files={p.name:p for p in (base/"manufacturing").glob("BL-D1*")}
-        require(set(files)==set(z.namelist()) and len(z.namelist())==3,"factory archive contents")
+        files["ORDER-C2.txt"]=base/"docs/ORDER-C2.txt"
+        require(set(files)==set(z.namelist()) and len(z.namelist())==4,"factory archive contents")
         for name,p in files.items():
             require(z.read(name)==p.read_bytes(),name)
-        with ZipFile(BytesIO(z.read("BL-D1-C1-Gerber.zip"))) as g:
+        with ZipFile(BytesIO(z.read("BL-D1-C2-Gerber.zip"))) as g:
+            from verify import check_process
+            check_process(json.loads(g.read("BL-D1-job.gbrjob")),(base/"hardware/BL-D1.kicad_pcb").read_text(encoding="utf8"))
+            ticket=z.read("ORDER-C2.txt").decode("utf-8-sig")
+            require(all(x in ticket for x in ("ENIG","3313","0.19 mm","0.5 oz","POFV","692","33","284","C2688664")), "order ticket missing process data")
             require(g.testzip() is None and len(g.namelist())==14,"Gerber archive")
-    print("PASS three manufacturing files byte-identical, nested Gerber CRC valid")
+    print("PASS three manufacturing files and order sheet byte-identical, nested Gerber CRC valid")
     bank={}
     dim=json.loads((base/"mechanical/dimensions.json").read_text())
-    opt=json.loads((base/"mechanical/M1.json").read_text())
+    opt=json.loads((base/"mechanical/M2.json").read_text())
+    require(dim["revision"]=="C2" and opt["option"]=="M2","mechanical revisions")
+    require(dim["screen"]==c.screen_specs(),"diffuser stock or size")
+    require(opt["access_front_xy_mm"]=={ref:list(xy) for ref,xy in m.POINTS.items()},"probe map")
+    require(opt["fastener_acceptance"]==m.fastener_fit(),"fastener stack")
     records=[dim["fascia"],dim["stand"],dim["indicator"],dim["bar"],opt["inner"],opt["outer"]]
-    with ZipFile(kits/"Nod-C1-M1-print.zip") as z:
-        require(set(z.namelist())=={r[0] for r in jobs}|{"PRINT.csv"} and len(z.namelist())==7,"print archive contents")
+    with ZipFile(kits/"Nod-C2-M2-print.zip") as z:
+        expected={row[0] for row in jobs}|{"PRINT.csv","Nod-diffuser.svg"}
+        require(set(z.namelist())==expected and len(z.namelist())==len(expected),"print archive contents")
+        template=z.read("Nod-diffuser.svg")
+        require(template==(base/"mechanical/Nod-diffuser.svg").read_bytes(),"film template archive differs")
+        from xml.etree import ElementTree
+        svg=ElementTree.fromstring(template)
+        crop=svg.find(".//{http://www.w3.org/2000/svg}rect")
+        require([svg.get(attr) for attr in ("width","height","viewBox")]==["100mm","80mm","0 0 100 80"]
+                and crop is not None and [float(crop.get(a)) for a in ("width","height")]==[c.SCREEN_WIDTH,c.SCREEN_HEIGHT],
+                "film template scale or dimensions")
         for (name,_,_,_),spec in zip(jobs,records,strict=True):
             payload=z.read(name)
             require(payload==(base/"mechanical"/name).read_bytes(),name+" archive differs")
@@ -57,8 +76,12 @@ def check():
     front=bank["fascia"].translate((0,0,-c.FRONT)).rotate((180,0,0))
     rail=bank["bar"].translate((0,0,2.68))
     lenses=md.Manifold.batch_boolean([bank["lens"].translate((x,-y,1.62)) for x,y in c.status],md.OpType.Add)
-    inner=bank["M1-keeper"].mirror((0,0,1)).translate((0,0,m.STOP))
-    outer=bank["M1-shell"].translate((0,0,m.JOIN))
+    # Position printed pieces with rigid rotations and translations only.
+    keeper=bank["M2-keeper"].translate((0,0,-m.PCB-m.STOP))
+    shell=bank["M2-shell"].rotate((180,0,0)).translate((0,0,-m.PCB-m.JOIN))
+    # Convert physical Z back to positive W for local pocket measurements.
+    inner=m.on_board(keeper)
+    outer=m.on_board(shell)
     holes=opt["bolt_centres_front_xy_mm"]
     centres=opt["disc_centres_front_xy_mm"]
     drills=c.extrude(m.circles(holes,1.54),-3,26)
@@ -75,6 +98,11 @@ def check():
         require(overlap<.02,(name,overlap))
     fit("fascia pilot holes",front,drills)
     fit("through bolts",inner+outer,drills)
+    fit("rear probe shafts",inner+outer+pad+disc,m.tool_volume())
+    fit("diffuser exit plane",front,c.screen_geometry())
+    pixels=[c.parts[f"D{i}"] for i in range(101,293)]
+    pupils=m.circles([(p["x"],p["y"]) for p in pixels],.93)
+    fit("192 open optical paths",front,c.extrude(pupils,1.4,c.FRONT+.01))
     fit("electronics",parts,frame)
     fit("inner vs outer",inner,outer)
     fit("disc pockets",inner+outer,disc)
@@ -90,6 +118,7 @@ def check():
         piece=c.extrude(c.disc(x,y,7.55),m.PLATE-m.WALL-3.10,m.PLATE-m.WALL)
         require((piece.translate((0,0,.4))^outer).volume()>65,"open roof")
         require((piece.translate((0,0,-1))^inner).volume()>78,"missing retainer")
+    print("PASS 1:1 film template, 192 clear pixel axes, 25 insulated probe paths and fastener allowance")
     print("PASS assembled kit clears board, M3 bolts, optics, card, desk and stand. Each disc stopped in both directions.")
     print("LIMIT Nominal geometry only. Print tolerances, magnet force and assembly integrity require a physical trial.")
 

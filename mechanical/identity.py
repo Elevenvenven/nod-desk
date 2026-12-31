@@ -89,7 +89,7 @@ def svg(items):
     return "".join(f'<path fill="{COLOR[k]}" fill-rule="evenodd" d="{path(g)}"/>' for k,g in items)
 
 
-def export(items,output=HERE,revision="C1"):
+def export(items,output=HERE,revision="C2"):
     """Print at 100% from a vector PDF. The PNG renders use tinted resin or paint."""
     import cairosvg
     artwork=svg(items)

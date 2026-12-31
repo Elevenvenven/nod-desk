@@ -5,6 +5,7 @@
 // Development VID/PID only. Obtain an assignment before shipping a product.
 #define NOD_VID 0xcafe
 #define NOD_PID 0x4d12
+#define NOD_REV 0xC2
 #define NOD_REPORT 32
 #define DESC_U16(x) ((x)&255),(((x)>>8)&255)
 #define NOD_AUDIO_LEN 242
@@ -18,7 +19,7 @@
 #define CLOCK_CAPTURE 8
 
 static const uint8_t nod_dev[] = {
-    18,1,0,2, 0xef,2,1,64, DESC_U16(NOD_VID), DESC_U16(NOD_PID), 0,2,1,2,3,1
+    18,1,0,2, 0xef,2,1,64, DESC_U16(NOD_VID), DESC_U16(NOD_PID), DESC_U16(0x0202),1,2,3,1
 };
 
 static const uint8_t nod_hid[] = {

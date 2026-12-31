@@ -9,6 +9,7 @@ nod_t nod;
 
 static void descriptors(void) {
     assert(sizeof(nod_dev)==18 && nod_dev[7]==64);
+    assert(nod_dev[12]==2 && nod_dev[13]==2 && NOD_REV==0xC2);
     assert(nod_config[2]+nod_config[3]*256==sizeof(nod_config));
     assert(nod_config[4]==4);
     assert(nod_config[5]==1 && nod_config[8]==250);
@@ -51,27 +52,49 @@ static void permissions(void) {
     assert(permission_tick(&p,true,1));
     assert(!permission_tick(&p,false,1));
     assert(!permission_tick(&p,true,500));
+    assert(mic_locked());
+    uint8_t state[32];telemetry(state);
+    assert((state[4]&64) && state[7]==0xC2);
     for (int m=0;m<256;m++) {
         nod.mounted=m&1; nod.suspended=m&2; nod.capturing=m&4; nod.mic_mute=m&8;
-        nod.lock_requested=m&16; nod.lock_stored=m&32; nod.storage_error=m&64; nod.download=m&128;
-        assert(capture_wanted()==(m==5));
+        nod.mic_unlocked=m&16; nod.permit=m&32; gpio_closed=m&64; nod.download=m&128;
+        assert(capture_wanted()==((m&~96)==21));
+        int16_t pcm[BLOCK]={0};
+        for(int i=0;i<7;i++) stream_push(&nod.mic,pcm,BLOCK);
+        assert(tud_audio_tx_done_pre_load_cb(0,0,0x82,1));
+        assert((stream_depth(&nod.mic)>0)==(m==53));
+        stream_discard(&nod.mic);
     }
-    nod.mounted=nod.suspended=nod.capturing=nod.mic_mute=false;
-    nod.lock_requested=nod.lock_stored=nod.storage_error=nod.download=false;
-    uint8_t c[32]={'N',2,5,1,'L','O','C','K'};
-    assert(command(c,32) && mic_locked()); // immediate lock
-    nod.lock_stored=true; c[3]=0;
-    assert(command(c,32) && mic_locked()); // unlock waits for persistence
-    nod.lock_stored=false;assert(!mic_locked());
+    nod.suspended=nod.mic_mute=nod.download=false;
+    uint8_t c[32]={'N',2,5,0,'L','O','C','K'};
+    tud_umount_cb();
+    assert(mic_locked() && !command(c,32));
+    tud_mount_cb();
+    assert(command(c,32) && !mic_locked());
+    tud_suspend_cb(false);
+    assert(!command(c,32) && !capture_wanted());
+    tud_resume_cb();
+    assert(!mic_locked() && !nod.permit);
+    tud_event_hook_cb(0,DCD_EVENT_BUS_RESET,true);
+    assert(mic_locked() && !nod.mounted);
+    tud_mount_cb();
+    assert(mic_locked() && command(c,32) && !mic_locked());
     uint8_t boot[32]={'N',2,0x70,0xB1};
     memcpy(boot+4,"NOD-USB-ROM",11);
+    c[3]=1;
+    assert(command(c,32) && mic_locked());
+    assert(!command(boot,32)); // previous revision cannot enter maintenance
+    boot[3]=NOD_REV;
+    nod.gate_active=true;
     assert(!command(boot,32));
-    nod.lock_stored=nod.lock_requested=nod.mounted=nod.capturing=true;
+    nod.gate_active=false;
+    nod.capturing=true;
     assert(!command(boot,32));
     nod.capturing=false;
     assert(command(boot,32) && nod.download);
-    nod.lock_stored=nod.lock_requested=nod.mounted=nod.download=false;
-    puts("PASS 256 capture gate combinations, 60 ms startup, lock persistence ordering, ROM interlock");
+    assert(!command(c,32));
+    nod.mounted=nod.download=false;
+    puts("PASS 256 capture gate combinations, 60 ms startup, session lock, C2 ROM interlock");
 }
 
 static void controls(void) {
@@ -107,7 +130,7 @@ static void controls(void) {
     assert(tud_audio_tx_done_pre_load_cb(0,0,0x82,1));
     assert(length==96 && !stream_depth(&nod.mic));
     for(int i=0;i<48;i++) assert(to_pc[i]==0);
-    gpio_closed=false; nod.permit=true;
+    gpio_closed=false; nod.mic_unlocked=nod.permit=true;
     for(int i=0;i<7;i++) stream_push(&nod.mic,buf,BLOCK);
     assert(tud_audio_tx_done_pre_load_cb(0,0,0x82,1) && to_pc[0]==1000);
     gpio_closed=true; // gate readback wins even before worker observes the transition
@@ -151,6 +174,14 @@ static void drift(int sign) {
 
 static void faces(void) {
     uint16_t rows[12]={0};uint8_t pwm[192], report[32]={'N',2,4};
+    const int lamps[]={GPIO_FREE,GPIO_BUSY,GPIO_CALL,-1,GPIO_BUSY,GPIO_FREE,-1};
+    for(int mode=FREE;mode<N_MODES;mode++) {
+        uint16_t before[12];
+        assert(status_lamp(mode)==lamps[mode]);
+        draw_face(before,mode,700,false,false,0);
+        draw_face(rows,mode,700,false,true,127);
+        assert((memcmp(before,rows,sizeof(rows))!=0)==(mode==CALL));
+    }
     for (unsigned i=0;i<192;i++) {
         memset(rows,0,sizeof(rows));
         rows[i/16]=1u<<(15-i%16);

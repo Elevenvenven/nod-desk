@@ -1,4 +1,4 @@
-/* Print the four A4 pages from local files. Chromium and Noto Sans CJK SC. */
+/* Print the five A4 pages from local files. Chromium and Noto Sans CJK SC. */
 const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path");
 const {pathToFileURL}=require("node:url");
 const root=path.resolve(__dirname,"..");
@@ -11,7 +11,7 @@ const root=path.resolve(__dirname,"..");
   await p.route(/^https?:/,r=>r.abort());
   await p.emulateMedia({media:"print"});
   await p.goto(pathToFileURL(path.join(root,"docs/assembly.html")).href);
-  const m=JSON.parse(fs.readFileSync(path.join(root,"mechanical/M1.json")));
+  const m=JSON.parse(fs.readFileSync(path.join(root,"mechanical/M2.json")));
   const proof=await p.evaluate(async m=>{
    await document.fonts.ready;
    const all=s=>[...document.querySelectorAll(s)];
@@ -21,10 +21,16 @@ const root=path.resolve(__dirname,"..");
    });
    const cuts=all(".card").map(c=>c.getBoundingClientRect());
    if(cuts.length!==4||cuts.some(c=>Math.abs(c.width*25.4/96-74)>.02||Math.abs(c.height*25.4/96-106)>.02))throw Error("card size");
-   if(all("article").length!==4||all("mark").length!==10||all("img").some(img=>!img.complete||!img.naturalWidth))throw Error("missing contents");
+   if(all("article").length!==5||all("mark").length!==10||all("img").some(img=>!img.complete||!img.naturalWidth))throw Error("missing contents");
    for(const [k,points] of [["#discs",m.disc_centres_front_xy_mm],["#holes",m.bolt_centres_front_xy_mm]]){
     const groups=all(k+">g");
     if(groups.length!==4||groups.some(g=>!points.some(([x,y])=>g.getAttribute("transform")==="translate("+x+" "+y+")"))) throw Error(k+" mismatch");
+   }
+   const probes=all("#probes>g");
+   if(probes.length!==25)throw Error("probe count");
+   for(const g of probes){
+     const [x,y]=m.access_front_xy_mm["TP"+g.textContent.trim()];
+     if(g.getAttribute("transform")!=="translate("+Number((100-x).toFixed(2))+" "+y+")")throw Error("rear probe position");
    }
    const clashes=[];
    for(const [i,a] of all("article").entries()){

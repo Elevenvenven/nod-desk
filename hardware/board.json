@@ -4,7 +4,7 @@
  "w": 100,
  "h": 80,
  "layers": 4,
- "rev": "C1",
+ "rev": "C2",
  "plane": "+3V3",
  "parts": {
   "H1": {
@@ -505,7 +505,7 @@
   },
   "U1": {
    "ref": "U1",
-   "value": "TPS22918DBVR",
+   "value": "TPS22917DBVR",
    "fp": "Package_TO_SOT_SMD:SOT-23-6",
    "pins": [
     [
@@ -548,10 +548,10 @@
    "x": 9,
    "y": 34.5,
    "rot": 0,
-   "kind": "TPS22918DBVR",
-   "lcsc": "C131941",
+   "kind": "TPS22917DBVR",
+   "lcsc": "C2681320",
    "maker": "Texas Instruments",
-   "mpn": "TPS22918DBVR",
+   "mpn": "TPS22917DBVR",
    "desc": "",
    "hand": false,
    "dnp": false,
@@ -561,7 +561,7 @@
   },
   "C3": {
    "ref": "C3",
-   "value": "10nF",
+   "value": "2.2nF",
    "fp": "Capacitor_SMD:C_0603_1608Metric",
    "pins": [
     [
@@ -574,16 +574,16 @@
      "2",
      "~",
      "passive",
-     "GND"
+     "V_IN"
     ]
    ],
-   "x": 10.2,
+   "x": 9,
    "y": 38.1,
-   "rot": 0,
+   "rot": 180,
    "kind": "Capacitor0603",
-   "lcsc": "C57112",
-   "maker": "FH",
-   "mpn": "0603B103K500NT",
+   "lcsc": "C16033",
+   "maker": "Samsung",
+   "mpn": "CL10B222KB8NNNC",
    "desc": "",
    "hand": false,
    "dnp": false,
@@ -739,7 +739,7 @@
   },
   "C6": {
    "ref": "C6",
-   "value": "22uF",
+   "value": "10uF",
    "fp": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
    "pins": [
     [
@@ -759,9 +759,9 @@
    "y": 34.1,
    "rot": 270,
    "kind": "Capacitor1206",
-   "lcsc": "C12891",
+   "lcsc": "C14860",
    "maker": "Samsung",
-   "mpn": "CL31A226KAHNNNE",
+   "mpn": "CL31B106KAHNNNE",
    "desc": "",
    "hand": false,
    "dnp": false,
@@ -771,7 +771,7 @@
   },
   "C7": {
    "ref": "C7",
-   "value": "10uF",
+   "value": "2.2uF",
    "fp": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
    "pins": [
     [
@@ -791,9 +791,9 @@
    "y": 34.2,
    "rot": 270,
    "kind": "Capacitor0805",
-   "lcsc": "C15850",
+   "lcsc": "C364318",
    "maker": "Samsung",
-   "mpn": "CL21A106KAYNNNE",
+   "mpn": "CL21B225KAFNFNE",
    "desc": "",
    "hand": false,
    "dnp": false,
@@ -1819,7 +1819,7 @@
   },
   "C15": {
    "ref": "C15",
-   "value": "10uF",
+   "value": "4.7uF",
    "fp": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
    "pins": [
     [
@@ -1839,9 +1839,9 @@
    "y": 62,
    "rot": 90,
    "kind": "Capacitor0805",
-   "lcsc": "C15850",
+   "lcsc": "C1779",
    "maker": "Samsung",
-   "mpn": "CL21A106KAYNNNE",
+   "mpn": "CL21A475KAQNNNE",
    "desc": "",
    "hand": false,
    "dnp": false,
@@ -4044,7 +4044,7 @@
   },
   "C26": {
    "ref": "C26",
-   "value": "10uF",
+   "value": "2.2uF",
    "fp": "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder",
    "pins": [
     [
@@ -4064,9 +4064,9 @@
    "y": 3,
    "rot": 0,
    "kind": "Capacitor0805",
-   "lcsc": "C15850",
+   "lcsc": "C364318",
    "maker": "Samsung",
-   "mpn": "CL21A106KAYNNNE",
+   "mpn": "CL21B225KAFNFNE",
    "desc": "",
    "hand": false,
    "dnp": false,
@@ -11417,7 +11417,7 @@
    "text",
    85.6,
    64.2,
-   "D1 / C1",
+   "D1 / C2",
    1.05,
    true,
    false,
@@ -12382,7 +12382,7 @@
    "text",
    50,
    74.5,
-   "BL-D1   REV C1      /      5 V USB ONLY      /      16 x 12",
+   "BL-D1   REV C2      /      5 V USB ONLY      /      16 x 12",
    1,
    true,
    true,
@@ -12926,7 +12926,7 @@
    ]
   ],
   [
-   "02   Slew control  /  3.33 V buck",
+   "02   RCB + soft start  /  3.33 V buck",
    [
     "C2",
     "U1",
@@ -12982,7 +12982,7 @@
    ]
   ],
   [
-   "06   PDM  /  default disabled, UAC capture controls both buffers",
+   "06   PDM  /  USB lock + capture gate",
    [
     "MK1",
     "C18",
@@ -13389,7 +13389,11 @@
   "LED33": 0.16,
   "LED34": 0.16,
   "LED35": 0.16,
-  "LED36": 0.16
+  "LED36": 0.16,
+  "USB_DP": 0.19,
+  "USB_DM": 0.19,
+  "D_PLUS": 0.19,
+  "D_MINUS": 0.19
  },
  "notes": [
   "5 V USB only",

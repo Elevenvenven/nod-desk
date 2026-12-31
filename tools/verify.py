@@ -15,7 +15,7 @@ from gerbonara.utils import MM
 base=Path(__file__).resolve().parents[1]
 root=base/"hardware"
 jlc=base/"manufacturing"
-placements,types,apertures,drill_count,testpoints=284,34,811,693,25
+placements,types,apertures,drill_count,testpoints=284,36,811,692,25
 name="BL-D1"
 cfg=json.loads((root/"board.json").read_text(encoding="utf8"))
 parts=cfg["parts"]
@@ -63,10 +63,33 @@ def realnet():
     on("LRCLK","TP18.1","U3.18","U5.14")
     on("BOOT_N","TP21.1","U3.27")
     assert not any(ref.startswith("SW") for ref in parts)
-    assert cfg["rev"]=="C1"
+    assert cfg["rev"]=="C2"
     on("VBUS","R28.1","U11.8","TP2.1","J1.A4","J1.A9","J1.B4","J1.B9","C1.1","D1.5")
     on("V_IN","R28.2","U11.7","U1.1","U1.3","C2.1","TP24.1")
-    assert len(nets["VBUS"])==9 and len(nets["V_IN"])==6
+    assert len(nets["VBUS"])==9 and len(nets["V_IN"])==7
+    on("V_IN","C3.2")
+    assert nets["SLEW"]=={("U1","4"),("C3","1")}
+    on("GND","U1.2","C6.2","C7.2","C15.2","C26.2")
+    on("+5V","U1.5","U1.6","U2.4","C4.1","C5.1","C24.1")
+    on("+3V3","C6.1","C7.1","C15.1","C26.1")
+    critical={"U1":("TPS22917DBVR","C2681320"),"C3":("2.2nF","C16033"),
+              "C6":("10uF","C14860"),"C7":("2.2uF","C364318"),
+              "C15":("4.7uF","C1779"),"C26":("2.2uF","C364318")}
+    for ref,pair in critical.items():
+        assert (parts[ref]["value"],parts[ref]["lcsc"])==pair,ref
+    # Count actual netlist components, not just the converter's local bypass pair.
+    caps={r for r,pin in nets["+3V3"] if r.startswith("C")}
+    def uf(r):
+        v=parts[r]["value"]
+        return float(v[:-2])*{"nF":.001,"uF":1}[v[-2:]]
+    assert len(caps)==21 and abs(sum(uf(r) for r in caps)-43.3)<1e-5
+    for comp in netlist.findall("./components/comp"):
+        ref=comp.get("ref")
+        if ref in parts and parts[ref].get("lcsc"):
+            assert comp.findtext("value")==parts[ref]["value"],ref
+            assert comp.findtext("fields/field[@name='LCSC']")==parts[ref]["lcsc"],ref
+            assert comp.findtext("footprint")==parts[ref]["fp"],ref
+    out("PASS TPS22917, 2.2 nF CT to V_IN, +3V3 nominal 43.3 uF incl. 12.2 uF local; schematic values and purchasing IDs")
     on("AUX_SDA","U3.4","U8.41","U9.7","U10.1","U11.3","TP22.1","R30.2")
     on("AUX_SCL","U3.5","U8.42","U9.8","U10.2","U11.4","TP23.1","R31.2")
     on("IR_K","U9.2","U9.5")
@@ -99,10 +122,30 @@ def realnet():
     io={38:31,1:39,2:38,9:17,10:18,11:19,12:20,13:21,14:22,21:23,47:24,48:25,37:30}
     fw=(base/"firmware/main/nod.h").read_text()
     pins={n:int(g) for n,g in re.findall(r"GPIO_([A-Z0-9_]+)=(\d+)",fw)}
-    assert set(pins.values())==set(io) and len(pins)==len(io)
+    assert set(pins.values())==set(io) and len(pins)==len(io),pins
     for net,num in pins.items():
         on(net,"U3."+str(io[num]))
     out("PASS USB polarity, two CC resistors, no mechanical controls, mic gate, BTL, pixel map, 13 base GPIOs")
+
+
+def check_process(job,pcb):
+    g=job["GeneralSpecs"]
+    assert g["ProjectId"]["Revision"]=="C2" and g["LayerNumber"]==4
+    assert g["BoardThickness"]==1.6 and g["Finish"]=="ENIG" and g["ImpedanceControlled"]
+    mat=job["MaterialStackup"]
+    assert [(r["Name"],r["Thickness"]) for r in mat if r["Type"]=="Copper"]==[
+        ("F.Cu",.035),("In1.Cu",.0152),("In2.Cu",.0152),("B.Cu",.035)]
+    assert [(r["Material"],r["Thickness"]) for r in mat if r["Type"]=="Dielectric"]==[
+        ("FR4 3313",.0994),("FR4",1.265),("FR4 3313",.0994)]
+    for layer,color in [("SolderMask","Green"),("Legend","White")]:
+        assert [r["Color"] for r in mat if r["Type"]==layer]==[color,color]
+    assert abs(sum(r.get("Thickness",0) for r in mat)-1.6)<1e-6
+    for prop in ["filling","capping"]:
+        assert re.findall(r"\("+prop+r" (\w+)\)",pcb)==["yes"],prop
+    assert pcb.count("\n\t(via\n")==drill_count
+    for net in ("USB_DP","USB_DM","D_PLUS","D_MINUS"):
+        traces=[s for s in re.findall(r"\n\t\(segment\n.*?\n\t\)",pcb,flags=re.S) if f'(net "{net}")' in s]
+        assert traces and all('(width 0.19)' in s and '(layer "F.Cu")' in s for s in traces),net
 
 
 def verify():
@@ -115,10 +158,15 @@ def verify():
     bom=csvfile("BOM")
     designators=[ref for g in bom for ref in g["Designator"].split(",")]
     assert len(bom)==types and len(refs)==len(designators)==placements and set(designators)==refs
+    assert len(set(r["编号"] for r in bom))==types
     for row in bom:
+        assert int(row["Quantity"])==len(row["Designator"].split(","))
         for ref in row["Designator"].split(","):
-            assert parts[ref]["lcsc"]==row["JLCPCB Part #"]
-            assert parts[ref]["mpn"]==row["MPN"]
+            assert parts[ref]["lcsc"]==row["编号"]
+            assert parts[ref]["mpn"]==row["LibRef"]
+            assert parts[ref]["maker"]+" "+parts[ref]["mpn"]==row["Description"]
+            assert int(row["Pins"])=={"J1":20,"MK1":8}.get(ref,len(parts[ref]["pins"]))
+            assert parts[ref]["value"]==row["Comment"] and parts[ref]["fp"].endswith(":"+row["Footprint"])
     cpl=csvfile("CPL")
     assert len(cpl)==len(refs) and set(r["Designator"] for r in cpl)==refs
     assert all(r["Layer"]=="Top" and float(r["Rotation"])%90==0 for r in cpl)
@@ -132,8 +180,11 @@ def verify():
             z.extractall(tmp)
         files={f.suffix:f for f in tmp.iterdir() if f.suffix!=".drl"}
         assert {".gtl",".g1",".g2",".gbl",".gts",".gbs",".gtp",".gbp",".gto",".gbo",".gm1",".gbrjob"}==set(files)
+        check_process(json.loads(files[".gbrjob"].read_text()),(root/"BL-D1.kicad_pcb").read_text(encoding="utf8"))
+        out("PASS C2 job: ENIG, green/white, 1.6 mm 3313, 35/15.2/15.2/35 um copper; KiCad fill + cap on")
         for ext,f in files.items():
             if ext==".gbrjob":continue
+            assert ",C2*%" in f.read_text()[:400],ext
             layer=GerberFile.open(f)
             if ext==".gbp":assert not layer.objects
             else:assert layer.objects
@@ -155,13 +206,14 @@ def verify():
         assert set(paste)==refs and sum(map(len,paste.values()))==apertures
         # Independent LCSC pad samples (Y down) for pin-1 orientation.
         pads={
+            "U1":[(1.35,.95),(1.35,-.95),(-1.35,-.95),(-1.35,.95)],
             "U3":[(-8.90,-8.955),(-6.985,8.955),(8.90,7.555)],
             "U4":[(-2.908,-2.2),(2.2,2.908)],"U5":[(-.75,1.5),(.75,-1.5)],
             "U6":[(-.95,1.154),(.95,-1.154)],"U7":[(-.95,1.154),(.95,-1.154)],
             "J1":[(-1.25,-2.474),(1.75,-2.474)],"MK1":[(-.675,.425),(.675,-.425)],
             "SP1":[(-6.85,5),(6.85,-5)]
         }
-        rotations={"U3":0,"U4":180,"U5":0,"U6":270,"U7":270,"J1":270,"SP1":0,"MK1":0}
+        rotations={"U1":180,"U3":0,"U4":180,"U5":0,"U6":270,"U7":270,"J1":270,"SP1":0,"MK1":0}
         rotations.update(U8=270,U9=90,U10=0,U11=0)
         pads.update(U8=[(-2,2.386),(2.536,0),(0,-2.536),(-2.536,0)],
                     U9=[(-1.612,1.038),(1.612,1.038),(-1.612,-1.038),(1.612,-1.038)],
@@ -180,6 +232,13 @@ def verify():
             assert 50<x<150 and -120<y< -40
             angle=float(row["Rotation"])
             if ref in rotations: assert angle==rotations[ref]
+            if ref=="C3":assert (x,y,angle)==(59,-78.1,180)
+            # Independent of the library's centroid convention, every two-pad
+            # passive must straddle the pick point on the expected axis.
+            if ref.startswith(("C","R")) or ref=="L1":
+                a,b=paste[ref]
+                assert abs(a[0]+b[0]-2*x)<.001 and abs(a[1]+b[1]-2*y)<.001,ref
+                assert abs(a[0]-b[0])<.001 if angle%180 else abs(a[1]-b[1])<.001,ref
             if re.fullmatch("D[12][0-9]{2}",ref):
                 assert angle==270 and len(paste[ref])==2
                 assert match(paste[ref],x,y+.75,.005) and match(paste[ref],x,y-.75,.005)

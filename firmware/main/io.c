@@ -1,6 +1,7 @@
 #include "nod.h"
 #include <stdlib.h>
 #include <string.h>
+#ifndef NOD_IO_TEST
 #include "driver/gpio.h"
 #include "driver/i2s_std.h"
 #include "driver/i2s_pdm.h"
@@ -8,18 +9,46 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#endif
 
 static i2s_chan_handle_t mic_rx, speaker_tx;
-static bool ready(void) {return nod.mounted && !nod.suspended;}
+enum { DMA_BLOCKS=6 };
+
+// Only the owning worker starts/stops its DMA. Never block the USB callback
+// on an in-progress read or write. Poll slowly when suspended, at 2 ms
+// while configured and idle (less than the queue prefill).
+static void idle(void) {
+    vTaskDelay(pdMS_TO_TICKS(nod.suspended || !nod.mounted ? 8 : 2));
+}
 
 static void mic_worker(void *arg) {
     (void)arg;
     permission_t p={0};
     uint32_t generation=0, last=esp_timer_get_time()/1000;
-    bool live=false, gate=false;
+    bool live=false, gate=false, running=false;
     uint32_t sequence=0;
     int32_t dc=0;
     while (true) {
+        if (!capture_wanted()) {
+            nod.permit=false;
+            if (gate) {
+                gpio_set_level(GPIO_GATE_N,1);
+                gate=false;
+            }
+            nod.gate_active=gpio_get_level(GPIO_GATE_N)==0;
+            if (running) {
+                ESP_ERROR_CHECK(i2s_channel_disable(mic_rx));
+                running=false;
+            }
+            p=(permission_t){0};
+            live=false;
+            idle();
+            continue;
+        }
+        if (!running) {
+            ESP_ERROR_CHECK(i2s_channel_enable(mic_rx));
+            running=true;
+        }
         int16_t buf[BLOCK];
         size_t read=0;
         esp_err_t e=i2s_channel_read(mic_rx,buf,sizeof(buf),&read,20);
@@ -31,6 +60,7 @@ static void mic_worker(void *arg) {
             generation=nod.generation;
             sequence=nod.mic_seq;
             p=(permission_t){0};
+            last=now;
         }
         if (gate!=want) {
             gpio_set_level(GPIO_GATE_N,want ? 0 : 1);
@@ -43,12 +73,18 @@ static void mic_worker(void *arg) {
         last=now;
         if (send!=live) {
             dc=0;
+            // Never consume an intervening revocation as our own edge.
+            uint32_t expected=sequence;
+            if (!atomic_compare_exchange_strong(&nod.mic_seq,&expected,sequence+1)) {
+                nod.permit=false;
+                live=false;
+                continue;
+            }
+            sequence++;
             live=send;
-            // Don't reset the warm-up on the producer's own edge.
-            sequence=++nod.mic_seq;
         }
-        nod.permit=send;
-        if (!send) continue;
+        nod.permit=send && sequence==nod.mic_seq && capture_wanted();
+        if (!nod.permit) continue;
         int peak=0;
         for(int i=0;i<BLOCK;i++) {
             // DC rejection and conservative voice boost, with headroom.
@@ -68,18 +104,36 @@ static void speaker_worker(void *arg) {
     (void)arg;
     uint32_t generation=0;
     int32_t dc=0;
-    bool amp=false;
+    bool amp=false, running=false;
     while (true) {
+        if (!playback_wanted() || (running && generation!=nod.play_seq)) {
+            gpio_set_level(GPIO_AMP_EN,0);
+            amp=false;
+            if (running) {
+                ESP_ERROR_CHECK(i2s_channel_disable(speaker_tx));
+                running=false;
+            }
+            stream_discard(&nod.speaker);
+            dc=0;
+            idle();
+            continue;
+        }
+        if (!running) {
+            // DMA memory survives disable. Clear every descriptor before
+            // restarting, even across a rapid suspend/resume or mute edge.
+            static const int32_t silence[DMA_BLOCKS*2*BLOCK]={0};
+            size_t loaded=0;
+            generation=nod.play_seq;
+            ESP_ERROR_CHECK(i2s_channel_preload_data(speaker_tx,silence,sizeof(silence),&loaded));
+            ESP_ERROR_CHECK(loaded==sizeof(silence) ? ESP_OK : ESP_FAIL);
+            ESP_ERROR_CHECK(i2s_channel_enable(speaker_tx));
+            running=true;
+        }
         int16_t mono[BLOCK]={0};
         int32_t frame[2*BLOCK];
         size_t written=0;
-        bool active=ready() && nod.playing && !nod.spk_mute;
-        if (!active || generation!=nod.play_seq) {
-            stream_discard(&nod.speaker);
-            generation=nod.play_seq;
-            dc=0;
-        } else render_block(&nod.speaker,mono,nod.spk_gain);
-        bool enable=active && nod.speaker.primed;
+        render_block(&nod.speaker,mono,nod.spk_gain);
+        bool enable=playback_wanted() && generation==nod.play_seq && nod.speaker.primed;
         if (enable!=amp) {
             gpio_set_level(GPIO_AMP_EN,enable);
             amp=enable;
@@ -105,9 +159,10 @@ static void speaker_worker(void *arg) {
     }
 }
 
+#ifndef NOD_IO_TEST
 void io_start(void) {
     i2s_chan_config_t c=I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0,I2S_ROLE_MASTER);
-    c.dma_desc_num=6;
+    c.dma_desc_num=DMA_BLOCKS;
     c.dma_frame_num=BLOCK;
     ESP_ERROR_CHECK(i2s_new_channel(&c,NULL,&mic_rx));
     i2s_pdm_rx_config_t pdm={
@@ -128,8 +183,7 @@ void io_start(void) {
                    .din=I2S_GPIO_UNUSED,.mclk=I2S_GPIO_UNUSED}
     };
     ESP_ERROR_CHECK(i2s_channel_init_std_mode(speaker_tx,&i2s));
-    ESP_ERROR_CHECK(i2s_channel_enable(speaker_tx));
-    ESP_ERROR_CHECK(i2s_channel_enable(mic_rx));
     ESP_ERROR_CHECK(xTaskCreatePinnedToCore(mic_worker,"pdm-in",4096,NULL,17,NULL,1)==pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
     ESP_ERROR_CHECK(xTaskCreatePinnedToCore(speaker_worker,"i2s-out",4096,NULL,16,NULL,1)==pdPASS ? ESP_OK : ESP_ERR_NO_MEM);
 }
+#endif

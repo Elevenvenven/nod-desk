@@ -12,7 +12,7 @@ static void bar(uint16_t *r,int x,int y,int width) {
 void draw_face(uint16_t *r,int mode,unsigned ms,bool wink,bool listen,int level) {
     memset(r,0,12*sizeof(*r));
     bool blink=(ms%4300)<125;
-    if (listen) {
+    if (listen && mode==CALL) {
         // A moving sound envelope, not a recording indicator.
         for (int i=0;i<7;i++) {
             int h=1+((level*(2+((i*11+ms/75)%5)))/165);
@@ -21,6 +21,8 @@ void draw_face(uint16_t *r,int mode,unsigned ms,bool wink,bool listen,int level)
         }
         return;
     }
+    // Speech input must not animate the mouth or override other statuses.
+    if (listen) level=0;
     if (mode==CUSTOM) {
         for (int y=0;y<12;y++) r[y]=nod.custom[y];
         return;
@@ -90,17 +92,17 @@ bool command(const uint8_t *b,unsigned n) {
             for(int i=0;i<12;i++) nod.custom[i]=(uint16_t)(b[4+2*i]<<8 | b[5+2*i]);
             nod.mode=CUSTOM;
             break;
-        case 5: // local owner setting, no recording trigger
-            if (b[3]>1 || memcmp(b+4,"LOCK",4) || nod.storage_error || nod.download) return false;
-            if (nod.lock_requested!=(b[3]!=0)) {
-                nod.lock_requested=b[3]!=0;
+        case 5: // session only; no NVS write or power-loss window
+            if (b[3]>1 || memcmp(b+4,"LOCK",4) || !nod.mounted || nod.suspended || nod.download) return false;
+            if (nod.mic_unlocked!=(b[3]==0)) {
+                nod.mic_unlocked=b[3]==0;
                 nod.permit=false;
                 nod.mic_seq++;
             }
             break;
         case 0x70: // explicit USB maintenance, locked and idle only
-            if (b[3]!=0xB1 || memcmp(b+4,"NOD-USB-ROM",11) || !nod.lock_requested ||
-                !nod.lock_stored || nod.storage_error || nod.playing || nod.capturing ||
+            if (b[3]!=NOD_REV || memcmp(b+4,"NOD-USB-ROM",11) || nod.mic_unlocked ||
+                nod.download || nod.playing || nod.capturing ||
                 nod.gate_active || !nod.mounted || nod.suspended) return false;
             nod.download=true;
             break;
@@ -115,8 +117,8 @@ void telemetry(uint8_t *b) {
     b[4]=nod.permit | nod.capturing<<1 | nod.playing<<2 | nod.mic_mute<<3 |
           nod.spk_mute<<4 | nod.panel_ok<<5 | mic_locked()<<6 | nod.suspended<<7;
     b[5]=nod.level;
-    b[6]=nod.storage_error | ((nod.lock_requested!=nod.lock_stored)<<1) | (nod.gate_active<<2);
-    b[7]=0xB1;
+    b[6]=nod.gate_active<<2; // former NVS error/pending bits 0..1 reserved
+    b[7]=NOD_REV;
     const uint32_t v[]={nod.speaker.underrun,nod.speaker.dropped,nod.mic.underrun,nod.mic.dropped,nod.i2c_errors,nod.dma_errors};
     for(unsigned i=0;i<6;i++) for(int j=0;j<4;j++) b[8+i*4+j]=(uint8_t)(v[i]>>(8*j));
 }
