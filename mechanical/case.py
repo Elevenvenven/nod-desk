@@ -26,8 +26,8 @@ CARD_WIDTH=74
 CARD_LENGTH=106
 CARD_SLOT=1.20
 CARD_DEPTH=2.0
-CARD_TILT=6.0
-CARD_Y=18.1
+CARD_TILT=12.0
+CARD_Y=17.80
 
 
 def paper(w,d,h,offset=0):
@@ -77,7 +77,7 @@ def cover():
     body+=extrude(unary_union(walls),2.30,SHEET+.13)
     # Four light wells. The MIC well has no shared transparent path.
     for x,y in status:
-        body+=extrude(disc(x,y,3.0)-disc(x,y,2.33),1.4,SHEET+.12)
+        body+=extrude(disc(x,y,3.67)-disc(x,y,2.87),1.4,SHEET+.12)
     # Isolate the optical module from the neighbouring amber pixels.
     body+=extrude(rect(48.6,9.04,55.4,9.82,.22),1.6,SHEET+.1)
     labels=unary_union([signature(),*[words(*v) for v in [
@@ -104,14 +104,14 @@ def diffuser():
 
 def lens(x=0,y=0):
     # Optional separate turned/acrylic or resin inserts, four identical.
-    return (extrude(disc(x,y,1.46),1.62,7.08)+extrude(disc(x,y,2.10),4.35,5.40))
+    return (extrude(disc(x,y,1.46),1.62,7.08)+extrude(disc(x,y,2.60),4.35,5.40))
 
 
 def block(x,y,w,h,z,lo=0):
     return extrude(rect(x-w/2,y-h/2,x+w/2,y+h/2),lo,z)
 
 
-def electronics():
+def electronics(with_nuts=True):
     # Modelling envelopes with manufacturing margin, not vendor STEP.
     blocks=[extrude(rect(0,0,100,80,4),-1.6,0)]
     for ref,p in parts.items():
@@ -130,8 +130,9 @@ def electronics():
                 "U11":(5.2,6.4,2.1),"U5":(3.25,3.25,1.4)
             }.get(ref,(3.45,3.25,2.1))
         blocks.append(block(p["x"],p["y"],w,h,z))
-    for x,y in holes:
-        blocks.append(extrude(disc(x,y,3.15),-5.2,-1.6))
+    if with_nuts:
+        for x,y in holes:
+            blocks.append(extrude(disc(x,y,3.15),-5.2,-1.6))
     return M.batch_boolean(blocks,m.OpType.Add)
 
 

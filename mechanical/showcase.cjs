@@ -21,11 +21,11 @@ const files={
    if(!file)return route.fulfill({contentType:"text/html",body:'<style>body{margin:0}</style><script type="importmap">{"imports":{"three":"/three.module.js"}}</script>'});
    if(files[file])return route.fulfill({contentType:"application/javascript",path:path.join(three,files[file])});
    if(file==="PCB-front.png"||file==="PCB-back.png")return route.fulfill({path:path.join(artwork,file)});
-   if(["Nod-stand.stl","Nod-fascia.stl","Nod-bar.stl","Nod-lens.stl","Xiaoxing.svg"].includes(file))return route.fulfill({path:path.join(dir,file)});
+   if(["Nod-stand.stl","Nod-fascia.stl","Nod-bar.stl","Nod-lens.stl","Nod-M1-keeper.stl","Nod-M1-shell.stl","Xiaoxing.svg"].includes(file))return route.fulfill({path:path.join(dir,file)});
    return route.abort();
  });
  await page.goto("http://render.invalid/");
- await page.evaluate(async parts=>{
+ await page.evaluate(async ({parts,mount})=>{
    const T=await import("three"),{STLLoader}=await import("/loader.js"),{RoomEnvironment}=await import("/lights.js"),{RoundedBoxGeometry}=await import("/round.js");
    const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
    renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
@@ -48,9 +48,9 @@ const files={
      const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
    }
    const base=await new STLLoader().loadAsync("Nod-stand.stl");
-   add(scene,base,slate);
+   const plinth=add(scene,base,slate);
    const stand=new T.Group();scene.add(stand);
-   stand.rotation.x=78*Math.PI/180;stand.position.set(0,-5,3.6);
+   stand.rotation.x=78*Math.PI/180;stand.position.set(0,-5,4.6);
    const panel=new T.Group();stand.add(panel);panel.position.set(-50,80,.8);
    const box=(x,y,z,w,h,d,m,r=.05)=>add(panel,new RoundedBoxGeometry(w,h,d,2,r),m,x,-y,z);
    function disk(x,y,z,r,h,m) {
@@ -118,16 +118,50 @@ const files={
    dc.beginPath();dc.moveTo(752,42);dc.quadraticCurveTo(812,-3,838,59);dc.lineTo(808,107);dc.fill();
    dc.fillStyle="#178cde";dc.beginPath();dc.ellipse(828,94,17,31,.8,0,Math.PI*2);dc.fill();
    const map=new T.CanvasTexture(ticket); map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
-   const memo=new T.Group();scene.add(memo);memo.position.set(0,18.1,2);memo.rotation.x=-Math.PI/30;
+   const memo=new T.Group();scene.add(memo);memo.position.set(0,17.8,2);memo.rotation.x=-Math.PI/15;
    add(memo,new RoundedBoxGeometry(74,.52,106,2,.24),mat(0xfff4cd),0,0,53);
    const label=add(memo,new T.PlaneGeometry(74,106),new T.MeshStandardMaterial({map,roughness:.89}),0,-.28,53);label.rotation.x=Math.PI/2;
    const fasteners=new T.Group();panel.add(fasteners);
    for(const x of [4.5,95.5])for(const y of [4.5,75.5]){
       const cap=disk(x,y,8.15,2.95,1.82,steel);
-      const shank=disk(x,y,1.25,1.47,12,steel);
+      const shank=disk(x,y,1.25,1.47,12,steel);shank.name="bolt";
       const slot1=box(x,y,9.065,3.3,.52,.12,dark),slot2=box(x,y,9.065,.52,3.3,.12,dark);
       for(const o of [cap,slot1,slot2,shank])fasteners.add(o);
    }
+   // The two printed clamp parts use opposite print orientations.
+   const mountGroup=new T.Group();panel.add(mountGroup);
+   const cold=mat(0x467172,.55,.10), polymer=mat(0x254344,.64), nickel=mat(0xb1bec5,.27,.78);
+   const keeper=add(mountGroup,await new STLLoader().loadAsync("Nod-M1-keeper.stl"),cold,0,0,-1.6-mount.keeper_height_mm);
+   const shell=add(mountGroup,await new STLLoader().loadAsync("Nod-M1-shell.stl"),polymer,0,0,-1.6-mount.split_mm);
+   shell.scale.z=-1;
+   const cores=new T.Group(),pads=new T.Group(),nuts=new T.Group();
+   mountGroup.add(cores,pads,nuts);
+   for(const [x,y] of mount.disc_centres_front_xy_mm){
+     const part=disk(x,y,-15.80,7.5,3,nickel);cores.add(part);
+     cores.add(disk(x,y,-14.02,6.75,.48,white));
+     const pad=disk(x,y,-18.50,9,.30,mat(0x182526,.85));pads.add(pad);
+   }
+   for(const [x,y] of mount.bolt_centres_front_xy_mm){
+     const h=add(nuts,new T.CylinderGeometry(3.167,3.167,2.4,6),steel,x,-y,-16.15);
+     h.rotation.x=Math.PI/2;h.rotation.y=Math.PI/6;
+     nuts.add(disk(x,y,-17.37,1.48,.12,polymer));
+   }
+   // An example steel instrument enclosure and strain-relieved cable.
+   const wall=new T.Group();panel.add(wall);
+   const wallcoat=mat(0x51666a,.64,.2),edging=mat(0x34494d,.52,.27);
+   const wallBox=(x,y,z,w,h,d,m,r)=>add(wall,new RoundedBoxGeometry(w,h,d,3,r),m,x,-y,z);
+   wallBox(0,0,-30.65,1100,680,18,edging,.4);
+   wallBox(-52,52,-20.65,380,382,4,wallcoat,1.45);
+   wallBox(326,52,-20.65,370,382,4,wallcoat,1.45);
+   for(let i=0;i<6;i++){
+     wallBox(112,18+7*i,-18.41,32,2.4,.6,edging,.29);
+     wallBox(112,17.1+7*i,-17.98,32,2.25,1.9,wallcoat,.86);
+   }
+   const boot=mat(0x19282a,.65);
+   wallBox(-7.34,23.36,1.55,13.1,11.65,6.28,boot,.88);
+   wallBox(-15.4,23.36,1.55,4.6,6.0,4.52,boot,.92);
+   const cord=new T.CatmullRomCurve3([[-16,-23.36,1.55],[-26,-23.36,1.55],[-35,-27,1.55],[-41,-40,1.55],[-43,-78,-1],[-48,-145,-6]].map(p=>new T.Vector3(...p)));
+   add(wall,new T.TubeGeometry(cord,58,1.58,18,false),boot);
    // Meter-accessible through pads, nominal component envelopes, no invented ports.
    for(const [ref,p] of Object.entries(parts)){
      const {x,y}=p;
@@ -185,8 +219,23 @@ const files={
    const ambient=new T.HemisphereLight(0xf6fbff,0xdde9e2,.96);scene.add(ambient);
    window.shot=(view)=>{
      const withFace=view!==2, front=view===0||view===4, split=view===3;
-     const live=withFace&&!split&&view!==5&&view!==6;
-     memo.visible=view===5;
+     const magnetic=view>=7, back=view===7||view===8||view===10, dismount=view===8, installed=view===9;
+     const live=withFace&&!split&&view!==5&&view!==6&&!back;
+     mountGroup.visible=magnetic;
+     wall.visible=installed;
+     plinth.visible=ground.visible=!installed&&!dismount;
+     stand.rotation.x=(installed||dismount?90:78)*Math.PI/180;
+     stand.position.set(0,installed||dismount?0:-5,installed||dismount?0:4.6);
+     keeper.position.z=-1.6-mount.keeper_height_mm-(dismount?22:0);
+     cores.position.z=dismount?-54:0;
+     shell.position.z=-1.6-mount.split_mm-(dismount?92:0);
+     pads.position.z=dismount?-114:0;
+     nuts.position.z=dismount?-123:0;
+     for(const obj of fasteners.children)if(obj.name==="bolt"){
+       obj.scale.y=magnetic?25/12:1;
+       obj.position.z=magnetic?-5.25:1.25;
+     }
+     memo.visible=view===5||view===10;
      trim.visible=withFace; trim.position.z=split?28:0;
      const shades=[0x178aed,0x159eed,0x1baee8,0x13bcdc,0x19d3c6,0x27d7b6,0x65dca6,0xe5da66,0xffb437];
      for(let i=0;i<12;i++){
@@ -202,11 +251,16 @@ const files={
      cover.material.vertexColors=view!==4;cover.material.needsUpdate=true;
      cover.material.color.setHex(view===4?0xe3e5de:0xffffff);
      film.visible=withFace && view!==4;
-     if(split)camera.position.set(-452,-294,233);
+     if(dismount)camera.position.set(-541,385,271);
+     else if(installed)camera.position.set(-228,-356,167);
+     else if(back)camera.position.set(-155,410,165);
+     else if(split)camera.position.set(-452,-294,233);
      else if(view===5)camera.position.set(-110,-475,177);
      else if(view===6)camera.position.set(228,-351,187);
      else camera.position.set(front?-32:-164,front?-385:-370,front?145:212);
-     camera.lookAt(0,split?-28:1,split?51:view===5?54:42);
+     camera.lookAt(installed?-7:0,dismount?60:back?12:split?-28:1,split?51:view===5||view===10?54:42);
+     if(back){fill.position.set(43,140,183);fill.intensity=1.55;}
+     else {fill.position.set(140,-55,65);fill.intensity=.82;}
      const rows=[0,0,0,0x1800,0x183c,0x1800,0,0,0x420,0x3e0,0x40,0];
      for(let i=0;i<192;i++){
         const active=live&&!!(rows[Math.floor(i/16)]&(1<<(15-i%16)));
@@ -218,10 +272,10 @@ const files={
      renderer.render(scene,camera);
      return renderer.domElement.toDataURL('image/png').split(',')[1];
    };
- },JSON.parse(fs.readFileSync(path.join(dir,board))).parts);
- for (let i of [0,1,2,3,4,5,6]) {
+ },{parts:JSON.parse(fs.readFileSync(path.join(dir,board))).parts,mount:JSON.parse(fs.readFileSync(path.join(dir,"M1.json")))});
+ for (let i of (process.argv.length>2?process.argv.slice(2).map(Number):[0,1,2,3,4,5,6,7,8,9,10])) {
    let data=await page.evaluate((i)=>window.shot(i),i);
-   const names=["Nod-front","Nod-angle","Nod-bare","Nod-exploded","Nod-plain","Nod-note","Nod-off"];
+   const names=["Nod-front","Nod-angle","Nod-bare","Nod-exploded","Nod-plain","Nod-note","Nod-off","Nod-M1-back","Nod-M1-parts","Nod-M1-wall","Nod-M1-note"];
    fs.writeFileSync(path.join(artwork,names[i]+".png"),Buffer.from(data,'base64'));
  }
  } finally {await b.close();}

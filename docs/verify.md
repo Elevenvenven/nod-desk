@@ -13,6 +13,8 @@ python -m pip install -r tools/requirements.txt
 python tools/verify.py
 python tools/inspect_fab.py
 python mechanical/case.py
+python mechanical/magnetic.py
+python tools/pack.py
 ```
 
 Python 工具另需系统的 Cairo 运行库。校验器检查的是本次导出的 C1 快照，读取 XML 网表、板级清单、Gerber、钻孔、BOM、坐标及基础固件引脚。它会刷新报告。修改原理图或 PCB 后先在 KiCad 同步并重新导出所有相关文件，更新贴片库角度与验证基线，不能只替换 Gerber。结构件脚本读取 [board.json](../hardware/board.json)，仅在器件坐标和封装包络同步后有效。

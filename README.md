@@ -2,13 +2,29 @@
 
 **一块会眨眼的 USB-C 工位牌**　｜　石佚  ·  YI SHI　｜　BL-D1 Rev C1
 
-A button-free USB-C desk companion with a 16 × 12 amber face, a segmented RGB bar, audio and environmental sensors. Designed by Yi Shi. **Hardware prototype. No physical bring-up yet.**
+A button-free USB-C desk companion with a 16 × 12 amber face, a segmented RGB bar, USB audio, environmental sensors and a removable magnetic back. Designed by Yi Shi. **Hardware prototype. No physical bring-up yet.**
 
 <p align="center">
-  <img src="media/Nod-angle.png" width="72%" alt="东小杏工位牌 C1 的装配渲染图，显示像素表情和分段彩灯">
+  <img src="media/Nod-angle.png" width="48%" alt="东小杏 C1 桌面立式工位牌">
+  <img src="media/Nod-M1-wall.png" width="48%" alt="东小杏 C1 磁吸在钢制工位隔板上">
 </p>
 
 上面是 CAD 装配渲染。配色、烟色透光膜、像素表情和灯条点亮效果用于说明设计意图。实物尚未制造，当前基础固件未驱动 C1 新增的灯条和传感器。
+
+## 桌立和磁吸共用一块板
+
+[**M1 磁吸背架**](docs/magnetic.md)用四颗 M3 尼龙螺钉，沿用工牌角孔。四枚 Ø15 × 3 mm 圆片磁铁封在两件绝缘打印件之间。把工牌从钢制隔板取下来，可以直接放回桌面底座。磁铁、防滑垫和螺钉需另购。吸附力、抗滑和线缆拉力尚未实测。
+
+| 下载 | 怎么用 |
+| --- | --- |
+| [嘉立创 PCB 与贴片套件](kits/Nod-C1-JLC.zip) | 先解压外层，再分别使用里面的 Gerber ZIP、BOM 和 CPL |
+| [C1 桌面与 M1 磁吸打印套件](kits/Nod-C1-M1-print.zip) | 6 个 STL，按 PRINT.csv 中的数量和用途选择。尺寸单位为毫米 |
+| [磁吸安装与首件试验](docs/magnetic.md) · [文件校验值](kits/SHA256SUMS) | 装背架用 M3 × 25，只装正面板用 M3 × 12 |
+
+<p align="center">
+  <img width="48%" src="media/Nod-M1-back.png" alt="装上背架后可直接插回底座">
+  <img width="48%" src="media/Nod-M1-parts.png" alt="磁吸背架、封装圆片和防滑贴分解图">
+</p>
 
 ## 放在工位上
 
@@ -38,7 +54,7 @@ A button-free USB-C desk companion with a 16 × 12 amber face, a segmented RGB b
 | --- | --- |
 | 原理图与 PCB | [ERC](hardware/ERC.txt) 0 错误、0 警告，[DRC](hardware/DRC.txt) 0 违规、0 未连接、0 封装错误 |
 | 制造导出 | [交叉检查](hardware/release-check.txt)覆盖 34 行 BOM、284 个正面贴装位、811 个顶层钢网开口、4 层铜与钻孔 |
-| 结构 | [4 个实体模型](mechanical/dimensions.json)均为闭合网格，14 组名义包络相交体积为零 |
+| 结构 | [4 个桌面模型](mechanical/dimensions.json)和 [2 个磁吸背架模型](mechanical/M1.json)均为闭合网格，14 + 12 组名义干涉检查通过 |
 | 固件 | 保留基础 USB 音频、麦克风门控、点阵与状态灯源码。C1 辅助总线、RGB 与传感器尚待实板调试 |
 | 实物 | 待厂商核料及工艺确认、首件焊接、上电、USB 枚举、光学与声学测试 |
 

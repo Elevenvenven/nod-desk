@@ -16,7 +16,7 @@ FRONT=7.25
 SHEET=5.55
 TILT=12
 SLOT=2.15
-FOOT=3.6
+FOOT=4.6
 def disc(x,y,r):
     return Point(x,-y).buffer(r,quad_segs=14)
 
@@ -63,7 +63,7 @@ def words(x,y,s,h=2.45,t=.44):
 def stand():
     # Cartesian XY footprint of the stand. The near edge is -Y.
     base=extrude(rect(-40,-25,40,25,6),0,4.0)
-    rail=extrude(rect(-40,-5,40,14,3),3.5,11.2)
+    rail=extrude(rect(-40,-5,40,14,3),3.5,12.2)
     slot=M.cube((84,SLOT,25)).translate((-42,-SLOT/2,0)).rotate((-TILT,0,0)).translate((0,-5,FOOT))
     return (base+rail)-slot-extrude(words(0,19,"B E N C H L O O P",3.0,.55),3.45,4.1)
 
