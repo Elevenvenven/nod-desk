@@ -1,0 +1,228 @@
+/* CAD preview only. Rendering is offline. From this directory run in a local
+   Node environment containing three@0.181.2 and playwright@1.56.1 + Chromium. */
+const {chromium}=require("playwright");
+const fs=require("node:fs"), path=require("node:path");
+const dir=__dirname;
+const artwork=path.join(dir,"../media");
+const board="../hardware/board.json";
+const three=path.resolve(require.resolve("three"),"../..");
+const files={
+  "three.module.js": "build/three.module.js","three.core.js":"build/three.core.js",
+  "loader.js":"examples/jsm/loaders/STLLoader.js","lights.js":"examples/jsm/environments/RoomEnvironment.js",
+  "round.js":"examples/jsm/geometries/RoundedBoxGeometry.js"
+};
+(async()=>{
+ const b=await chromium.launch({headless:true,args:["--enable-unsafe-swiftshader"]});
+ try {
+ const page=await b.newPage({viewport:{width:1880,height:1520},deviceScaleFactor:1});
+ page.on("pageerror",err=>console.error(err));
+ await page.route("**/*",route=>{
+   const file=new URL(route.request().url()).pathname.slice(1);
+   if(!file)return route.fulfill({contentType:"text/html",body:'<style>body{margin:0}</style><script type="importmap">{"imports":{"three":"/three.module.js"}}</script>'});
+   if(files[file])return route.fulfill({contentType:"application/javascript",path:path.join(three,files[file])});
+   if(file==="PCB-front.png"||file==="PCB-back.png")return route.fulfill({path:path.join(artwork,file)});
+   if(["Nod-stand.stl","Nod-fascia.stl","Nod-bar.stl","Nod-lens.stl","Xiaoxing.svg"].includes(file))return route.fulfill({path:path.join(dir,file)});
+   return route.abort();
+ });
+ await page.goto("http://render.invalid/");
+ await page.evaluate(async parts=>{
+   const T=await import("three"),{STLLoader}=await import("/loader.js"),{RoomEnvironment}=await import("/lights.js"),{RoundedBoxGeometry}=await import("/round.js");
+   const scene=new T.Scene(),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});
+   renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);
+   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+   renderer.outputColorSpace=T.SRGBColorSpace;
+   document.body.appendChild(renderer.domElement);
+   const pm=new T.PMREMGenerator(renderer);
+   scene.environment=pm.fromScene(new RoomEnvironment(),.1).texture;
+   scene.environmentIntensity=.49;
+   const camera=new T.PerspectiveCamera(17,innerWidth/innerHeight,1,1800);
+   camera.up.set(0,0,1);
+   function mat(color,roughness=.65,metalness=.02,emissive=0){
+     return new T.MeshStandardMaterial({color,roughness,metalness,emissive});
+   }
+   const cream=mat(0xe3e5de,.69),dark=mat(0x172129,.63),slate=mat(0x224748),white=mat(0xeeeadd,.55),
+   ink=mat(0x435456), steel=mat(0x8a9695,.27,.6), solder=mat(0x9b9f98,.48,.65),
+   copper=mat(0xb98f53,.3,.5),black=mat(0x10151a),amber=mat(0xff9e18,.39,.02,0xff7803),
+   lime=mat(0x33e4a2,.31,.02,0x15d575),coral=mat(0xe77046,.45,.01), pcb=mat(0x112f2d,.75);
+   function add(parent,geo,m,x=0,y=0,z=0) {
+     const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;
+   }
+   const base=await new STLLoader().loadAsync("Nod-stand.stl");
+   add(scene,base,slate);
+   const stand=new T.Group();scene.add(stand);
+   stand.rotation.x=78*Math.PI/180;stand.position.set(0,-5,3.6);
+   const panel=new T.Group();stand.add(panel);panel.position.set(-50,80,.8);
+   const box=(x,y,z,w,h,d,m,r=.05)=>add(panel,new RoundedBoxGeometry(w,h,d,2,r),m,x,-y,z);
+   function disk(x,y,z,r,h,m) {
+     let obj=add(panel,new T.CylinderGeometry(r,r,h,48),m,x,-y,z);
+     obj.rotation.x=Math.PI/2;return obj;
+   }
+   const face=await new STLLoader().loadAsync("Nod-fascia.stl");
+   // Paint-filled reliefs are optional. Plain resin is shown separately.
+   const colors=[[.36,ink.color],[.43,new T.Color(0x282127)],[.27,new T.Color(0xfa8179)],
+                 [.20,new T.Color(0xffc329)],[.13,new T.Color(0x168cde)]];
+   // Colour-fill engraved labels and the screen recess in the optional trim.
+   const pos=face.attributes.position, colours=[];
+   for(let i=0;i<pos.count;i+=3){
+      let x=0,y=0,z=0;
+      for(let j=0;j<3;j++){x+=pos.getX(i+j)/3;y+=pos.getY(i+j)/3;z+=pos.getZ(i+j)/3;}
+      const grid=[0,1,2].every(k=>pos.getX(i+k)>37.42&&pos.getX(i+k)<87.1&&pos.getY(i+k)>10.4&&pos.getY(i+k)<47.7);
+      const fill=colors.find(([d])=>Math.abs(d-z)<.001);
+      const col=grid ? dark.color : (fill ? fill[1] : cream.color);
+      for(let j=0;j<3;j++)colours.push(col.r,col.g,col.b);
+   }
+   face.setAttribute("color",new T.Float32BufferAttribute(colours,3));
+   const cover=add(panel,face,new T.MeshStandardMaterial({vertexColors:true,roughness:.72}),0,0,7.25);
+   cover.rotation.x=Math.PI;
+   // Optional 50 x 38 mm smoke film, not part of the printed STL or PCB.
+   const filmMat=mat(0x0c161b,.42,.13);
+   filmMat.color.setHex(0x121c20);
+   const film=box(62.25,29.05,7.39,50,38,.25,filmMat,.1);film.castShadow=false;
+   const outline=new T.Shape();
+   outline.moveTo(4,0);outline.lineTo(96,0);outline.quadraticCurveTo(100,0,100,-4);
+   outline.lineTo(100,-76);outline.quadraticCurveTo(100,-80,96,-80);outline.lineTo(4,-80);
+   outline.quadraticCurveTo(0,-80,0,-76);outline.lineTo(0,-4);outline.quadraticCurveTo(0,0,4,0);
+   const plate=add(panel,new T.ExtrudeGeometry(outline,{depth:1.6,bevelEnabled:false}),pcb,0,0,-1.6);
+   async function surface(file,z,back) {
+     const tex=await new T.TextureLoader().loadAsync(file);
+     tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
+     const m=new T.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.5,roughness:.64});
+     const o=add(panel,new T.PlaneGeometry(100,80),m,50,-40,z);
+     if(back)o.rotation.y=Math.PI;
+   }
+   await surface("PCB-front.png",.01,false);
+   await surface("PCB-back.png",-1.61,true);
+   const trim=new T.Group();panel.add(trim);
+   const pipe=await new STLLoader().loadAsync("Nod-bar.stl");
+   const lens=await new STLLoader().loadAsync("Nod-lens.stl");
+   const frost=mat(0x9aa9a2,.31,.07);
+   add(trim,pipe,frost,0,0,2.68);
+   const lamps=[],guides=[];
+   for(const x of [64,72,80,88])guides.push(add(trim,lens,frost,x,-4,1.62));
+   for(let i=0;i<12;i++){
+     const {x,y}=parts["D"+(301+i)];
+     box(x,y,.97,2.78,3.48,1.91,white,.11);
+     disk(x,y,1.92,1.07,.065,cream);
+     lamps.push(box(x,y,7.166,3.71,2.87,.116,frost,.057));
+   }
+   // Reverse slot takes a real 74 x 106 mm paper note. Printed face is illustrative.
+   const ticket=document.createElement("canvas");ticket.width=888;ticket.height=1272;
+   const dc=ticket.getContext("2d");
+   dc.fillStyle="#fff4cd";dc.fillRect(0,0,888,1272);
+   dc.fillStyle="#ffc54d";dc.fillRect(0,0,888,208);
+   dc.fillStyle="#183a39";dc.font='bold 56px "Noto Sans CJK SC",sans-serif';
+   dc.fillText("去实验室了",40,107);
+   dc.font='bold 70px "DejaVu Sans",sans-serif';dc.fillText("14:30",436,112);
+   dc.font='bold 43px "Noto Sans CJK SC",sans-serif';dc.fillText("回",674,106);
+   dc.font='bold 20px "DejaVu Sans",sans-serif';dc.fillText("IN THE LAB     /     BACK AT",41,162);
+   dc.beginPath();dc.moveTo(752,42);dc.quadraticCurveTo(812,-3,838,59);dc.lineTo(808,107);dc.fill();
+   dc.fillStyle="#178cde";dc.beginPath();dc.ellipse(828,94,17,31,.8,0,Math.PI*2);dc.fill();
+   const map=new T.CanvasTexture(ticket); map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
+   const memo=new T.Group();scene.add(memo);memo.position.set(0,18.1,2);memo.rotation.x=-Math.PI/30;
+   add(memo,new RoundedBoxGeometry(74,.52,106,2,.24),mat(0xfff4cd),0,0,53);
+   const label=add(memo,new T.PlaneGeometry(74,106),new T.MeshStandardMaterial({map,roughness:.89}),0,-.28,53);label.rotation.x=Math.PI/2;
+   const fasteners=new T.Group();panel.add(fasteners);
+   for(const x of [4.5,95.5])for(const y of [4.5,75.5]){
+      const cap=disk(x,y,8.15,2.95,1.82,steel);
+      const shank=disk(x,y,1.25,1.47,12,steel);
+      const slot1=box(x,y,9.065,3.3,.52,.12,dark),slot2=box(x,y,9.065,.52,3.3,.12,dark);
+      for(const o of [cap,slot1,slot2,shank])fasteners.add(o);
+   }
+   // Meter-accessible through pads, nominal component envelopes, no invented ports.
+   for(const [ref,p] of Object.entries(parts)){
+     const {x,y}=p;
+
+     if(["C","R"].includes(ref[0])){
+       const c=ref[0]=="C";
+       const f=p.fp.includes("1206")?2:p.fp.includes("0805")?1.3:1;
+       const m=box(x,y,.36*f,1.60*f,.8*f,.72*f,solder);
+       const v=box(x,y,.45*f,1*f,.81*f,.62*f,c?mat(0x9d8270):dark);
+       m.rotation.z=v.rotation.z=p.rot*Math.PI/180;
+     }
+   }
+   box(27.25,12.75,.41,18,25.5,.82,dark,.1);
+   box(27.25,15.7,1.88,17.6,18.9,2.16,steel,.35);
+   for(const i of [0,1,2,3,4,5,6,7,8,9,10,11,12,13]){
+     for(const x of [18.46,36.04])box(x,7.49+i*1.27,.34,.74,.78,.75,copper);
+     box(20.265+1.27*i,25.25,.34,.78,.74,.75,copper);
+   }
+   for(const k of ["U1","U2","U4","U5","U6","U7","D1","L1"]){
+     const {x,y}=parts[k], w=k=="U4"?6:k=="L1"?4:k=="U5"?3:1.75;
+     box(x,y,.54,w,Math.max(3,w),1.03,black,.12);disk(x-.32*w,y-.32*w,1.07,.12,.04,slate);
+   }
+   box(3.5,23.36,1.52,7.5,9,3.05,steel,.35);
+   box(-.28,23.36,1.5,.1,7.9,2.2,black,.04);
+   box(-.34,23.36,1.5,.12,6.5,.54,slate,.05);
+   box(14.5,51,2,15,15,4,dark,.6);
+   disk(14.5,51,4.03,2.5,.09,black);
+   box(93.5,13,.62,4,3,1.22,steel,.15);disk(93.5,13,1.26,.47,.1,black);
+   for(const [x,y,col] of [[72,4,cream],[80,4,cream],[88,4,cream],[64,4,cream]]){
+     box(x,y,.35,1.6,.8,.7,col,.12);
+   }
+   box(52,59.65,.46,5,5,.9,black,.09);disk(50.18,57.92,.925,.19,.02,steel);
+   box(52,5,.56,2,4,1.10,black,.13);disk(52,3.95,1.14,.59,.11,slate);disk(52,6.24,1.14,.57,.11,slate);
+   box(4.2,65.6,.45,1.5,1.5,.87,dark,.07);disk(4.2,65.6,.88,.23,.06,black);
+   box(3.6,37.25,.87,4.89,3.84,1.64,black,.15);disk(1.88,38.5,1.7,.2,.04,slate);
+   for(let j=0;j<4;j++)for(let side of [-1,1])box(1.695+1.27*j,37.25+2.4*side,.25,.38,1.26,.45,solder);
+   const led=[],glow=[];
+   const canvas=document.createElement("canvas");canvas.width=canvas.height=128;
+   const c=canvas.getContext("2d"),r=c.createRadialGradient(64,64,0,64,64,64);
+   r.addColorStop(0,"rgba(255,170,47,.93)");r.addColorStop(.39,"rgba(255,129,12,.48)");r.addColorStop(1,"rgba(255,112,11,0)");c.fillStyle=r;c.fillRect(0,0,128,128);
+   const flare=new T.SpriteMaterial({map:new T.CanvasTexture(canvas),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+   const lit=[],cellDark=mat(0x202a2d,.63,.03),cellOn=new T.MeshBasicMaterial({color:0xffbc30});
+   for(let i=0;i<192;i++){
+     const {x,y}=parts["D"+(101+i)];
+     led.push(box(x,y,.38,.8,1.6,.76,white,.1));
+     let light=new T.Sprite(flare);light.position.set(x,-y,7.55);light.scale.setScalar(5);light.renderOrder=4;panel.add(light);glow.push(light);
+     const window=box(x,y,7.57,1.99,2.07,.075,cellDark,.03);window.castShadow=false;lit.push(window);
+   }
+   const ground=add(scene,new T.PlaneGeometry(2000,2000),new T.ShadowMaterial({opacity:.17}),0,0,-.06);
+   ground.castShadow=false;
+   const key=new T.DirectionalLight(0xfff6eb,1.64);key.position.set(-90,-160,235);scene.add(key);
+   key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.00048;key.shadow.normalBias=.045;
+   Object.assign(key.shadow.camera,{left:-115,right:115,bottom:-112,top:112,near:10,far:480});
+   const fill=new T.DirectionalLight(0xf1f6ff,.82);fill.position.set(140,-55,65);scene.add(fill);
+   const ambient=new T.HemisphereLight(0xf6fbff,0xdde9e2,.96);scene.add(ambient);
+   window.shot=(view)=>{
+     const withFace=view!==2, front=view===0||view===4, split=view===3;
+     const live=withFace&&!split&&view!==5&&view!==6;
+     memo.visible=view===5;
+     trim.visible=withFace; trim.position.z=split?28:0;
+     const shades=[0x178aed,0x159eed,0x1baee8,0x13bcdc,0x19d3c6,0x27d7b6,0x65dca6,0xe5da66,0xffb437];
+     for(let i=0;i<12;i++){
+       const on=live&&i<shades.length;
+       lamps[i].visible=withFace && !split && on;
+       if(on) lamps[i].material=new T.MeshBasicMaterial({color:shades[i]});
+     }
+     for(let i=0;i<4;i++)guides[i].material=live&&i===2?amber:frost;
+     cover.visible=fasteners.visible=film.visible=withFace;
+     cover.position.z=7.25+(split?49:0);
+     fasteners.position.z=split?64:0;
+     film.position.z=7.39+(split?54:0);
+     cover.material.vertexColors=view!==4;cover.material.needsUpdate=true;
+     cover.material.color.setHex(view===4?0xe3e5de:0xffffff);
+     film.visible=withFace && view!==4;
+     if(split)camera.position.set(-452,-294,233);
+     else if(view===5)camera.position.set(-110,-475,177);
+     else if(view===6)camera.position.set(228,-351,187);
+     else camera.position.set(front?-32:-164,front?-385:-370,front?145:212);
+     camera.lookAt(0,split?-28:1,split?51:view===5?54:42);
+     const rows=[0,0,0,0x1800,0x183c,0x1800,0,0,0x420,0x3e0,0x40,0];
+     for(let i=0;i<192;i++){
+        const active=live&&!!(rows[Math.floor(i/16)]&(1<<(15-i%16)));
+        led[i].material=active&&withFace&&!split?amber:white;glow[i].visible=active&&withFace&&!split;
+        lit[i].visible=withFace && view!==4;lit[i].material=active&&!split?cellOn:cellDark;
+        lit[i].position.z=7.57+(split?54:0);
+        glow[i].position.z=withFace?7.74:1;
+     }
+     renderer.render(scene,camera);
+     return renderer.domElement.toDataURL('image/png').split(',')[1];
+   };
+ },JSON.parse(fs.readFileSync(path.join(dir,board))).parts);
+ for (let i of [0,1,2,3,4,5,6]) {
+   let data=await page.evaluate((i)=>window.shot(i),i);
+   const names=["Nod-front","Nod-angle","Nod-bare","Nod-exploded","Nod-plain","Nod-note","Nod-off"];
+   fs.writeFileSync(path.join(artwork,names[i]+".png"),Buffer.from(data,'base64'));
+ }
+ } finally {await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

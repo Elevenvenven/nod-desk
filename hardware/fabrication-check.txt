@@ -1,0 +1,5 @@
+PASS U10 die centre clear of top copper, paste and mask openings over 0.86 x 1.50 mm.
+PASS U10 body 1.50 x 1.50 mm over no inner or bottom copper. Sample spacing 5 um.
+PASS all four layers clear over 17.40 x 5.60 mm below the radio antenna.
+PASS rendered 1:1 board proportions from actual Gerber copper, mask openings, silkscreen and 35 exposed holes/slots.
+LIMIT Board colours are illustrative. These local tests do not replace factory review.

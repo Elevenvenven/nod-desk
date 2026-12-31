@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.csv -text
+*.zip binary
+*.pdf binary
+*.png binary
+*.stl binary
+*.kicad_pcb text eol=lf
+*.routes text eol=lf

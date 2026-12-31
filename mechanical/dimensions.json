@@ -1,0 +1,75 @@
+{
+  "revision": "C1",
+  "name": "石佚  ·  YI SHI",
+  "mechanical_controls": 0,
+  "nominal_intersections_mm3": {
+    "pcb_vs_fascia": 0.0,
+    "plug_vs_fascia": 0.0,
+    "fascia_vs_stand": 0.0,
+    "pcb_vs_bar": 0.0,
+    "plug_vs_bar": 0.0,
+    "bar_vs_stand": 0.0,
+    "pcb_vs_indicators": 0.0,
+    "plug_vs_indicators": 0.0,
+    "indicators_vs_stand": 0.0,
+    "fascia_vs_bar": 0.0,
+    "fascia_vs_indicators": 0.0,
+    "pcb_vs_stand": 0.0,
+    "card_vs_stand": 0.0,
+    "card_vs_assembly": 0.0
+  },
+  "tilt_deg": 12,
+  "slot_mm": 2.15,
+  "pcb_mm": 1.6,
+  "accessories": {
+    "frosted_bar": 1,
+    "optional_indicator_lens": 4
+  },
+  "card_mm": [
+    74,
+    106,
+    0.8
+  ],
+  "card_tilt_deg": 6.0,
+  "card_gap_mm": 1.2,
+  "stand": {
+    "mm": [
+      80.0,
+      50.0,
+      13.5
+    ],
+    "cm3": 29.59,
+    "triangles": 2194,
+    "watertight": true
+  },
+  "fascia": {
+    "mm": [
+      100.0,
+      80.0,
+      7.25
+    ],
+    "cm3": 14.04,
+    "triangles": 82026,
+    "watertight": true
+  },
+  "bar": {
+    "mm": [
+      61.3,
+      5.2,
+      4.44
+    ],
+    "cm3": 0.815,
+    "triangles": 5632,
+    "watertight": true
+  },
+  "indicator": {
+    "mm": [
+      4.2,
+      4.2,
+      5.46
+    ],
+    "cm3": 0.044,
+    "triangles": 668,
+    "watertight": true
+  }
+}

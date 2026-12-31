@@ -1,0 +1,8 @@
+PASS 36 RGB sinks, 12 switched common anodes, independent enable, 50 mOhm input, ALS/IR, RH and AUX bus
+PASS USB polarity, two CC resistors, no mechanical controls, mic gate, BTL, pixel map, 13 GPIOs
+PASS BOM ↔ CPL, 284 unique placements, 34 lines, top only
+PASS Gerber decode, 4 copper layers, 100 x 80 mm at edge centreline, 4 corner arcs, 0 bottom paste
+PASS 811 top paste apertures mapped to 284 BOM refs, 192 pixel centroids and 24 polar package landmark sets
+PASS 693 plated 0.30 mm holes (all ViaDrill, 33 thermal, POFV required), 4 connector slots, 25 probe holes and 6 unplated holes
+PASS KiCad ERC, DRC, unconnected pads and footprint parity all zero
+LIMIT No stock reservation, factory DFM, assembly, acoustic or physical USB test.
