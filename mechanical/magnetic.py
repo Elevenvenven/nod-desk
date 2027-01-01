@@ -1,4 +1,4 @@
-"""Nod M2 magnetic back for the C2 board. Millimetres, XY viewed from the front.
+"""Nod M3 magnetic back for the C3 board. Millimetres, XY viewed from the front.
 Positive W is away from the PCB back. No magnets or glue touch the PCB.
 """
 from pathlib import Path
@@ -21,7 +21,7 @@ WALL=1.05
 FILM=.30
 DISC_D,DISC_H=15.,3.
 POCKET=15.70
-MAG=[(24.5,18.),(75.5,18.),(11.75,55.2),(88.25,55.2)]
+MAG=[(24.5,18.),(75.5,18.),(11.75,55.2),(88.25,55.2),(33.,103.),(67.,103.)]
 BOLT=25.
 BORE=3.70
 NUT_AF=5.90
@@ -48,7 +48,7 @@ def circles(places,r):
 
 
 def arc(a,b,c,d):
-    """Cubic curve joined to the four peripheral standoffs."""
+    """Cubic curve joined to the six peripheral standoffs."""
     line=[]
     for j in range(29):
         t=j/28
@@ -60,9 +60,11 @@ def arc(a,b,c,d):
 def plan():
     # Keep support arms inboard at the upper corners, outboard at the lower
     # stand edges. Leave the two I2C buses and the audio bank unobstructed.
-    l,r,bl,br=holes
-    a,b,c,d=MAG
-    ribs=[arc(l,(9.5,9.25),(14,10.7),a),arc(b,(86,10.7),(90.5,9.25),r),
+    l,r,bl,br,ll,rr=holes
+    a,b,c,d,e,f=MAG
+    ribs=[arc(bl,(4.5,86),(4.5,119),ll),arc(br,(95.5,86),(95.5,119),rr),
+          arc(bl,(14,81),(25,97),e),arc(br,(86,81),(75,97),f),
+          arc(e,(41,97),(59,97),f),arc(l,(9.5,9.25),(14,10.7),a),arc(b,(86,10.7),(90.5,9.25),r),
           arc(bl,(4.5,64),(5,59),c),arc(d,(95,59),(95.5,64),br),
           arc(a,(23,31),(20,43),c),arc(b,(77,31),(80,43),d),
           arc(a,(38,41),(62,29),d),arc(b,(62,41),(38,29),c)]
@@ -81,7 +83,7 @@ def holder():
     bores=circles(holes,BORE/2)
     plate=plan()-bores
     inner=extrude(plate,PILLAR,JOIN)
-    # Only these four annular lands contact the board.
+    # Only these six annular lands contact the board.
     for x,y in holes:
         inner+=extrude(disc(x,y,3.05)-bores,0,PILLAR+.35)
         inner+=extrude(disc(x,y,3.90)-bores,3.55,PILLAR+.24)
@@ -97,7 +99,7 @@ def holder():
         outer+=extrude(disc(x,y,4.23)-bores,JOIN,TAIL)
         outer-=extrude(hexagon(x,y,NUT_AF),SEAT,TAIL+.25)
     # Seen when removed from the wall. Text mirrored into the rear view.
-    label=words(50,35.25,"NOD / M2",3.05,.52)
+    label=words(50,35.25,"NOD / M3",3.05,.52)
     from shapely import affinity
     label=affinity.scale(label,xfact=-1,origin=(50,0))
     outer-=extrude(label,JOIN+1.95,JOIN+2.50)
@@ -121,6 +123,8 @@ def check(inner,outer):
     checks={}
     def pair(name,a,b):
         checks[name]=round(abs((a^b).volume()),6)
+    apertures=[(parts[f"D{i}"]["x"],parts[f"D{i}"]["y"]) for i in range(313,317)]
+    pair("rear_halo_paths",assembled,extrude(circles(apertures,5),0,22))
     pair("rear_probe_clearance",assembled,tool_volume())
     pair("inner_outer",inner,outer)
     pair("inner_magnets",inner,discs)
@@ -128,7 +132,7 @@ def check(inner,outer):
     pair("outer_nuts",outer,nuts)
     pair("shaft_frame",shafts,inner+outer)
     pair("electronics_frame",reference,on_board(inner+outer))
-    pair("outside_contact",inner+outer+nuts+shafts,extrude(rect(-5,-5,105,85),PLATE+.01,PLATE+2))
+    pair("outside_contact",inner+outer+nuts+shafts,extrude(rect(-5,-5,105,143),PLATE+.01,PLATE+2))
     base=foot()
     pair("stand_with_back",base,bodies)
     # Check an extra 0.30 mm shift towards the desk, then the desk slot,
@@ -150,6 +154,7 @@ def check(inner,outer):
         return min(math.hypot(max(0,shape.distance(Point(x,-y))-7.55),PCB+STOP) for x,y in MAG)
     distances={"closest_magnet_to_antenna_region_mm":round(clearance_to(rect(18,0,36.5,6.7)),2),
                "closest_magnet_to_speaker_region_mm":round(clearance_to(rect(6.7,43.2,22.3,58.8)),2),
+               "closest_magnet_to_boost_mm":round(clearance_to(rect(15.75,82.35,22.05,88.65)),2),
                "closest_magnet_to_inductor_region_mm":round(clearance_to(rect(22,31.1,26.6,35.7)),2),
                "screw_tip_recess_mm":round(PLATE-tail,2),
                "thread_beyond_nut_mm":round(tail-SEAT-NUT_HEIGHT,2),
@@ -184,7 +189,7 @@ def fastener_fit():
 def build():
     inner,outer=holder()
     checks,distances=check(inner,outer)
-    results={"product":"Nod C2","option":"M2","disc_centres_front_xy_mm":MAG,"bolt_centres_front_xy_mm":holes,
+    results={"product":"Nod C3","option":"M3","disc_centres_front_xy_mm":MAG,"bolt_centres_front_xy_mm":holes,
              "disc_nominal_mm":[DISC_D,DISC_H],"disc_count":len(MAG),"pocket_mm":[POCKET,round(PLATE-WALL-STOP,2)],
              "roof_mm":WALL,"nut_floor_mm":round(SEAT-JOIN,2),"keeper_height_mm":STOP,
              "nut_seat_mm":SEAT,"bore_mm":BORE,"pad_material":"Matte high-friction silicone with adhesive",
@@ -195,10 +200,10 @@ def build():
              "pcb_back_to_steel_mm":round(PLATE+FILM,2),"nominal_screw_with_fascia_mm":BOLT,
              "fastener_acceptance":fastener_fit(),
              "intersection_mm3":checks,"nominal_clearances":distances,
-             "inner":write("Nod-M2-keeper.stl",inner.mirror((0,0,1)).translate((0,0,STOP)),HERE),
-             "outer":write("Nod-M2-shell.stl",outer.mirror((0,1,0)).translate((0,0,-JOIN)),HERE),
+             "inner":write("Nod-M3-keeper.stl",inner.mirror((0,0,1)).translate((0,0,STOP)),HERE),
+             "outer":write("Nod-M3-shell.stl",outer.mirror((0,1,0)).translate((0,0,-JOIN)),HERE),
              "limits":"Nominal geometry only. No load, slip, drop, RF, audio, heat or print testing."}
-    (HERE/"M2.json").write_text(json.dumps(results,indent=2)+"\n")
+    (HERE/"M3.json").write_text(json.dumps(results,indent=2)+"\n")
     print(results["inner"],results["outer"])
 
 

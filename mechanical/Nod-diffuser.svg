@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="80mm" viewBox="0 0 100 80">
     <g fill="#173a39" font-family="sans-serif" text-anchor="middle">
-    <text x="50" y="7" font-size="3.4">NOD C2   /   DIFFUSER   /   1:1</text>
+    <text x="50" y="7" font-size="3.4">NOD C3   /   DIFFUSER   /   1:1</text>
     <text x="50" y="12" font-size="2.3">Print on paper at 100% and measure the 50 mm line.</text>
     <rect x="24.5" y="17.5" width="51.0" height="39.0" fill="none" stroke="#173a39" stroke-width=".16"/>
     <text x="50" y="36" font-size="4.1">51 x 39 mm</text>

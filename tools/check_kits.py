@@ -2,6 +2,8 @@
 from hashlib import sha256
 from io import BytesIO
 import json
+import re
+import csv
 from pathlib import Path
 import sys
 from zipfile import ZipFile
@@ -28,28 +30,31 @@ def check():
     for row in (kits/"SHA256SUMS").read_text().splitlines():
         sig,file=row.split()
         require(sig==sha256((kits/file).read_bytes()).hexdigest(),file)
-    with ZipFile(kits/"Nod-C2-JLC.zip") as z:
+    with ZipFile(kits/"Nod-C3-JLC.zip") as z:
         files={p.name:p for p in (base/"manufacturing").glob("BL-D1*")}
-        files["ORDER-C2.txt"]=base/"docs/ORDER-C2.txt"
+        files["ORDER-C3.txt"]=base/"docs/ORDER-C3.txt"
         require(set(files)==set(z.namelist()) and len(z.namelist())==4,"factory archive contents")
         for name,p in files.items():
             require(z.read(name)==p.read_bytes(),name)
-        with ZipFile(BytesIO(z.read("BL-D1-C2-Gerber.zip"))) as g:
+        with ZipFile(BytesIO(z.read("BL-D1-C3-Gerber.zip"))) as g:
             from verify import check_process
             check_process(json.loads(g.read("BL-D1-job.gbrjob")),(base/"hardware/BL-D1.kicad_pcb").read_text(encoding="utf8"))
-            ticket=z.read("ORDER-C2.txt").decode("utf-8-sig")
-            require(all(x in ticket for x in ("ENIG","3313","0.19 mm","0.5 oz","POFV","692","33","284","C2688664")), "order ticket missing process data")
+            ticket=z.read("ORDER-C3.txt").decode("utf-8-sig")
+            codes={row["编号"] for row in csv.DictReader(z.read("BL-D1-BOM.csv").decode("utf-8-sig").splitlines())}
+            mentioned=set(re.findall(r"C[0-9]{4,}",ticket))
+            require(mentioned <= codes,("Unknown purchasing ID on order ticket",mentioned-codes))
+            require(all(x in ticket for x in ("ENIG","3313","0.19 mm","0.5 oz","POFV","1013","33","330","C5149201","C262292","C967633","C2688664")), "order ticket missing process data")
             require(g.testzip() is None and len(g.namelist())==14,"Gerber archive")
     print("PASS three manufacturing files and order sheet byte-identical, nested Gerber CRC valid")
     bank={}
     dim=json.loads((base/"mechanical/dimensions.json").read_text())
-    opt=json.loads((base/"mechanical/M2.json").read_text())
-    require(dim["revision"]=="C2" and opt["option"]=="M2","mechanical revisions")
+    opt=json.loads((base/"mechanical/M3.json").read_text())
+    require(dim["revision"]=="C3" and opt["option"]=="M3","mechanical revisions")
     require(dim["screen"]==c.screen_specs(),"diffuser stock or size")
     require(opt["access_front_xy_mm"]=={ref:list(xy) for ref,xy in m.POINTS.items()},"probe map")
     require(opt["fastener_acceptance"]==m.fastener_fit(),"fastener stack")
     records=[dim["fascia"],dim["stand"],dim["indicator"],dim["bar"],opt["inner"],opt["outer"]]
-    with ZipFile(kits/"Nod-C2-M2-print.zip") as z:
+    with ZipFile(kits/"Nod-C3-M3-print.zip") as z:
         expected={row[0] for row in jobs}|{"PRINT.csv","Nod-diffuser.svg"}
         require(set(z.namelist())==expected and len(z.namelist())==len(expected),"print archive contents")
         template=z.read("Nod-diffuser.svg")
@@ -77,8 +82,8 @@ def check():
     rail=bank["bar"].translate((0,0,2.68))
     lenses=md.Manifold.batch_boolean([bank["lens"].translate((x,-y,1.62)) for x,y in c.status],md.OpType.Add)
     # Position printed pieces with rigid rotations and translations only.
-    keeper=bank["M2-keeper"].translate((0,0,-m.PCB-m.STOP))
-    shell=bank["M2-shell"].rotate((180,0,0)).translate((0,0,-m.PCB-m.JOIN))
+    keeper=bank["M3-keeper"].translate((0,0,-m.PCB-m.STOP))
+    shell=bank["M3-shell"].rotate((180,0,0)).translate((0,0,-m.PCB-m.JOIN))
     # Convert physical Z back to positive W for local pocket measurements.
     inner=m.on_board(keeper)
     outer=m.on_board(shell)
@@ -112,6 +117,10 @@ def check():
     fit("stand",body,stand)
     fit("card",body,card)
     fit("card slot",stand,card)
+    c.insert_checks(front,stand)
+    fit("light wells",frame,c.extrude(m.circles([(c.parts[f"D{i}"]["x"],126.5) for i in range(313,317)],5),-24,0))
+    require(len(centres)==len(holes)==6,"six contact points")
+    print("PASS EPD, flex, NTAG pocket, 4 rear light paths, six magnet and bolt locations")
     fit("PCB slot",stand,c.assembly_transform(parts+front))
     require(body.bounding_box()[2]>1,"ground contact")
     for x,y in centres:

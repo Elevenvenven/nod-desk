@@ -43,7 +43,7 @@ def estimate(width, pitch, n):
 if __name__=="__main__":
     # 1.90 mm centre distance between ESD pins, top traces above L2.
     results = [estimate(.19, 1.90, n) for n in (1,2,3)]
-    print("C2 uniform section, ohms:", *[f"{z:.2f}" for z in results])
+    print("C3 uniform section, ohms:", *[f"{z:.2f}" for z in results])
     if abs(results[-1] - results[-2]) > .5 or not 81 <= results[-1] <= 99:
         raise SystemExit("Check section convergence and geometry")
     print("Estimate only. No pad transitions, nearby metal or factory tolerances.")

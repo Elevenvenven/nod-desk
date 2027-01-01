@@ -21,7 +21,7 @@ const files={
    if(!file)return route.fulfill({contentType:"text/html",body:'<style>body{margin:0}</style><script type="importmap">{"imports":{"three":"/three.module.js"}}</script>'});
    if(files[file])return route.fulfill({contentType:"application/javascript",path:path.join(three,files[file])});
    if(file==="PCB-front.png"||file==="PCB-back.png")return route.fulfill({path:path.join(artwork,file)});
-   if(["Nod-stand.stl","Nod-fascia.stl","Nod-bar.stl","Nod-lens.stl","Nod-M2-keeper.stl","Nod-M2-shell.stl","Xiaoxing.svg"].includes(file))return route.fulfill({path:path.join(dir,file)});
+   if(["Nod-stand.stl","Nod-fascia.stl","Nod-bar.stl","Nod-lens.stl","Nod-M3-keeper.stl","Nod-M3-shell.stl","Xiaoxing.svg"].includes(file))return route.fulfill({path:path.join(dir,file)});
    return route.abort();
  });
  await page.goto("http://render.invalid/");
@@ -35,7 +35,7 @@ const files={
    const pm=new T.PMREMGenerator(renderer);
    scene.environment=pm.fromScene(new RoomEnvironment(),.1).texture;
    scene.environmentIntensity=.49;
-   const camera=new T.PerspectiveCamera(17,innerWidth/innerHeight,1,1800);
+   const camera=new T.PerspectiveCamera(25.5,innerWidth/innerHeight,1,1800);
    camera.up.set(0,0,1);
    function mat(color,roughness=.65,metalness=.02,emissive=0){
      return new T.MeshStandardMaterial({color,roughness,metalness,emissive});
@@ -51,7 +51,7 @@ const files={
    const plinth=add(scene,base,slate);
    const stand=new T.Group();scene.add(stand);
    stand.rotation.x=78*Math.PI/180;stand.position.set(0,-5,4.6);
-   const panel=new T.Group();stand.add(panel);panel.position.set(-50,80,.8);
+   const panel=new T.Group();stand.add(panel);panel.position.set(-50,138,.8);
    const box=(x,y,z,w,h,d,m,r=.05)=>add(panel,new RoundedBoxGeometry(w,h,d,2,r),m,x,-y,z);
    function disk(x,y,z,r,h,m) {
      let obj=add(panel,new T.CylinderGeometry(r,r,h,48),m,x,-y,z);
@@ -91,14 +91,14 @@ const files={
    film.castShadow=false;
    const outline=new T.Shape();
    outline.moveTo(4,0);outline.lineTo(96,0);outline.quadraticCurveTo(100,0,100,-4);
-   outline.lineTo(100,-76);outline.quadraticCurveTo(100,-80,96,-80);outline.lineTo(4,-80);
-   outline.quadraticCurveTo(0,-80,0,-76);outline.lineTo(0,-4);outline.quadraticCurveTo(0,0,4,0);
+   outline.lineTo(100,-134);outline.quadraticCurveTo(100,-138,96,-138);outline.lineTo(4,-138);
+   outline.quadraticCurveTo(0,-138,0,-134);outline.lineTo(0,-4);outline.quadraticCurveTo(0,0,4,0);
    const plate=add(panel,new T.ExtrudeGeometry(outline,{depth:1.6,bevelEnabled:false}),pcb,0,0,-1.6);
    async function surface(file,z,back) {
      const tex=await new T.TextureLoader().loadAsync(file);
      tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
      const m=new T.MeshStandardMaterial({map:tex,transparent:true,alphaTest:.5,roughness:.64});
-     const o=add(panel,new T.PlaneGeometry(100,80),m,50,-40,z);
+     const o=add(panel,new T.PlaneGeometry(100,138),m,50,-69,z);
      if(back)o.rotation.y=Math.PI;
    }
    await surface("PCB-front.png",.01,false);
@@ -116,24 +116,24 @@ const files={
      disk(x,y,1.92,1.07,.065,cream);
      lamps.push(box(x,y,7.124,3.44,2.60,.012,frost,.005));
    }
-   // Reverse slot takes a real 74 x 106 mm paper note. Printed face is illustrative.
-   const ticket=document.createElement("canvas");ticket.width=888;ticket.height=1272;
+   // Reverse slot takes a real 74 x 164 mm paper note. Printed face is illustrative.
+   const ticket=document.createElement("canvas");ticket.width=888;ticket.height=1968;
    const dc=ticket.getContext("2d");
-   dc.fillStyle="#fff4cd";dc.fillRect(0,0,888,1272);
+   dc.fillStyle="#fff4cd";dc.fillRect(0,0,888,1968);
    dc.fillStyle="#ffc54d";dc.fillRect(0,0,888,208);
    dc.fillStyle="#183a39";dc.font='bold 56px "Noto Sans CJK SC",sans-serif';
    dc.fillText("去实验室了",40,107);
    dc.font='bold 70px "DejaVu Sans",sans-serif';dc.fillText("14:30",436,112);
-   dc.font='bold 43px "Noto Sans CJK SC",sans-serif';dc.fillText("回",674,106);
+   dc.font='bold 43px "Noto Sans CJK SC",sans-serif';dc.fillText("回",674,164);
    dc.font='bold 20px "DejaVu Sans",sans-serif';dc.fillText("IN THE LAB     /     BACK AT",41,162);
    dc.beginPath();dc.moveTo(752,42);dc.quadraticCurveTo(812,-3,838,59);dc.lineTo(808,107);dc.fill();
    dc.fillStyle="#178cde";dc.beginPath();dc.ellipse(828,94,17,31,.8,0,Math.PI*2);dc.fill();
    const map=new T.CanvasTexture(ticket); map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;
    const memo=new T.Group();scene.add(memo);memo.position.set(0,20,2);memo.rotation.x=-Math.PI/15;
-   add(memo,new RoundedBoxGeometry(74,.52,106,2,.24),mat(0xfff4cd),0,0,53);
-   const label=add(memo,new T.PlaneGeometry(74,106),new T.MeshStandardMaterial({map,roughness:.89}),0,-.28,53);label.rotation.x=Math.PI/2;
+   add(memo,new RoundedBoxGeometry(74,.52,164,2,.24),mat(0xfff4cd),0,0,82);
+   const label=add(memo,new T.PlaneGeometry(74,164),new T.MeshStandardMaterial({map,roughness:.89}),0,-.28,82);label.rotation.x=Math.PI/2;
    const fasteners=new T.Group();panel.add(fasteners);
-   for(const x of [4.5,95.5])for(const y of [4.5,75.5]){
+   for(const x of [4.5,95.5])for(const y of [4.5,75.5,133.5]){
       const cap=disk(x,y,8.15,2.95,1.82,steel);
       const shank=disk(x,y,1.25,1.47,12,steel);shank.name="bolt";
       const slot1=box(x,y,9.065,3.3,.52,.12,dark),slot2=box(x,y,9.065,.52,3.3,.12,dark);
@@ -142,8 +142,8 @@ const files={
    // The two printed clamp parts use opposite print orientations.
    const mountGroup=new T.Group();panel.add(mountGroup);
    const cold=mat(0x467172,.55,.10), polymer=mat(0x254344,.64), nickel=mat(0xb1bec5,.27,.78);
-   const keeper=add(mountGroup,await new STLLoader().loadAsync("Nod-M2-keeper.stl"),cold,0,0,-1.6-mount.keeper_height_mm);
-   const shell=add(mountGroup,await new STLLoader().loadAsync("Nod-M2-shell.stl"),polymer,0,0,-1.6-mount.split_mm);
+   const keeper=add(mountGroup,await new STLLoader().loadAsync("Nod-M3-keeper.stl"),cold,0,0,-1.6-mount.keeper_height_mm);
+   const shell=add(mountGroup,await new STLLoader().loadAsync("Nod-M3-shell.stl"),polymer,0,0,-1.6-mount.split_mm);
    shell.rotation.x=Math.PI;
    const cores=new T.Group(),pads=new T.Group(),nuts=new T.Group();
    mountGroup.add(cores,pads,nuts);
@@ -212,17 +212,53 @@ const files={
    box(4.2,65.6,.45,1.5,1.5,.87,dark,.07);disk(4.2,65.6,.88,.23,.06,black);
    box(3.6,37.25,.87,4.89,3.84,1.64,black,.15);disk(1.88,38.5,1.7,.2,.04,slate);
    for(let j=0;j<4;j++)for(let side of [-1,1])box(1.695+1.27*j,37.25+2.4*side,.25,.38,1.26,.45,solder);
+   // Physical inserts. The sample face represents an example monochrome
+   // framebuffer, not shipped firmware or a display contrast measurement.
+   const sheetPart=new T.Group();panel.add(sheetPart);
+   box(11.6,107.4,1,4.9,15.6,2,cream,.15);
+   box(10.4,107.4,1.85,1.54,14.8,.6,dark);
+   box(18.9,85.5,2.2,6,6,4.4,ink,.3);
+   for(const r of ["U12","U13","U14","U15","Q1","D6","D7","D8"]){
+     const {x,y}=parts[r];box(x,y,.52,r[0]==="D"?3.55:2.95,r[0]==="D"?1.68:2.55,1.04,dark);
+   }
+   sheetPart.add(box(19.6,107.4,.92,13.9,12.5,.19,mat(0xd89324)));
+   sheetPart.add(box(55.1,107.6,1.14,59.2,29.2,1,black,.18));
+   sheetPart.add(box(57.78,107.5,1.65,51.3,26.6,.04,mat(0xb5bab1)));
+   const mono=document.createElement("canvas");mono.width=250;mono.height=122;
+   const a=mono.getContext("2d");a.fillStyle="#e1e4db";a.fillRect(0,0,250,122);
+   a.fillStyle="#14191a";a.font="bold 29px 'Noto Sans CJK SC',sans-serif";a.fillText("专注中",13,40);
+   a.font="bold 20px 'DejaVu Sans',sans-serif";a.fillText("YI SHI",170,37);
+   a.fillRect(14,51,222,2);a.font="bold 41px 'DejaVu Sans',sans-serif";a.fillText("14:30",11,99);
+   a.font="bold 20px 'Noto Sans CJK SC',sans-serif";a.fillText("可以来找我",138,95);
+   const eink=new T.CanvasTexture(mono);eink.colorSpace=T.SRGBColorSpace;eink.magFilter=T.NearestFilter;
+   const status=add(sheetPart,new T.PlaneGeometry(48.55,23.7),new T.MeshStandardMaterial({map:eink,roughness:.98}),57.775,-107.5,1.69);
+   status.receiveShadow=false;
+   const tap=new T.Group();panel.add(tap);
+   tap.add(disk(13.3,107.4,6.92,11,.67,slate));
+   const mark=document.createElement("canvas");mark.width=mark.height=320;
+   const ct=mark.getContext("2d");ct.strokeStyle="#ffe79b";ct.lineWidth=14;ct.lineCap="round";
+   for(let r of [42,80,118]){ct.beginPath();ct.arc(93,160,r,-.82,.82);ct.stroke();}
+   ct.fillStyle="#ffe79b";ct.beginPath();ct.arc(93,160,10,0,Math.PI*2);ct.fill();
+   const nx=new T.CanvasTexture(mark);nx.colorSpace=T.SRGBColorSpace;
+   add(tap,new T.PlaneGeometry(22,22),new T.MeshStandardMaterial({map:nx,transparent:true,alphaTest:.3}),13.3,-107.4,7.285);
+   const halo=[];
+   for(let i=0;i<4;i++){
+     const {x,y}=parts["D"+(313+i)];
+     box(x,y,.14,5.9,2.8,.29,solder);
+     const material=mat([0x1486e7,0x0fbccc,0x56dac1,0xffb629][i],.47,0,[0x1486e7,0x0fbccc,0x56dac1,0xffb629][i]);
+     halo.push(box(x,y,-1.64,3.2,2.8,.18,material,.07));
+   }
    const led=[];
    for(let i=0;i<192;i++){
      const {x,y}=parts["D"+(101+i)];
      led.push(box(x,y,.38,.8,1.6,.76,white,.1));
    }
-   const ground=add(scene,new T.PlaneGeometry(2000,2000),new T.ShadowMaterial({opacity:.17}),0,0,-.06);
+   const ground=add(scene,new T.PlaneGeometry(2000,2000),new T.ShadowMaterial({opacity:.058}),0,0,-.06);
    ground.castShadow=false;
    const key=new T.DirectionalLight(0xfff6eb,1.64);key.position.set(-90,-160,235);scene.add(key);
    key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.00048;key.shadow.normalBias=.045;
-   Object.assign(key.shadow.camera,{left:-115,right:115,bottom:-112,top:112,near:10,far:480});
-   const fill=new T.DirectionalLight(0xf1f6ff,.82);fill.position.set(140,-55,65);scene.add(fill);
+   Object.assign(key.shadow.camera,{left:-200,right:200,bottom:-184,top:184,near:10,far:480});
+   const fill=new T.DirectionalLight(0xf1f6ff,.76);fill.position.set(140,-55,65);scene.add(fill);
    const ambient=new T.HemisphereLight(0xf6fbff,0xdde9e2,.96);scene.add(ambient);
    window.shot=(view)=>{
      const withFace=view!==2, front=view===0||view===4, split=view===3;
@@ -243,6 +279,9 @@ const files={
        obj.position.z=magnetic?-5.25:1.25;
      }
      memo.visible=view===5||view===10;
+     sheetPart.visible=withFace;sheetPart.position.z=split?12:0;
+     tap.visible=withFace;tap.position.z=split?61:0;
+     for(const light of halo)light.material.emissiveIntensity=view===7?1.3:0;
      trim.visible=withFace; trim.position.z=split?28:0;
      const shades=[0x178aed,0x159eed,0x1baee8,0x13bcdc,0x19d3c6,0x27d7b6,0x65dca6,0xe5da66,0xffb437];
      for(let i=0;i<12;i++){
@@ -264,8 +303,9 @@ const files={
      else if(split)camera.position.set(-452,-294,233);
      else if(view===5)camera.position.set(-110,-475,177);
      else if(view===6)camera.position.set(228,-351,187);
-     else camera.position.set(front?-32:-164,front?-385:-370,front?145:212);
-     camera.lookAt(installed?-7:0,dismount?60:back?12:split?-28:1,split?51:view===5||view===10?54:42);
+     else camera.position.set(front?-32:-164,front?-385:-370,front?155:218);
+     camera.fov=split?22:dismount?19:(view===10?27.8:installed?24:24.5); camera.updateProjectionMatrix();
+     camera.lookAt(installed?-7:0,dismount?60:back?12:split?-25:6,split?79:view===5||view===10?81:70);
      if(back){fill.position.set(43,140,183);fill.intensity=1.55;}
      else {fill.position.set(140,-55,65);fill.intensity=.82;}
      const rows=[0,0,0,0x1800,0x183c,0x1800,0,0,0x420,0x3e0,0x40,0];
@@ -286,10 +326,10 @@ const files={
      renderer.render(scene,camera);
      return renderer.domElement.toDataURL('image/png').split(',')[1];
    };
- },{parts:JSON.parse(fs.readFileSync(path.join(dir,board))).parts,mount:JSON.parse(fs.readFileSync(path.join(dir,"M2.json"))),screen:JSON.parse(fs.readFileSync(path.join(dir,"dimensions.json"))).screen});
+ },{parts:JSON.parse(fs.readFileSync(path.join(dir,board))).parts,mount:JSON.parse(fs.readFileSync(path.join(dir,"M3.json"))),screen:JSON.parse(fs.readFileSync(path.join(dir,"dimensions.json"))).screen});
  for (let i of (process.argv.length>2?process.argv.slice(2).map(Number):[0,1,2,3,4,5,6,7,8,9,10])) {
    let data=await page.evaluate((i)=>window.shot(i),i);
-   const names=["Nod-front","Nod-angle","Nod-bare","Nod-exploded","Nod-plain","Nod-note","Nod-off","Nod-M2-back","Nod-M2-parts","Nod-M2-wall","Nod-M2-note"];
+   const names=["Nod-front","Nod-angle","Nod-bare","Nod-exploded","Nod-plain","Nod-note","Nod-off","Nod-M3-back","Nod-M3-parts","Nod-M3-wall","Nod-M3-note"];
    fs.writeFileSync(path.join(artwork,names[i]+".png"),Buffer.from(data,'base64'));
  }
  } finally {await b.close();}

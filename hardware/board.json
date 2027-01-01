@@ -2,9 +2,9 @@
  "name": "BL-D1",
  "title": "NOD    /    XIAOXING    /    Yi Shi    /    USB desk companion",
  "w": 100,
- "h": 80,
+ "h": 138,
  "layers": 4,
- "rev": "C2",
+ "rev": "C3",
  "plane": "+3V3",
  "parts": {
   "H1": {
@@ -988,37 +988,37 @@
      "7",
      "IO7",
      "bidirectional",
-     ""
+     "EP_BUSY"
     ],
     [
      "8",
      "IO15",
      "bidirectional",
-     ""
+     "EP_RST"
     ],
     [
      "9",
      "IO16",
      "bidirectional",
-     ""
+     "EP_DC"
     ],
     [
      "10",
      "IO17",
      "bidirectional",
-     ""
+     "EP_CS"
     ],
     [
      "11",
      "IO18",
      "bidirectional",
-     ""
+     "EP_CLK"
     ],
     [
      "12",
      "IO8",
      "bidirectional",
-     ""
+     "EP_SDI"
     ],
     [
      "13",
@@ -1114,13 +1114,13 @@
      "28",
      "IO35",
      "bidirectional",
-     ""
+     "EP_EN"
     ],
     [
      "29",
      "IO36",
      "bidirectional",
-     ""
+     "RGB_EN"
     ],
     [
      "30",
@@ -1138,7 +1138,7 @@
      "32",
      "IO39",
      "bidirectional",
-     ""
+     "RGB_IN"
     ],
     [
      "33",
@@ -11300,6 +11300,1804 @@
    "side": "F",
    "uuid": "774dd7d1-1012-59db-a1f9-ec9480ef253f",
    "hide_ref": true
+  },
+  "H5": {
+   "ref": "H5",
+   "value": "M3",
+   "fp": "MountingHole:MountingHole_3.2mm_M3",
+   "pins": [],
+   "x": 4.5,
+   "y": 133.5,
+   "rot": 0,
+   "kind": "Hole",
+   "lcsc": "",
+   "maker": "",
+   "mpn": "",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "486f4b85-564f-53d2-9a87-c3447a44edde"
+  },
+  "H6": {
+   "ref": "H6",
+   "value": "M3",
+   "fp": "MountingHole:MountingHole_3.2mm_M3",
+   "pins": [],
+   "x": 95.5,
+   "y": 133.5,
+   "rot": 0,
+   "kind": "Hole",
+   "lcsc": "",
+   "maker": "",
+   "mpn": "",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "8b63244e-0467-5dfe-9641-a9e0e1d5f0b4"
+  },
+  "U12": {
+   "ref": "U12",
+   "value": "LSM6DS3TR-C",
+   "fp": "BenchLoop:LSM6DS3TR-C",
+   "pins": [
+    [
+     "1",
+     "SA0",
+     "passive",
+     "GND"
+    ],
+    [
+     "2",
+     "SDx",
+     "passive",
+     "GND"
+    ],
+    [
+     "3",
+     "SCx",
+     "passive",
+     "GND"
+    ],
+    [
+     "4",
+     "INT1",
+     "output",
+     ""
+    ],
+    [
+     "5",
+     "VDDIO",
+     "power_in",
+     "+3V3"
+    ],
+    [
+     "6",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "7",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "8",
+     "VDD",
+     "power_in",
+     "+3V3"
+    ],
+    [
+     "9",
+     "INT2",
+     "output",
+     ""
+    ],
+    [
+     "10",
+     "NC",
+     "passive",
+     ""
+    ],
+    [
+     "11",
+     "NC",
+     "passive",
+     ""
+    ],
+    [
+     "12",
+     "CS",
+     "passive",
+     "+3V3"
+    ],
+    [
+     "13",
+     "SCL",
+     "input",
+     "AUX_SCL"
+    ],
+    [
+     "14",
+     "SDA",
+     "bidirectional",
+     "AUX_SDA"
+    ]
+   ],
+   "x": 49.5,
+   "y": 85,
+   "rot": 0,
+   "kind": "LSM6DS3TR_C",
+   "lcsc": "C967633",
+   "maker": "STMicroelectronics",
+   "mpn": "LSM6DS3TR-C",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "e011047d-6140-534c-be78-ccc81b0c8908"
+  },
+  "C29": {
+   "ref": "C29",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "+3V3"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 49.6,
+   "y": 87.6,
+   "rot": 0,
+   "kind": "Capacitor0603",
+   "lcsc": "C14663",
+   "maker": "Yageo",
+   "mpn": "CC0603KRX7R9BB104",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "1aa35655-8be1-570d-b01c-b7246147ed4a"
+  },
+  "C30": {
+   "ref": "C30",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "+3V3"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 52.45,
+   "y": 85.2,
+   "rot": 90,
+   "kind": "Capacitor0603",
+   "lcsc": "C14663",
+   "maker": "Yageo",
+   "mpn": "CC0603KRX7R9BB104",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "fc0164bc-b7ef-5cdc-9e95-0f6d237a2c0b"
+  },
+  "U13": {
+   "ref": "U13",
+   "value": "TPS22917DBVR",
+   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+   "pins": [
+    [
+     "1",
+     "VIN",
+     "power_in",
+     "+3V3"
+    ],
+    [
+     "2",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "3",
+     "ON",
+     "input",
+     "EP_EN"
+    ],
+    [
+     "4",
+     "CT",
+     "passive",
+     "CT_EP"
+    ],
+    [
+     "5",
+     "QOD",
+     "passive",
+     "EP_VCC"
+    ],
+    [
+     "6",
+     "VOUT",
+     "power_out",
+     "EP_VCC"
+    ]
+   ],
+   "x": 33,
+   "y": 84.7,
+   "rot": 0,
+   "kind": "TPS22917DBVR",
+   "lcsc": "C2681320",
+   "maker": "Texas Instruments",
+   "mpn": "TPS22917DBVR",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "a75bc68d-d46c-541c-96e8-7237a1b25197"
+  },
+  "C31": {
+   "ref": "C31",
+   "value": "1uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "+3V3"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 29.55,
+   "y": 84.4,
+   "rot": 270,
+   "kind": "Capacitor0603",
+   "lcsc": "C15849",
+   "maker": "Samsung",
+   "mpn": "CL10A105KB8NNNC",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "0284206b-e786-5aa7-8522-5c9e0ccfe682"
+  },
+  "C32": {
+   "ref": "C32",
+   "value": "2.2nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "CT_EP"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "+3V3"
+    ]
+   ],
+   "x": 33,
+   "y": 81.35,
+   "rot": 180,
+   "kind": "Capacitor0603",
+   "lcsc": "C16033",
+   "maker": "Samsung",
+   "mpn": "CL10B222KB8NNNC",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "6c08b67d-2a84-5eed-964b-f77f8a23fa64"
+  },
+  "R33": {
+   "ref": "R33",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "EP_EN"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 30.5,
+   "y": 88,
+   "rot": 0,
+   "kind": "Resistor0603",
+   "lcsc": "C25803",
+   "maker": "UNI-ROYAL",
+   "mpn": "0603WAF1003T5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "121d8022-113e-5d5c-8e29-45b3b0f19e81"
+  },
+  "R34": {
+   "ref": "R34",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "EP_CS"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "EP_VCC"
+    ]
+   ],
+   "x": 34,
+   "y": 88,
+   "rot": 0,
+   "kind": "Resistor0603",
+   "lcsc": "C25804",
+   "maker": "UNI-ROYAL",
+   "mpn": "0603WAF1002T5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "d9560d09-3774-55d2-b59e-6412b18aa498"
+  },
+  "R35": {
+   "ref": "R35",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "EP_RST"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 37.6,
+   "y": 88,
+   "rot": 0,
+   "kind": "Resistor0603",
+   "lcsc": "C25803",
+   "maker": "UNI-ROYAL",
+   "mpn": "0603WAF1003T5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "8e5e9405-f634-5840-8be1-88d255a27e96"
+  },
+  "J2": {
+   "ref": "J2",
+   "value": "AFC24-S24FIC-00",
+   "fp": "BenchLoop:JUSHUO_AFC24-S24FIC-00",
+   "pins": [
+    [
+     "1",
+     "24_VCOM",
+     "passive",
+     "VCOM"
+    ],
+    [
+     "2",
+     "23_VGL",
+     "passive",
+     "HV_N"
+    ],
+    [
+     "3",
+     "22_VSL",
+     "passive",
+     "EP_VSL"
+    ],
+    [
+     "4",
+     "21_VGH",
+     "passive",
+     "HV_P"
+    ],
+    [
+     "5",
+     "20_VSH1",
+     "passive",
+     "VSH1"
+    ],
+    [
+     "6",
+     "19_VPP",
+     "passive",
+     "EP_VPP"
+    ],
+    [
+     "7",
+     "18_VDD",
+     "passive",
+     "EP_VDD"
+    ],
+    [
+     "8",
+     "17_VSS",
+     "passive",
+     "GND"
+    ],
+    [
+     "9",
+     "16_VCI",
+     "passive",
+     "EP_VCC"
+    ],
+    [
+     "10",
+     "15_VDDIO",
+     "passive",
+     "EP_VCC"
+    ],
+    [
+     "11",
+     "14_SDI",
+     "passive",
+     "EP_SDI"
+    ],
+    [
+     "12",
+     "13_SCL",
+     "passive",
+     "EP_CLK"
+    ],
+    [
+     "13",
+     "12_CSn",
+     "passive",
+     "EP_CS"
+    ],
+    [
+     "14",
+     "11_DC",
+     "passive",
+     "EP_DC"
+    ],
+    [
+     "15",
+     "10_RESn",
+     "passive",
+     "EP_RST"
+    ],
+    [
+     "16",
+     "9_BUSY",
+     "passive",
+     "EP_BUSY"
+    ],
+    [
+     "17",
+     "8_BS1",
+     "passive",
+     "GND"
+    ],
+    [
+     "18",
+     "7_TSDA",
+     "passive",
+     ""
+    ],
+    [
+     "19",
+     "6_TSCL",
+     "passive",
+     ""
+    ],
+    [
+     "20",
+     "5_VSH2",
+     "passive",
+     "VSH2"
+    ],
+    [
+     "21",
+     "4_NC",
+     "passive",
+     ""
+    ],
+    [
+     "22",
+     "3_RESE",
+     "passive",
+     "QRET"
+    ],
+    [
+     "23",
+     "2_GDR",
+     "passive",
+     "QGATE"
+    ],
+    [
+     "24",
+     "1_NC",
+     "passive",
+     ""
+    ],
+    [
+     "25",
+     "MP",
+     "passive",
+     ""
+    ],
+    [
+     "26",
+     "MP",
+     "passive",
+     ""
+    ]
+   ],
+   "x": 11,
+   "y": 107.4,
+   "rot": -90,
+   "kind": "AFC24_S24FIC",
+   "lcsc": "C262292",
+   "maker": "JUSHUO",
+   "mpn": "AFC24-S24FIC-00",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "0c709a34-6ca2-5276-bdad-4e452e69deab"
+  },
+  "C33": {
+   "ref": "C33",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "GND"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "EP_VCC"
+    ]
+   ],
+   "x": 6.75,
+   "y": 108.4,
+   "rot": 0,
+   "kind": "Capacitor0603",
+   "lcsc": "C14663",
+   "maker": "Yageo",
+   "mpn": "CC0603KRX7R9BB104",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "0b82f16a-afec-51c0-87ba-51ed1456aebc"
+  },
+  "C34": {
+   "ref": "C34",
+   "value": "1uF/50V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "VSH2"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 6.4,
+   "y": 103,
+   "rot": 180,
+   "kind": "HV0805",
+   "lcsc": "C28323",
+   "maker": "Samsung",
+   "mpn": "CL21B105KBFNNNE",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "e4acc480-4c1c-5792-a428-760a0ea94740"
+  },
+  "C35": {
+   "ref": "C35",
+   "value": "1uF/50V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "EP_VDD"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 6.4,
+   "y": 110.8,
+   "rot": 180,
+   "kind": "HV0805",
+   "lcsc": "C28323",
+   "maker": "Samsung",
+   "mpn": "CL21B105KBFNNNE",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "71846878-855b-5bf9-baee-0214dd84f5a0"
+  },
+  "C36": {
+   "ref": "C36",
+   "value": "1uF/50V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "EP_VPP"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 6.4,
+   "y": 113.1,
+   "rot": 180,
+   "kind": "HV0805",
+   "lcsc": "C28323",
+   "maker": "Samsung",
+   "mpn": "CL21B105KBFNNNE",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "515e4fc7-52e9-5a10-abd4-b59c04abeee2"
+  },
+  "C37": {
+   "ref": "C37",
+   "value": "1uF/50V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "VSH1"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 6.4,
+   "y": 115.4,
+   "rot": 180,
+   "kind": "HV0805",
+   "lcsc": "C28323",
+   "maker": "Samsung",
+   "mpn": "CL21B105KBFNNNE",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "8ffb9d44-44e5-5a77-b442-fe6f0fdcc442"
+  },
+  "C38": {
+   "ref": "C38",
+   "value": "1uF/50V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "HV_P"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 6.4,
+   "y": 117.7,
+   "rot": 180,
+   "kind": "HV0805",
+   "lcsc": "C28323",
+   "maker": "Samsung",
+   "mpn": "CL21B105KBFNNNE",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "fbab6729-501a-5551-9522-e961c3b06910"
+  },
+  "C39": {
+   "ref": "C39",
+   "value": "1uF/50V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "EP_VSL"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 6.4,
+   "y": 120,
+   "rot": 180,
+   "kind": "HV0805",
+   "lcsc": "C28323",
+   "maker": "Samsung",
+   "mpn": "CL21B105KBFNNNE",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "d4b9bb4f-915e-5f3f-ac90-c68bed7e48bc"
+  },
+  "C40": {
+   "ref": "C40",
+   "value": "1uF/50V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "HV_N"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 6.4,
+   "y": 122.3,
+   "rot": 180,
+   "kind": "HV0805",
+   "lcsc": "C28323",
+   "maker": "Samsung",
+   "mpn": "CL21B105KBFNNNE",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "ba0e94e5-fa8c-581a-bc5e-19ed19e16066"
+  },
+  "C41": {
+   "ref": "C41",
+   "value": "1uF/50V",
+   "fp": "Capacitor_SMD:C_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "VCOM"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 2.1,
+   "y": 118,
+   "rot": 180,
+   "kind": "HV0805",
+   "lcsc": "C28323",
+   "maker": "Samsung",
+   "mpn": "CL21B105KBFNNNE",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "41022167-98e9-5acf-8896-966fb0813f61"
+  },
+  "Q1": {
+   "ref": "Q1",
+   "value": "AO3400A",
+   "fp": "Package_TO_SOT_SMD:SOT-23",
+   "pins": [
+    [
+     "1",
+     "G",
+     "passive",
+     "QGATE"
+    ],
+    [
+     "2",
+     "S",
+     "passive",
+     "QRET"
+    ],
+    [
+     "3",
+     "D",
+     "passive",
+     "QSW"
+    ]
+   ],
+   "x": 10.6,
+   "y": 86.1,
+   "rot": 180,
+   "kind": "AO3400A",
+   "lcsc": "C20917",
+   "maker": "Alpha & Omega",
+   "mpn": "AO3400A",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "61a0eaa7-56ae-5a9b-a7fb-0e6e59dd1575"
+  },
+  "R36": {
+   "ref": "R36",
+   "value": "3R",
+   "fp": "Resistor_SMD:R_0805_2012Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "QRET"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 11.1,
+   "y": 82.4,
+   "rot": 0,
+   "kind": "Sense0805",
+   "lcsc": "C17660",
+   "maker": "UNI-ROYAL",
+   "mpn": "0805W8F300KT5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "76edeb53-12c5-50be-bc9d-c4f48e41e890"
+  },
+  "R37": {
+   "ref": "R37",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "QGATE"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 12.7,
+   "y": 89.5,
+   "rot": 0,
+   "kind": "Resistor0603",
+   "lcsc": "C25804",
+   "maker": "UNI-ROYAL",
+   "mpn": "0603WAF1002T5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "fa8a2cee-e262-55d4-8b09-1d8a432f3801"
+  },
+  "C42": {
+   "ref": "C42",
+   "value": "4.7uF/50V",
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "EP_VCC"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 25,
+   "y": 85,
+   "rot": 0,
+   "kind": "HV1206",
+   "lcsc": "C513768",
+   "maker": "Samwha",
+   "mpn": "CS3216X7R475K500NRI",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "db71fd27-3ce3-570b-a3e0-d9242dd7f028"
+  },
+  "C43": {
+   "ref": "C43",
+   "value": "4.7uF/50V",
+   "fp": "Capacitor_SMD:C_1206_3216Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "PUMP"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "QSW"
+    ]
+   ],
+   "x": 6,
+   "y": 86.1,
+   "rot": 0,
+   "kind": "HV1206",
+   "lcsc": "C513768",
+   "maker": "Samwha",
+   "mpn": "CS3216X7R475K500NRI",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "4fca3442-6736-564a-a034-7197c6792a4f"
+  },
+  "D6": {
+   "ref": "D6",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "pins": [
+    [
+     "1",
+     "K",
+     "passive",
+     "GND"
+    ],
+    [
+     "2",
+     "A",
+     "passive",
+     "PUMP"
+    ]
+   ],
+   "x": 5.6,
+   "y": 82.6,
+   "rot": 180,
+   "kind": "MBR0540",
+   "lcsc": "C699113",
+   "maker": "Yangjie",
+   "mpn": "MBR0540",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "4dd56331-162b-51f0-980f-ba8f0208478b"
+  },
+  "D7": {
+   "ref": "D7",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "pins": [
+    [
+     "1",
+     "K",
+     "passive",
+     "PUMP"
+    ],
+    [
+     "2",
+     "A",
+     "passive",
+     "HV_N"
+    ]
+   ],
+   "x": 5.6,
+   "y": 89.7,
+   "rot": 0,
+   "kind": "MBR0540",
+   "lcsc": "C699113",
+   "maker": "Yangjie",
+   "mpn": "MBR0540",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "6ec06b7e-5556-531b-aec0-9ee85b756dcb"
+  },
+  "D8": {
+   "ref": "D8",
+   "value": "MBR0540",
+   "fp": "Diode_SMD:D_SOD-123",
+   "pins": [
+    [
+     "1",
+     "K",
+     "passive",
+     "HV_P"
+    ],
+    [
+     "2",
+     "A",
+     "passive",
+     "QSW"
+    ]
+   ],
+   "x": 8.2,
+   "y": 93.4,
+   "rot": 0,
+   "kind": "MBR0540",
+   "lcsc": "C699113",
+   "maker": "Yangjie",
+   "mpn": "MBR0540",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "10f30bc2-e57d-5f52-a261-2f899a5bc56d"
+  },
+  "L2": {
+   "ref": "L2",
+   "value": "68uH",
+   "fp": "BenchLoop:CKCS6045",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "QSW"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "EP_VCC"
+    ]
+   ],
+   "x": 18.9,
+   "y": 85.5,
+   "rot": 0,
+   "kind": "CKCS6045",
+   "lcsc": "C5291881",
+   "maker": "CENKER",
+   "mpn": "CKCS6045-68uH/M",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "88652d81-5da3-57aa-83aa-5a519f907eec"
+  },
+  "U14": {
+   "ref": "U14",
+   "value": "TPS22917DBVR",
+   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+   "pins": [
+    [
+     "1",
+     "VIN",
+     "power_in",
+     "+5V"
+    ],
+    [
+     "2",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "3",
+     "ON",
+     "input",
+     "RGB_EN"
+    ],
+    [
+     "4",
+     "CT",
+     "passive",
+     "CT_RGB"
+    ],
+    [
+     "5",
+     "QOD",
+     "passive",
+     "RGB_5V"
+    ],
+    [
+     "6",
+     "VOUT",
+     "power_out",
+     "RGB_5V"
+    ]
+   ],
+   "x": 65,
+   "y": 84.7,
+   "rot": 0,
+   "kind": "TPS22917DBVR",
+   "lcsc": "C2681320",
+   "maker": "Texas Instruments",
+   "mpn": "TPS22917DBVR",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "7c644e72-b73c-5c04-b3af-66adb24920da"
+  },
+  "C44": {
+   "ref": "C44",
+   "value": "1uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "+5V"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 61.45,
+   "y": 84.4,
+   "rot": 270,
+   "kind": "Capacitor0603",
+   "lcsc": "C15849",
+   "maker": "Samsung",
+   "mpn": "CL10A105KB8NNNC",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "7c48b040-32d6-50f5-b2d0-c3c8caef99fd"
+  },
+  "C45": {
+   "ref": "C45",
+   "value": "2.2nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "CT_RGB"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "+5V"
+    ]
+   ],
+   "x": 65,
+   "y": 81.35,
+   "rot": 180,
+   "kind": "Capacitor0603",
+   "lcsc": "C16033",
+   "maker": "Samsung",
+   "mpn": "CL10B222KB8NNNC",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "37ef41ce-fd45-5c24-aae2-7793e37be5a8"
+  },
+  "R38": {
+   "ref": "R38",
+   "value": "100k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_EN"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 62,
+   "y": 88,
+   "rot": 0,
+   "kind": "Resistor0603",
+   "lcsc": "C25803",
+   "maker": "UNI-ROYAL",
+   "mpn": "0603WAF1003T5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "715cf0d0-5c3a-5c3e-9ce3-a48867cf1b87"
+  },
+  "C46": {
+   "ref": "C46",
+   "value": "1uF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_5V"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 68.65,
+   "y": 84.35,
+   "rot": 270,
+   "kind": "Capacitor0603",
+   "lcsc": "C15849",
+   "maker": "Samsung",
+   "mpn": "CL10A105KB8NNNC",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "a45f2ab7-4eea-5163-81f7-ed64c062b827"
+  },
+  "U15": {
+   "ref": "U15",
+   "value": "SN74AHCT1G125DBVR",
+   "fp": "Package_TO_SOT_SMD:SOT-23-5",
+   "pins": [
+    [
+     "1",
+     "nOE",
+     "input",
+     "GND"
+    ],
+    [
+     "2",
+     "A",
+     "input",
+     "RGB_A"
+    ],
+    [
+     "3",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "4",
+     "Y",
+     "output",
+     "RGB_Y"
+    ],
+    [
+     "5",
+     "VCC",
+     "power_in",
+     "RGB_5V"
+    ]
+   ],
+   "x": 79,
+   "y": 84.7,
+   "rot": 0,
+   "kind": "SN74AHCT1G125DBVR",
+   "lcsc": "C7484",
+   "maker": "Texas Instruments",
+   "mpn": "SN74AHCT1G125DBVR",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "b2a914ed-0ba2-5c1c-b24b-23e067af0f67"
+  },
+  "C47": {
+   "ref": "C47",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_5V"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 82.4,
+   "y": 84.35,
+   "rot": 270,
+   "kind": "Capacitor0603",
+   "lcsc": "C14663",
+   "maker": "Yageo",
+   "mpn": "CC0603KRX7R9BB104",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "da8b793f-001e-5770-be9c-f00b31d27ee7"
+  },
+  "R39": {
+   "ref": "R39",
+   "value": "1k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_IN"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "RGB_A"
+    ]
+   ],
+   "x": 74.5,
+   "y": 82,
+   "rot": 0,
+   "kind": "Resistor0603",
+   "lcsc": "C21190",
+   "maker": "UNI-ROYAL",
+   "mpn": "0603WAF1001T5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "7bf9b8c7-d826-5390-bc86-de1d64a2121b"
+  },
+  "R40": {
+   "ref": "R40",
+   "value": "10k",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_A"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 74.5,
+   "y": 85,
+   "rot": 180,
+   "kind": "Resistor0603",
+   "lcsc": "C25804",
+   "maker": "UNI-ROYAL",
+   "mpn": "0603WAF1002T5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "061ad2ce-f4f2-5214-9415-3f44aa586de6"
+  },
+  "R41": {
+   "ref": "R41",
+   "value": "33",
+   "fp": "Resistor_SMD:R_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_Y"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "DIN_1"
+    ]
+   ],
+   "x": 80,
+   "y": 88.2,
+   "rot": 0,
+   "kind": "Resistor0603",
+   "lcsc": "C23140",
+   "maker": "UNI-ROYAL",
+   "mpn": "0603WAF330JT5E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "1ebba81b-5732-562e-b518-8e6f67e860e6"
+  },
+  "D313": {
+   "ref": "D313",
+   "value": "SK6812MINI-E",
+   "fp": "BenchLoop:SK6812MINI-E_C5149201",
+   "pins": [
+    [
+     "1",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "2",
+     "DI",
+     "input",
+     "DIN_1"
+    ],
+    [
+     "3",
+     "VDD",
+     "power_in",
+     "RGB_5V"
+    ],
+    [
+     "4",
+     "DO",
+     "output",
+     "DIN_2"
+    ]
+   ],
+   "x": 86,
+   "y": 126.5,
+   "rot": 180,
+   "kind": "SK6812MINI_E",
+   "lcsc": "C5149201",
+   "maker": "OPSCO",
+   "mpn": "SK6812MINI-E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "6cce5f8b-6dae-57cd-97ab-2784563e65ad"
+  },
+  "C48": {
+   "ref": "C48",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_5V"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 80.9,
+   "y": 126.5,
+   "rot": 90,
+   "kind": "Capacitor0603",
+   "lcsc": "C14663",
+   "maker": "Yageo",
+   "mpn": "CC0603KRX7R9BB104",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "d03b242d-6a96-550d-970a-2b27d228cff0"
+  },
+  "D314": {
+   "ref": "D314",
+   "value": "SK6812MINI-E",
+   "fp": "BenchLoop:SK6812MINI-E_C5149201",
+   "pins": [
+    [
+     "1",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "2",
+     "DI",
+     "input",
+     "DIN_2"
+    ],
+    [
+     "3",
+     "VDD",
+     "power_in",
+     "RGB_5V"
+    ],
+    [
+     "4",
+     "DO",
+     "output",
+     "DIN_3"
+    ]
+   ],
+   "x": 62,
+   "y": 126.5,
+   "rot": 180,
+   "kind": "SK6812MINI_E",
+   "lcsc": "C5149201",
+   "maker": "OPSCO",
+   "mpn": "SK6812MINI-E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "a25071bf-e2de-53c7-ac50-edcec75bda97"
+  },
+  "C49": {
+   "ref": "C49",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_5V"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 56.9,
+   "y": 126.5,
+   "rot": 90,
+   "kind": "Capacitor0603",
+   "lcsc": "C14663",
+   "maker": "Yageo",
+   "mpn": "CC0603KRX7R9BB104",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "7dd04426-72d7-57f5-9e74-6f23cef92488"
+  },
+  "D315": {
+   "ref": "D315",
+   "value": "SK6812MINI-E",
+   "fp": "BenchLoop:SK6812MINI-E_C5149201",
+   "pins": [
+    [
+     "1",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "2",
+     "DI",
+     "input",
+     "DIN_3"
+    ],
+    [
+     "3",
+     "VDD",
+     "power_in",
+     "RGB_5V"
+    ],
+    [
+     "4",
+     "DO",
+     "output",
+     "DIN_4"
+    ]
+   ],
+   "x": 38,
+   "y": 126.5,
+   "rot": 180,
+   "kind": "SK6812MINI_E",
+   "lcsc": "C5149201",
+   "maker": "OPSCO",
+   "mpn": "SK6812MINI-E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "b8a2cf74-d757-585e-821d-7b85685d3505"
+  },
+  "C50": {
+   "ref": "C50",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_5V"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 32.9,
+   "y": 126.5,
+   "rot": 90,
+   "kind": "Capacitor0603",
+   "lcsc": "C14663",
+   "maker": "Yageo",
+   "mpn": "CC0603KRX7R9BB104",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "6dbcc962-70e9-5cf4-ab31-50824520a986"
+  },
+  "D316": {
+   "ref": "D316",
+   "value": "SK6812MINI-E",
+   "fp": "BenchLoop:SK6812MINI-E_C5149201",
+   "pins": [
+    [
+     "1",
+     "GND",
+     "power_in",
+     "GND"
+    ],
+    [
+     "2",
+     "DI",
+     "input",
+     "DIN_4"
+    ],
+    [
+     "3",
+     "VDD",
+     "power_in",
+     "RGB_5V"
+    ],
+    [
+     "4",
+     "DO",
+     "output",
+     ""
+    ]
+   ],
+   "x": 14,
+   "y": 126.5,
+   "rot": 180,
+   "kind": "SK6812MINI_E",
+   "lcsc": "C5149201",
+   "maker": "OPSCO",
+   "mpn": "SK6812MINI-E",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "a5f3f965-7852-51d7-a147-db19f2c98d18"
+  },
+  "C51": {
+   "ref": "C51",
+   "value": "100nF",
+   "fp": "Capacitor_SMD:C_0603_1608Metric",
+   "pins": [
+    [
+     "1",
+     "~",
+     "passive",
+     "RGB_5V"
+    ],
+    [
+     "2",
+     "~",
+     "passive",
+     "GND"
+    ]
+   ],
+   "x": 8.9,
+   "y": 126.5,
+   "rot": 90,
+   "kind": "Capacitor0603",
+   "lcsc": "C14663",
+   "maker": "Yageo",
+   "mpn": "CC0603KRX7R9BB104",
+   "desc": "",
+   "hand": false,
+   "dnp": false,
+   "side": "F",
+   "uuid": "f8719cf6-19cf-58b6-a991-64294cd2969c"
   }
  },
  "draw": [
@@ -11417,7 +13215,7 @@
    "text",
    85.6,
    64.2,
-   "D1 / C2",
+   "D1 / C3",
    1.05,
    true,
    false,
@@ -12382,7 +14180,7 @@
    "text",
    50,
    74.5,
-   "BL-D1   REV C2      /      5 V USB ONLY      /      16 x 12",
+   "BL-D1   REV C3      /      5 V USB ONLY      /      16 x 12",
    1,
    true,
    true,
@@ -12663,6 +14461,127 @@
    true,
    0,
    "c"
+  ],
+  [
+   "text",
+   48,
+   105,
+   "2.13    /    V4    /    B-W",
+   1.4,
+   true,
+   false,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   48,
+   109,
+   "250 x 122    /    24P   0.50",
+   1,
+   true,
+   false,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   17.25,
+   100.7,
+   "EPD 1",
+   0.86,
+   true,
+   false,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   17.25,
+   114.1,
+   "24",
+   0.86,
+   true,
+   false,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   50,
+   96,
+   "N O D    /    C 3",
+   1.65,
+   true,
+   true,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   50,
+   100.5,
+   "IMU   /   E-PAPER   /   NFC   /   HALO",
+   1,
+   true,
+   true,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   50,
+   113,
+   "UNPLUG USB BEFORE FITTING GLASS",
+   0.92,
+   true,
+   true,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   14,
+   122.5,
+   "HALO 1",
+   0.88,
+   true,
+   true,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   38,
+   122.5,
+   "HALO 2",
+   0.88,
+   true,
+   true,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   62,
+   122.5,
+   "HALO 3",
+   0.88,
+   true,
+   true,
+   0,
+   "c"
+  ],
+  [
+   "text",
+   86,
+   122.5,
+   "HALO 4",
+   0.88,
+   true,
+   true,
+   0,
+   "c"
   ]
  ],
  "pours": [
@@ -12743,6 +14662,62 @@
    64.77,
    4.41,
    66.42999999999999
+  ],
+  [
+   3,
+   83.82,
+   124.5,
+   88.18,
+   128.5
+  ],
+  [
+   3,
+   59.82,
+   124.5,
+   64.18,
+   128.5
+  ],
+  [
+   3,
+   35.82,
+   124.5,
+   40.18,
+   128.5
+  ],
+  [
+   3,
+   11.82,
+   124.5,
+   16.18,
+   128.5
+  ],
+  [
+   3,
+   0,
+   0,
+   2,
+   2
+  ],
+  [
+   3,
+   0,
+   136,
+   2,
+   138
+  ],
+  [
+   3,
+   98,
+   0,
+   100,
+   2
+  ],
+  [
+   3,
+   98,
+   136,
+   100,
+   138
   ]
  ],
  "vias": [
@@ -13345,6 +15320,77 @@
     "D291",
     "D292"
    ]
+  ],
+  [
+   "25   Motion   /   AUX I2C   /   0x6A",
+   [
+    "U12",
+    "C29",
+    "C30"
+   ]
+  ],
+  [
+   "26   E-paper power   /   off at reset",
+   [
+    "U13",
+    "C31",
+    "C32",
+    "R33",
+    "R34",
+    "R35"
+   ]
+  ],
+  [
+   "27   Wave 2.13 V4   /   J2.24 = flex 1",
+   [
+    "J2",
+    "C33",
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41"
+   ]
+  ],
+  [
+   "28   Bias rails   /   black-white 3 ohm",
+   [
+    "Q1",
+    "R36",
+    "R37",
+    "C42",
+    "C43",
+    "D6",
+    "D7",
+    "D8",
+    "L2"
+   ]
+  ],
+  [
+   "29   Reverse LEDs   /   gated 5 V",
+   [
+    "U14",
+    "C44",
+    "C45",
+    "R38",
+    "C46",
+    "U15",
+    "C47",
+    "R39",
+    "R40",
+    "R41",
+    "D313",
+    "C48",
+    "D314",
+    "C49",
+    "D315",
+    "C50",
+    "D316",
+    "C51"
+   ]
   ]
  ],
  "widths": {
@@ -13393,13 +15439,39 @@
   "USB_DP": 0.19,
   "USB_DM": 0.19,
   "D_PLUS": 0.19,
-  "D_MINUS": 0.19
+  "D_MINUS": 0.19,
+  "EP_BUSY": 0.16,
+  "EP_RST": 0.16,
+  "EP_DC": 0.16,
+  "EP_CS": 0.16,
+  "EP_CLK": 0.16,
+  "EP_SDI": 0.16,
+  "EP_EN": 0.16,
+  "RGB_EN": 0.16,
+  "RGB_IN": 0.16,
+  "AUX_SDA": 0.16,
+  "AUX_SCL": 0.16,
+  "EP_VCC": 0.35,
+  "QSW": 0.35,
+  "QRET": 0.35,
+  "PUMP": 0.35,
+  "HV_P": 0.35,
+  "HV_N": 0.35,
+  "RGB_5V": 0.35,
+  "QGATE": 0.22,
+  "VCOM": 0.22,
+  "VSH1": 0.22,
+  "VSH2": 0.22,
+  "EP_VSL": 0.22,
+  "EP_VDD": 0.22,
+  "EP_VPP": 0.22
  },
  "notes": [
-  "5 V USB only",
-  "192 amber + 12 RGB",
+  "USB 5 V only",
+  "192 amber / 12 RGB / 4 halo",
   "MIC follows PDM gate",
-  "Unplug before probing resistance"
+  "J2.24 = EPD.1 / V4 BW",
+  "NFC is a passive on-metal insert"
  ],
  "novia": [
   [
@@ -13419,6 +15491,12 @@
    64.36,
    5.44,
    66.83999999999999
+  ],
+  [
+   47.9,
+   83.6,
+   51.1,
+   86.4
   ]
  ],
  "no_pour": [

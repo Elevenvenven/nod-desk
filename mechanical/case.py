@@ -1,4 +1,4 @@
-"""Nod C2 mechanical parts in mm. Board upper left = 0,0. Front of PCB = z0.
+"""Nod C3 mechanical parts in mm. Board upper left = 0,0. Front of PCB = z0.
 Uses local geometry and portrait paths. No network.
 """
 from pathlib import Path
@@ -13,17 +13,17 @@ from geometry import (M,FRONT,SHEET,SLOT,TILT,FOOT,disc,rect,extrude,words,stand
 from identity import badge,signature,DEPTH,export
 
 data=json.loads((HERE.parent/"hardware/board.json").read_text(encoding="utf8"))
-assert data["rev"]=="C2"
+assert data["rev"]=="C3"
 parts=data["parts"]
-holes=[(parts[f"H{i}"]["x"],parts[f"H{i}"]["y"]) for i in range(1,5)]
+holes=[(parts[f"H{i}"]["x"],parts[f"H{i}"]["y"]) for i in range(1,7)]
 bar=[(parts[f"D{i}"]["x"],parts[f"D{i}"]["y"]) for i in range(301,313)]
 status=[(parts[f"D{i}"]["x"],parts[f"D{i}"]["y"]) for i in range(2,6)]
 assert status==[(64,4),(72,4),(80,4),(88,4)]
 assert bar[0]==(33.2,67.8) and bar[-1]==(90.4,67.8)
 
-# 74 x 106 mm, uncoated card. The information line remains above the PCB.
+# 74 x 164 mm, uncoated card. The information line remains above the PCB.
 CARD_WIDTH=74
-CARD_LENGTH=106
+CARD_LENGTH=164
 CARD_SLOT=1.20
 CARD_DEPTH=2.0
 CARD_TILT=12.0
@@ -53,7 +53,7 @@ def screen_template():
     w,h=SCREEN_WIDTH,SCREEN_HEIGHT
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="80mm" viewBox="0 0 100 80">
     <g fill="#173a39" font-family="sans-serif" text-anchor="middle">
-    <text x="50" y="7" font-size="3.4">NOD C2   /   DIFFUSER   /   1:1</text>
+    <text x="50" y="7" font-size="3.4">NOD C3   /   DIFFUSER   /   1:1</text>
     <text x="50" y="12" font-size="2.3">Print on paper at 100% and measure the 50 mm line.</text>
     <rect x="{50-w/2}" y="{37-h/2}" width="{w}" height="{h}" fill="none" stroke="#173a39" stroke-width=".16"/>
     <text x="50" y="36" font-size="4.1">{w:g} x {h:g} mm</text>
@@ -91,10 +91,34 @@ def foot():
     return body-paper(84,CARD_SLOT,16)
 
 
+# Removable display. Seat the flex before bonding on a nonconductive shim.
+# The glass may slide ±0.80 mm in X and ±0.50 in Y at assembly.
+EP_X,EP_Y=25.5,93.0
+EP_WINDOW=rect(30.0,93.3,85.5,121.9,1.5)
+NFC=(13.3,107.4)
+TAG_DEPTH=.70
+TAG_RADIUS=11.55
+
+def insert_checks(front,base):
+    # Check worst panel location and thickness plus backing, and the exposed
+    # tail from the right of the closed connector. The tongue IN J2 is excluded.
+    glass=block(55.1,107.6,61.0,30.4,2.05,.40)
+    flex=block(19.75,107.4,10.45,13.1,1.55,.25)
+    tag=extrude(disc(*NFC,11.15),FRONT-TAG_DEPTH,FRONT+.15)
+    aa=rect(32.0,94.45,83.55,120.55)
+    assert EP_WINDOW.contains(aa)
+    e=electronics(False)
+    checks={"glass_pcb":(glass,e),"flex_pcb":(flex,e),"display_face":(glass+flex,front),
+            "display_stand":(assembly_transform(glass+flex),base),
+            "nfc_face":(tag,front),"nfc_electronics":(tag,e),"viewing_axis":(extrude(aa,2.1,9),front)}
+    volumes={name:round(abs((a^b).volume()),6) for name,(a,b) in checks.items()}
+    assert max(volumes.values())<.0001,volumes
+    return volumes
+
 def cover():
-    face=rect(0,0,100,80,4)
+    face=rect(0,0,100,138,4)
     # Right-facing and left-facing components share a single removable plate.
-    cut=[rect(8.5,71.5,91.5,82),rect(-2,15.95,9.95,30.75,1.6),
+    cut=[rect(8.5,129.5,91.5,140),EP_WINDOW,rect(-2,15.95,9.95,30.75,1.6),
          disc(93.5,13,2.9),rect(48.65,1.27,55.35,8.75,1.9)]
     for x,y in status:cut.append(disc(x,y,1.70))
     for x,y in bar:cut.append(rect(x-2.09,y-1.67,x+2.09,y+1.67,1.12))
@@ -124,6 +148,11 @@ def cover():
     assert inward.contains(matrix.buffer(.80))
     assert outer.contains(outward.buffer(.25)), "screen overlaps a port"
     body=extrude(outer-matrix,SHEET,FRONT)+extrude(mask,1.45,SHEET+.15)+extrude(pillars,0,SHEET+.2)
+    # Front pocket presents the antenna to the phone. Ferrite faces the PCB.
+    body-=extrude(disc(*NFC,TAG_RADIUS),FRONT-TAG_DEPTH,FRONT+.1)
+    body-=extrude(words(13.3,91.5,"TAP",2.55,.45),FRONT-.40,FRONT+.1)
+    body-=extrude(words(13.3,123.0,"NFC",2.05,.38),FRONT-.40,FRONT+.1)
+    body-=extrude(words(54.5,84.1,"N O D   /   C 3",2.35,.42),FRONT-.40,FRONT+.1)
     # An opaque fence between every pair of coloured lamps. The bridge on
     # the single clear moulding runs above the fence, on the sheltered edge.
     walls=[rect(x-.40,66.40,x+.40,70.92) for x in [30.6+5.2*i for i in range(13)]]
@@ -142,7 +171,7 @@ def cover():
     for kind,shape in art:
         assert outer.contains(shape) and not shape.intersects(outward),kind
         body-=extrude(shape,FRONT-DEPTH[kind],FRONT+.11)
-    export(art,HERE,"C2")
+    export(art,HERE,"C3")
     screen_template()
     return body
 
@@ -168,10 +197,12 @@ def block(x,y,w,h,z,lo=0):
 
 def electronics(with_nuts=True):
     # Modelling envelopes with manufacturing margin, not vendor STEP.
-    blocks=[extrude(rect(0,0,100,80,4),-1.6,0)]
+    blocks=[extrude(rect(0,0,100,138,4),-1.6,0)]
     for ref,p in parts.items():
         if not p.get("lcsc"):continue
-        if ref[0]=="D" and int(ref[1:])>=301:w,h,z=3.02,3.76,2.22
+        if ref in ("D313","D314","D315","D316"):w,h,z=6.1,3.,.75
+        elif ref in ("D6","D7","D8"):w,h,z=4.,1.9,1.7
+        elif ref[0]=="D" and int(ref[1:])>=301:w,h,z=3.02,3.76,2.22
         elif ref[0]=="D" and int(ref[1:])>=101:w,h,z=1.1,1.9,1.1
         elif ref in ("D2","D3","D4","D5"):w,h,z=1.95,1.06,1.15
         elif ref[0] in "RC":
@@ -179,6 +210,7 @@ def electronics(with_nuts=True):
             if p["rot"]%180:w,h=h,w
         else:
             w,h,z={
+                "J2":(6.8,16.4,2.25),"L2":(6.3,6.3,4.7),"U12":(3.1,2.6,1.15),
                 "J1":(8.8,9.6,3.8),"U3":(18.5,25.9,3.75),"SP1":(15.6,15.6,4.5),
                 "MK1":(4.2,3.2,1.4),"L1":(4.55,4.55,3.5),"U4":(6.2,6.2,1.2),
                 "U8":(5.25,5.25,1.2),"U9":(2.25,4.25,1.4),"U10":(1.8,1.8,1),
@@ -197,7 +229,7 @@ def inspect(base,front,rail):
     note=paper(CARD_WIDTH,.80,CARD_LENGTH)
     # 13.8 x 8.6 mm cable boot, no contact with the edge of the face.
     plug=block(-10.3,23.36,19.6,13.8,5.84,-2.76)
-    checks={}
+    checks=insert_checks(front,base)
     def pair(name,a,b):
         checks[name]=round(abs((a^b).volume()),6)
     for name,part in [("fascia",front),("bar",rail),("indicators",lenses)]:
@@ -216,7 +248,9 @@ def inspect(base,front,rail):
 
 if __name__=="__main__":
     base,front,rail=foot(),cover(),diffuser()
-    report={"revision":"C2","name":"石佚  ·  YI SHI","mechanical_controls":0,"screen":screen_specs(),
+    report={"revision":"C3","name":"石佚  ·  YI SHI","mechanical_controls":0,"screen":screen_specs(),
+            "epd":{"top_left_mm":[EP_X,EP_Y],"size_mm":[59.2,29.2,1],"nominal_shim_mm":.65,"window_mm":[30,93.3,85.5,121.9]},
+            "nfc":{"centre_mm":NFC,"radius_mm":TAG_RADIUS,"depth_mm":TAG_DEPTH,"label_diameter_mm":22},
             "nominal_intersections_mm3":inspect(base,front,rail),
             "tilt_deg":TILT,"slot_mm":SLOT,"pcb_mm":1.60,"accessories":{"frosted_bar":1,"optional_indicator_lens":4},
             "card_mm":[CARD_WIDTH,CARD_LENGTH,.8],"card_tilt_deg":CARD_TILT,"card_gap_mm":CARD_SLOT,"card_y_mm":CARD_Y,

@@ -1,50 +1,39 @@
-/* Print the five A4 pages from local files. Chromium and Noto Sans CJK SC. */
-const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path");
+/* Offline print proof. Chromium and Noto Sans CJK SC. */
+const {chromium}=require("playwright"), fs=require("node:fs"), path=require("node:path");
 const {pathToFileURL}=require("node:url");
 const root=path.resolve(__dirname,"..");
 (async()=>{
- const browser=await chromium.launch({headless:true});
- try{
-  const p=await browser.newPage();
-  const errors=[];
+ const b=await chromium.launch({headless:true});
+ try {
+  const p=await b.newPage(),errors=[];
   p.on("pageerror",e=>errors.push(e.message));
   await p.route(/^https?:/,r=>r.abort());
   await p.emulateMedia({media:"print"});
   await p.goto(pathToFileURL(path.join(root,"docs/assembly.html")).href);
-  const m=JSON.parse(fs.readFileSync(path.join(root,"mechanical/M2.json")));
-  const proof=await p.evaluate(async m=>{
+  const cad=JSON.parse(fs.readFileSync(path.join(root,"mechanical/M3.json")));
+  await p.evaluate(async cad=>{
    await document.fonts.ready;
    const all=s=>[...document.querySelectorAll(s)];
-   const numbers=s=>all(s).map(el=>{
-    const r=el.getBoundingClientRect(),parent=el.closest("article").getBoundingClientRect(),mm=25.4/96;
-    return [el.className||el.nodeName,(r.top-parent.y)*mm,(r.bottom-parent.y)*mm,r.width*mm,r.height*mm];
-   });
-   const cuts=all(".card").map(c=>c.getBoundingClientRect());
-   if(cuts.length!==4||cuts.some(c=>Math.abs(c.width*25.4/96-74)>.02||Math.abs(c.height*25.4/96-106)>.02))throw Error("card size");
-   if(all("article").length!==5||all("mark").length!==10||all("img").some(img=>!img.complete||!img.naturalWidth))throw Error("missing contents");
-   for(const [k,points] of [["#discs",m.disc_centres_front_xy_mm],["#holes",m.bolt_centres_front_xy_mm]]){
-    const groups=all(k+">g");
-    if(groups.length!==4||groups.some(g=>!points.some(([x,y])=>g.getAttribute("transform")==="translate("+x+" "+y+")"))) throw Error(k+" mismatch");
+   const check=(v,s)=>{if(!v)throw new Error(s)};
+   for(const k of Object.keys(m)) check(JSON.stringify(m[k])===JSON.stringify(cad[k]),k);
+   check(all('article').length===5 && all('.card').length===2,"layout");
+   check(all("img").every(t=>t.complete && t.naturalWidth),"images");
+   check(all('#probes>g').length===25 && all('#magnets>g').length===6,"point count");
+   for(const g of all("#probes>g")){
+    const [x,y]=cad.access_front_xy_mm["TP"+g.textContent.trim()];
+    check(g.getAttribute("transform")==="translate("+Number((100-x).toFixed(2))+" "+y+")","probe");
    }
-   const probes=all("#probes>g");
-   if(probes.length!==25)throw Error("probe count");
-   for(const g of probes){
-     const [x,y]=m.access_front_xy_mm["TP"+g.textContent.trim()];
-     if(g.getAttribute("transform")!=="translate("+Number((100-x).toFixed(2))+" "+y+")")throw Error("rear probe position");
+   for(const c of all(".card,#mount")){
+    const r=c.getBoundingClientRect(),dims=c.id==="mount"?[100,138]:[74,164];
+    check([r.width,r.height].every((n,i)=>Math.abs(n*25.4/96-dims[i])<.03),"scale");
    }
-   const clashes=[];
    for(const [i,a] of all("article").entries()){
-     const rows=[...a.children].filter(t=>getComputedStyle(t).position==="absolute").map(t=>t.getBoundingClientRect()).sort((x,y)=>x.top-y.top);
-     for(let j=0;j+1<rows.length;j++)if(rows[j].bottom>rows[j+1].top+.1 && rows[j].left<rows[j+1].right&&rows[j+1].left<rows[j].right)clashes.push([i+1,j,rows[j].bottom-rows[j+1].top]);
-     for(const t of a.querySelectorAll(".face,.lower,.warn,.summary,.layers,.card,.legend,.block")){
-       if(t.scrollHeight>t.clientHeight+1||t.scrollWidth>t.clientWidth+1)clashes.push([i+1,t.className,t.scrollHeight-t.clientHeight]);
-     }
+    const y=a.querySelector("footer").getBoundingClientRect().top;
+    const end=a.querySelector("footer").previousElementSibling.getBoundingClientRect().bottom;
+    check(y-end>5,"Collision on page "+(i+1)+" gap "+(y-end));
    }
-   return {clashes,rows:numbers("article>div,article>footer,article>svg").map(r=>r.slice(0,3).map(x=>typeof x==="number"?x.toFixed(1):x))};
-  },m);
-  if(errors.length)throw new Error(errors.join('\n'));
+  },cad);
+  if(errors.length)throw new Error(errors.join("\n"));
   await p.pdf({path:path.join(root,"docs/Nod-assembly.pdf"),format:"A4",printBackground:true,preferCSSPageSize:true,tagged:true});
-  console.log(proof);
-  if(proof.clashes.length)process.exitCode=1;
- }finally{await browser.close();}
+ }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

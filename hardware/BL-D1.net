@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "BL-D1.kicad_sch")
-		(date "2026-12-31T18:37:50")
+		(date "2027-01-01T17:51:43")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "NOD    /    XIAOXING    /    Yi Shi    /    USB desk companion")
 				(company "BenchLoop")
-				(rev "C2")
+				(rev "C3")
 				(date)
 				(source "BL-D1.kicad_sch")
 				(comment
@@ -1511,6 +1511,1202 @@
 			)
 		)
 		(comp
+			(ref "C29")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1aa35655-8be1-570d-b01c-b7246147ed4a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C30")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fc0164bc-b7ef-5cdc-9e95-0f6d237a2c0b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C31")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C15849")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C15849")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0284206b-e786-5aa7-8522-5c9e0ccfe682")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C32")
+			(value "2.2nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C16033")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C16033")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6c08b67d-2a84-5eed-964b-f77f8a23fa64")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C33")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0b82f16a-afec-51c0-87ba-51ed1456aebc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C34")
+			(value "1uF/50V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e4acc480-4c1c-5792-a428-760a0ea94740")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C35")
+			(value "1uF/50V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "71846878-855b-5bf9-baee-0214dd84f5a0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C36")
+			(value "1uF/50V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "515e4fc7-52e9-5a10-abd4-b59c04abeee2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C37")
+			(value "1uF/50V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8ffb9d44-44e5-5a77-b442-fe6f0fdcc442")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C38")
+			(value "1uF/50V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fbab6729-501a-5551-9522-e961c3b06910")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C39")
+			(value "1uF/50V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d4b9bb4f-915e-5f3f-ac90-c68bed7e48bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C40")
+			(value "1uF/50V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ba0e94e5-fa8c-581a-bc5e-19ed19e16066")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C41")
+			(value "1uF/50V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C28323")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C28323")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "41022167-98e9-5acf-8896-966fb0813f61")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C42")
+			(value "4.7uF/50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C513768")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV1206")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C513768")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "db71fd27-3ce3-570b-a3e0-d9242dd7f028")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C43")
+			(value "4.7uF/50V")
+			(footprint "Capacitor_SMD:C_1206_3216Metric")
+			(fields
+				(field
+					(name "LCSC") "C513768")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "HV1206")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C513768")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4fca3442-6736-564a-a034-7197c6792a4f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C44")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C15849")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C15849")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7c48b040-32d6-50f5-b2d0-c3c8caef99fd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C45")
+			(value "2.2nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C16033")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C16033")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "37ef41ce-fd45-5c24-aae2-7793e37be5a8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C46")
+			(value "1uF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C15849")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C15849")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a45f2ab7-4eea-5163-81f7-ed64c062b827")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C47")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "da8b793f-001e-5770-be9c-f00b31d27ee7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C48")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d03b242d-6a96-550d-970a-2b27d228cff0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C49")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7dd04426-72d7-57f5-9e74-6f23cef92488")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C50")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6dbcc962-70e9-5cf4-ab31-50824520a986")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C51")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Capacitor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f8719cf6-19cf-58b6-a991-64294cd2969c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D1")
 			(value "USBLC6-2SC6")
 			(footprint "Package_TO_SOT_SMD:SOT-23-6")
@@ -1768,6 +2964,162 @@
 				(tstamps "/")
 			)
 			(tstamps "15f29d34-4715-54f1-9be7-1373806f86c0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D6")
+			(value "MBR0540")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "LCSC") "C699113")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "MBR0540")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C699113")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4dd56331-162b-51f0-980f-ba8f0208478b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D7")
+			(value "MBR0540")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "LCSC") "C699113")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "MBR0540")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C699113")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6ec06b7e-5556-531b-aec0-9ee85b756dcb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D8")
+			(value "MBR0540")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "LCSC") "C699113")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "MBR0540")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C699113")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "10f30bc2-e57d-5f52-a261-2f899a5bc56d")
 			(units
 				(unit
 					(name "A")
@@ -12463,6 +13815,238 @@
 			)
 		)
 		(comp
+			(ref "D313")
+			(value "SK6812MINI-E")
+			(footprint "BenchLoop:SK6812MINI-E_C5149201")
+			(fields
+				(field
+					(name "LCSC") "C5149201")
+				(field
+					(name "Footprint") "BenchLoop:SK6812MINI-E_C5149201")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "SK6812MINI_E")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C5149201")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6cce5f8b-6dae-57cd-97ab-2784563e65ad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D314")
+			(value "SK6812MINI-E")
+			(footprint "BenchLoop:SK6812MINI-E_C5149201")
+			(fields
+				(field
+					(name "LCSC") "C5149201")
+				(field
+					(name "Footprint") "BenchLoop:SK6812MINI-E_C5149201")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "SK6812MINI_E")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C5149201")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a25071bf-e2de-53c7-ac50-edcec75bda97")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D315")
+			(value "SK6812MINI-E")
+			(footprint "BenchLoop:SK6812MINI-E_C5149201")
+			(fields
+				(field
+					(name "LCSC") "C5149201")
+				(field
+					(name "Footprint") "BenchLoop:SK6812MINI-E_C5149201")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "SK6812MINI_E")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C5149201")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b8a2cf74-d757-585e-821d-7b85685d3505")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D316")
+			(value "SK6812MINI-E")
+			(footprint "BenchLoop:SK6812MINI-E_C5149201")
+			(fields
+				(field
+					(name "LCSC") "C5149201")
+				(field
+					(name "Footprint") "BenchLoop:SK6812MINI-E_C5149201")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "SK6812MINI_E")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C5149201")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a5f3f965-7852-51d7-a147-db19f2c98d18")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "J1")
 			(value "TYPE-C-31-M-12")
 			(footprint "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
@@ -12560,6 +14144,130 @@
 			)
 		)
 		(comp
+			(ref "J2")
+			(value "AFC24-S24FIC-00")
+			(footprint "BenchLoop:JUSHUO_AFC24-S24FIC-00")
+			(fields
+				(field
+					(name "LCSC") "C262292")
+				(field
+					(name "Footprint") "BenchLoop:JUSHUO_AFC24-S24FIC-00")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "AFC24_S24FIC")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C262292")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0c709a34-6ca2-5276-bdad-4e452e69deab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "L1")
 			(value "2.2uH")
 			(footprint "Inductor_SMD:L_Changjiang_FNR4030S")
@@ -12597,6 +14305,58 @@
 				(tstamps "/")
 			)
 			(tstamps "47e1600b-ed4a-577b-ae85-9665045f7796")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L2")
+			(value "68uH")
+			(footprint "BenchLoop:CKCS6045")
+			(fields
+				(field
+					(name "LCSC") "C5291881")
+				(field
+					(name "Footprint") "BenchLoop:CKCS6045")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "CKCS6045")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C5291881")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "88652d81-5da3-57aa-83aa-5a519f907eec")
 			(units
 				(unit
 					(name "A")
@@ -12667,6 +14427,61 @@
 						)
 						(pin
 							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "AO3400A")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "LCSC") "C20917")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "AO3400A")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C20917")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "61a0eaa7-56ae-5a9b-a7fb-0e6e59dd1575")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
 						)
 					)
 				)
@@ -14322,6 +16137,474 @@
 				(tstamps "/")
 			)
 			(tstamps "4547d032-a08b-58b9-a5bc-0488444fc634")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R33")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25803")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Resistor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25803")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "121d8022-113e-5d5c-8e29-45b3b0f19e81")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R34")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Resistor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d9560d09-3774-55d2-b59e-6412b18aa498")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R35")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25803")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Resistor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25803")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8e5e9405-f634-5840-8be1-88d255a27e96")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R36")
+			(value "3R")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C17660")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Sense0805")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C17660")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "76edeb53-12c5-50be-bc9d-c4f48e41e890")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R37")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Resistor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fa8a2cee-e262-55d4-8b09-1d8a432f3801")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R38")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25803")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Resistor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25803")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "715cf0d0-5c3a-5c3e-9ce3-a48867cf1b87")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R39")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Resistor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7bf9b8c7-d826-5390-bc86-de1d64a2121b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R40")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Resistor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "061ad2ce-f4f2-5214-9415-3f44aa586de6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R41")
+			(value "33")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C23140")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "Resistor0603")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C23140")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1ebba81b-5732-562e-b518-8e6f67e860e6")
 			(units
 				(unit
 					(name "A")
@@ -16629,10 +18912,472 @@
 				)
 			)
 		)
+		(comp
+			(ref "U12")
+			(value "LSM6DS3TR-C")
+			(footprint "BenchLoop:LSM6DS3TR-C")
+			(fields
+				(field
+					(name "LCSC") "C967633")
+				(field
+					(name "Footprint") "BenchLoop:LSM6DS3TR-C")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "LSM6DS3TR_C")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C967633")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e011047d-6140-534c-be78-ccc81b0c8908")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U13")
+			(value "TPS22917DBVR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(fields
+				(field
+					(name "LCSC") "C2681320")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "TPS22917DBVR")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2681320")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a75bc68d-d46c-541c-96e8-7237a1b25197")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U14")
+			(value "TPS22917DBVR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-6")
+			(fields
+				(field
+					(name "LCSC") "C2681320")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "TPS22917DBVR")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C2681320")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7c644e72-b73c-5c04-b3af-66adb24920da")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U15")
+			(value "SN74AHCT1G125DBVR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(fields
+				(field
+					(name "LCSC") "C7484")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "BenchLab")
+				(part "SN74AHCT1G125DBVR")
+				(description "")
+			)
+			(property
+				(name "LCSC")
+				(value "C7484")
+			)
+			(property
+				(name "Sheetname")
+				(value "BL-D1")
+			)
+			(property
+				(name "Sheetfile")
+				(value "BL-D1.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b2a914ed-0ba2-5c1c-b24b-23e067af0f67")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
 	)
 	(groups)
 	(variants)
 	(libparts
+		(libpart
+			(lib "BenchLab")
+			(part "AFC24_S24FIC")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "AFC24_S24FIC")
+				(field
+					(name "Footprint") "BenchLoop:JUSHUO_AFC24-S24FIC-00")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "24_VCOM")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "23_VGL")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "22_VSL")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "21_VGH")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "20_VSH1")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "19_VPP")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "18_VDD")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "17_VSS")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "16_VCI")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "15_VDDIO")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "14_SDI")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "13_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "12_CSn")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "11_DC")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "10_RESn")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "9_BUSY")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "8_BS1")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "7_TSDA")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "6_TSCL")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "5_VSH2")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "4_NC")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "3_RESE")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "2_GDR")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "1_NC")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "MP")
+					(type "passive")
+				)
+				(pin
+					(num "26")
+					(name "MP")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
+			(part "AO3400A")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "AO3400A")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
 		(libpart
 			(lib "BenchLab")
 			(part "Amber")
@@ -16659,6 +19404,36 @@
 				(pin
 					(num "2")
 					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
+			(part "CKCS6045")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "CKCS6045")
+				(field
+					(name "Footprint") "BenchLoop:CKCS6045")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
 					(type "passive")
 				)
 			)
@@ -17014,6 +19789,66 @@
 				(pin
 					(num "4")
 					(name "TAB")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
+			(part "HV0805")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "HV0805")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
+			(part "HV1206")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "HV1206")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
 					(type "passive")
 				)
 			)
@@ -17650,6 +20485,96 @@
 		)
 		(libpart
 			(lib "BenchLab")
+			(part "LSM6DS3TR_C")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LSM6DS3TR_C")
+				(field
+					(name "Footprint") "BenchLoop:LSM6DS3TR-C")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SA0")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "SDx")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SCx")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "INT1")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "VDDIO")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "9")
+					(name "INT2")
+					(type "output")
+				)
+				(pin
+					(num "10")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "NC")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "CS")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "SDA")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
 			(part "MAX98357AETE_T")
 			(fields
 				(field
@@ -17749,6 +20674,36 @@
 				(pin
 					(num "17")
 					(name "EP")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
+			(part "MBR0540")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "MBR0540")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
 					(type "passive")
 				)
 			)
@@ -17925,6 +20880,91 @@
 		)
 		(libpart
 			(lib "BenchLab")
+			(part "SK6812MINI_E")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SK6812MINI_E")
+				(field
+					(name "Footprint") "BenchLoop:SK6812MINI-E_C5149201")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "DI")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "DO")
+					(type "output")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
+			(part "SN74AHCT1G125DBVR")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN74AHCT1G125DBVR")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "nOE")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "Y")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
 			(part "SN74LVC1G125DBVR")
 			(fields
 				(field
@@ -17964,6 +21004,36 @@
 				(pin
 					(num "5")
 					(name "VCC")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "BenchLab")
+			(part "Sense0805")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "Sense0805")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
 					(type "passive")
 				)
 			)
@@ -18416,6 +21486,26 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C29")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C31")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C32")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C6")
 				(pin "1")
 				(pintype "passive")
@@ -18519,6 +21609,30 @@
 				(pintype "power_in")
 			)
 			(node
+				(ref "U12")
+				(pin "12")
+				(pinfunction "CS_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "5")
+				(pinfunction "VDDIO_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "8")
+				(pinfunction "VDD_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U13")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U3")
 				(pin "2")
 				(pinfunction "3V3_2")
@@ -18612,6 +21726,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C44")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C45")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C5")
 				(pin "1")
 				(pintype "passive")
@@ -18701,6 +21825,12 @@
 				(pintype "power_out")
 			)
 			(node
+				(ref "U14")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U2")
 				(pin "1")
 				(pinfunction "EN_1")
@@ -18767,6 +21897,12 @@
 				(pintype "input")
 			)
 			(node
+				(ref "U12")
+				(pin "13")
+				(pinfunction "SCL_13")
+				(pintype "input")
+			)
+			(node
 				(ref "U3")
 				(pin "5")
 				(pinfunction "IO5_5")
@@ -18809,6 +21945,12 @@
 				(ref "U11")
 				(pin "3")
 				(pinfunction "SDA_3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U12")
+				(pin "14")
+				(pinfunction "SDA_14")
 				(pintype "bidirectional")
 			)
 			(node
@@ -20368,6 +23510,38 @@
 		)
 		(net
 			(code "33")
+			(name "CT_EP")
+			(class "Default")
+			(node
+				(ref "C32")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U13")
+				(pin "4")
+				(pinfunction "CT_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "CT_RGB")
+			(class "Default")
+			(node
+				(ref "C45")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "4")
+				(pinfunction "CT_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
 			(name "DAC_IN")
 			(class "Default")
 			(node
@@ -20384,7 +23558,74 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "36")
+			(name "DIN_1")
+			(class "Default")
+			(node
+				(ref "D313")
+				(pin "2")
+				(pinfunction "DI_2")
+				(pintype "input")
+			)
+			(node
+				(ref "R41")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "DIN_2")
+			(class "Default")
+			(node
+				(ref "D313")
+				(pin "4")
+				(pinfunction "DO_4")
+				(pintype "output")
+			)
+			(node
+				(ref "D314")
+				(pin "2")
+				(pinfunction "DI_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "38")
+			(name "DIN_3")
+			(class "Default")
+			(node
+				(ref "D314")
+				(pin "4")
+				(pinfunction "DO_4")
+				(pintype "output")
+			)
+			(node
+				(ref "D315")
+				(pin "2")
+				(pinfunction "DI_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "39")
+			(name "DIN_4")
+			(class "Default")
+			(node
+				(ref "D315")
+				(pin "4")
+				(pinfunction "DO_4")
+				(pintype "output")
+			)
+			(node
+				(ref "D316")
+				(pin "2")
+				(pinfunction "DI_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "40")
 			(name "D_MINUS")
 			(class "Default")
 			(node
@@ -20400,7 +23641,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "41")
 			(name "D_PLUS")
 			(class "Default")
 			(node
@@ -20416,7 +23657,238 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "42")
+			(name "EP_BUSY")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "16")
+				(pinfunction "9_BUSY_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "IO7_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "43")
+			(name "EP_CLK")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "12")
+				(pinfunction "13_SCL_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "11")
+				(pinfunction "IO18_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "44")
+			(name "EP_CS")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "13")
+				(pinfunction "12_CSn_13")
+				(pintype "passive")
+			)
+			(node
+				(ref "R34")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "10")
+				(pinfunction "IO17_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "45")
+			(name "EP_DC")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "14")
+				(pinfunction "11_DC_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "9")
+				(pinfunction "IO16_9")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "46")
+			(name "EP_EN")
+			(class "Default")
+			(node
+				(ref "R33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U13")
+				(pin "3")
+				(pinfunction "ON_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "28")
+				(pinfunction "IO35_28")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "47")
+			(name "EP_RST")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "15")
+				(pinfunction "10_RESn_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "IO15_8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "48")
+			(name "EP_SDI")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "11")
+				(pinfunction "14_SDI_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "12")
+				(pinfunction "IO8_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "49")
+			(name "EP_VCC")
+			(class "Default")
+			(node
+				(ref "C33")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C42")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "10")
+				(pinfunction "15_VDDIO_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "9")
+				(pinfunction "16_VCI_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R34")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U13")
+				(pin "5")
+				(pinfunction "QOD_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U13")
+				(pin "6")
+				(pinfunction "VOUT_6")
+				(pintype "power_out")
+			)
+		)
+		(net
+			(code "50")
+			(name "EP_VDD")
+			(class "Default")
+			(node
+				(ref "C35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "7")
+				(pinfunction "18_VDD_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "EP_VPP")
+			(class "Default")
+			(node
+				(ref "C36")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "6")
+				(pinfunction "19_VPP_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "EP_VSL")
+			(class "Default")
+			(node
+				(ref "C39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "22_VSL_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
 			(name "FB3")
 			(class "Default")
 			(node
@@ -20437,7 +23909,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "54")
 			(name "FREE")
 			(class "Default")
 			(node
@@ -20453,7 +23925,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "55")
 			(name "GAIN")
 			(class "Default")
 			(node
@@ -20474,7 +23946,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "56")
 			(name "GATE_N")
 			(class "Default")
 			(node
@@ -20490,7 +23962,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "57")
 			(name "GND")
 			(class "Default")
 			(node
@@ -20599,12 +24071,112 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C29")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C30")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C31")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C34")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C35")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C36")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C37")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C38")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C39")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C4")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
+				(ref "C40")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C41")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C42")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C44")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C46")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C47")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C48")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C49")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C50")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C51")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -20641,6 +24213,30 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D313")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D314")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D315")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D316")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
 				(ref "D4")
 				(pin "1")
 				(pinfunction "K_1")
@@ -20648,6 +24244,12 @@
 			)
 			(node
 				(ref "D5")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D6")
 				(pin "1")
 				(pinfunction "K_1")
 				(pintype "passive")
@@ -20680,6 +24282,18 @@
 				(ref "J1")
 				(pin "SH")
 				(pinfunction "SHIELD_SH")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "17")
+				(pinfunction "8_BS1_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "8")
+				(pinfunction "17_VSS_8")
 				(pintype "passive")
 			)
 			(node
@@ -20745,6 +24359,36 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R33")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R36")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R38")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R40")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R6")
 				(pin "2")
 				(pintype "passive")
@@ -20802,6 +24446,60 @@
 				(ref "U11")
 				(pin "6")
 				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "1")
+				(pinfunction "SA0_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "2")
+				(pinfunction "SDx_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "3")
+				(pinfunction "SCx_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U13")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U14")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U15")
+				(pin "1")
+				(pinfunction "nOE_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "3")
+				(pinfunction "GND_3")
 				(pintype "power_in")
 			)
 			(node
@@ -20944,7 +24642,51 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "58")
+			(name "HV_N")
+			(class "Default")
+			(node
+				(ref "C40")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D7")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "23_VGL_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "HV_P")
+			(class "Default")
+			(node
+				(ref "C38")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D8")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "21_VGH_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
 			(name "IR_K")
 			(class "Default")
 			(node
@@ -20961,7 +24703,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "61")
 			(name "LED01")
 			(class "Default")
 			(node
@@ -20978,7 +24720,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "62")
 			(name "LED02")
 			(class "Default")
 			(node
@@ -20995,7 +24737,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "63")
 			(name "LED03")
 			(class "Default")
 			(node
@@ -21012,7 +24754,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "64")
 			(name "LED04")
 			(class "Default")
 			(node
@@ -21029,7 +24771,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "65")
 			(name "LED05")
 			(class "Default")
 			(node
@@ -21046,7 +24788,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "66")
 			(name "LED06")
 			(class "Default")
 			(node
@@ -21063,7 +24805,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "67")
 			(name "LED07")
 			(class "Default")
 			(node
@@ -21080,7 +24822,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "68")
 			(name "LED08")
 			(class "Default")
 			(node
@@ -21097,7 +24839,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "69")
 			(name "LED09")
 			(class "Default")
 			(node
@@ -21114,7 +24856,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "70")
 			(name "LED10")
 			(class "Default")
 			(node
@@ -21131,7 +24873,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "71")
 			(name "LED11")
 			(class "Default")
 			(node
@@ -21148,7 +24890,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "72")
 			(name "LED12")
 			(class "Default")
 			(node
@@ -21165,7 +24907,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "73")
 			(name "LED13")
 			(class "Default")
 			(node
@@ -21182,7 +24924,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "74")
 			(name "LED14")
 			(class "Default")
 			(node
@@ -21199,7 +24941,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "75")
 			(name "LED15")
 			(class "Default")
 			(node
@@ -21216,7 +24958,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "76")
 			(name "LED16")
 			(class "Default")
 			(node
@@ -21233,7 +24975,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "77")
 			(name "LED17")
 			(class "Default")
 			(node
@@ -21250,7 +24992,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "78")
 			(name "LED18")
 			(class "Default")
 			(node
@@ -21267,7 +25009,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "79")
 			(name "LED19")
 			(class "Default")
 			(node
@@ -21284,7 +25026,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "80")
 			(name "LED20")
 			(class "Default")
 			(node
@@ -21301,7 +25043,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "81")
 			(name "LED21")
 			(class "Default")
 			(node
@@ -21318,7 +25060,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "82")
 			(name "LED22")
 			(class "Default")
 			(node
@@ -21335,7 +25077,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "83")
 			(name "LED23")
 			(class "Default")
 			(node
@@ -21352,7 +25094,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "84")
 			(name "LED24")
 			(class "Default")
 			(node
@@ -21369,7 +25111,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "85")
 			(name "LED25")
 			(class "Default")
 			(node
@@ -21386,7 +25128,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "86")
 			(name "LED26")
 			(class "Default")
 			(node
@@ -21403,7 +25145,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "87")
 			(name "LED27")
 			(class "Default")
 			(node
@@ -21420,7 +25162,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "88")
 			(name "LED28")
 			(class "Default")
 			(node
@@ -21437,7 +25179,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "89")
 			(name "LED29")
 			(class "Default")
 			(node
@@ -21454,7 +25196,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "90")
 			(name "LED30")
 			(class "Default")
 			(node
@@ -21471,7 +25213,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "91")
 			(name "LED31")
 			(class "Default")
 			(node
@@ -21488,7 +25230,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "92")
 			(name "LED32")
 			(class "Default")
 			(node
@@ -21505,7 +25247,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "93")
 			(name "LED33")
 			(class "Default")
 			(node
@@ -21522,7 +25264,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "94")
 			(name "LED34")
 			(class "Default")
 			(node
@@ -21539,7 +25281,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "95")
 			(name "LED35")
 			(class "Default")
 			(node
@@ -21556,7 +25298,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "96")
 			(name "LED36")
 			(class "Default")
 			(node
@@ -21573,7 +25315,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "97")
 			(name "LRCLK")
 			(class "Default")
 			(node
@@ -21595,7 +25337,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "98")
 			(name "MIC_CK_B")
 			(class "Default")
 			(node
@@ -21611,7 +25353,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "99")
 			(name "MIC_CLK")
 			(class "Default")
 			(node
@@ -21632,7 +25374,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "100")
 			(name "MIC_LED")
 			(class "Default")
 			(node
@@ -21648,7 +25390,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "101")
 			(name "MIC_RAW")
 			(class "Default")
 			(node
@@ -21670,7 +25412,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "102")
 			(name "OPEN_N")
 			(class "Default")
 			(node
@@ -21708,7 +25450,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "103")
 			(name "OUTN")
 			(class "Default")
 			(node
@@ -21725,7 +25467,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "104")
 			(name "OUTP")
 			(class "Default")
 			(node
@@ -21742,7 +25484,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "105")
 			(name "PANEL_EN")
 			(class "Default")
 			(node
@@ -21769,7 +25511,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "106")
 			(name "PDM_B")
 			(class "Default")
 			(node
@@ -21785,7 +25527,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "107")
 			(name "PDM_CLK")
 			(class "Default")
 			(node
@@ -21801,7 +25543,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "108")
 			(name "PDM_DR")
 			(class "Default")
 			(node
@@ -21822,7 +25564,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "109")
 			(name "PDM_IN")
 			(class "Default")
 			(node
@@ -21843,7 +25585,100 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "110")
+			(name "PUMP")
+			(class "Default")
+			(node
+				(ref "C43")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D6")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D7")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "111")
+			(name "QGATE")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "23")
+				(pinfunction "2_GDR_23")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R37")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "112")
+			(name "QRET")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "22")
+				(pinfunction "3_RESE_22")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R36")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "113")
+			(name "QSW")
+			(class "Default")
+			(node
+				(ref "C43")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D8")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "114")
 			(name "RESET_N")
 			(class "Default")
 			(node
@@ -21869,7 +25704,159 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "115")
+			(name "RGB_5V")
+			(class "Default")
+			(node
+				(ref "C46")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C47")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C48")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C49")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C50")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C51")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D313")
+				(pin "3")
+				(pinfunction "VDD_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D314")
+				(pin "3")
+				(pinfunction "VDD_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D315")
+				(pin "3")
+				(pinfunction "VDD_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D316")
+				(pin "3")
+				(pinfunction "VDD_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U14")
+				(pin "5")
+				(pinfunction "QOD_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "6")
+				(pinfunction "VOUT_6")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U15")
+				(pin "5")
+				(pinfunction "VCC_5")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "116")
+			(name "RGB_A")
+			(class "Default")
+			(node
+				(ref "R39")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R40")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "117")
+			(name "RGB_EN")
+			(class "Default")
+			(node
+				(ref "R38")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "3")
+				(pinfunction "ON_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "29")
+				(pinfunction "IO36_29")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "118")
+			(name "RGB_IN")
+			(class "Default")
+			(node
+				(ref "R39")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "32")
+				(pinfunction "IO39_32")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "119")
+			(name "RGB_Y")
+			(class "Default")
+			(node
+				(ref "R41")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "4")
+				(pinfunction "Y_4")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "120")
 			(name "ROW1")
 			(class "Default")
 			(node
@@ -21976,7 +25963,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "121")
 			(name "ROW2")
 			(class "Default")
 			(node
@@ -22083,7 +26070,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "122")
 			(name "ROW3")
 			(class "Default")
 			(node
@@ -22190,7 +26177,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "123")
 			(name "ROW4")
 			(class "Default")
 			(node
@@ -22297,7 +26284,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "124")
 			(name "ROW5")
 			(class "Default")
 			(node
@@ -22404,7 +26391,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "125")
 			(name "ROW6")
 			(class "Default")
 			(node
@@ -22511,7 +26498,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "126")
 			(name "ROW7")
 			(class "Default")
 			(node
@@ -22618,7 +26605,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "127")
 			(name "ROW8")
 			(class "Default")
 			(node
@@ -22725,7 +26712,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "128")
 			(name "ROW9")
 			(class "Default")
 			(node
@@ -22832,7 +26819,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "129")
 			(name "ROW10")
 			(class "Default")
 			(node
@@ -22939,7 +26926,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "130")
 			(name "ROW11")
 			(class "Default")
 			(node
@@ -23046,7 +27033,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "131")
 			(name "ROW12")
 			(class "Default")
 			(node
@@ -23153,7 +27140,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "132")
 			(name "RXD")
 			(class "Default")
 			(node
@@ -23169,7 +27156,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "133")
 			(name "SCL")
 			(class "Default")
 			(node
@@ -23196,7 +27183,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "134")
 			(name "SDA")
 			(class "Default")
 			(node
@@ -23223,7 +27210,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "135")
 			(name "SET_I")
 			(class "Default")
 			(node
@@ -23239,7 +27226,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "136")
 			(name "SLEW")
 			(class "Default")
 			(node
@@ -23255,7 +27242,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "137")
 			(name "SW3")
 			(class "Default")
 			(node
@@ -23271,7 +27258,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "138")
 			(name "TXD")
 			(class "Default")
 			(node
@@ -23287,7 +27274,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "139")
 			(name "USB_DM")
 			(class "Default")
 			(node
@@ -23321,7 +27308,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "140")
 			(name "USB_DP")
 			(class "Default")
 			(node
@@ -23355,7 +27342,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "141")
 			(name "VBUS")
 			(class "Default")
 			(node
@@ -23411,7 +27398,55 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "142")
+			(name "VCOM")
+			(class "Default")
+			(node
+				(ref "C41")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "24_VCOM_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "143")
+			(name "VSH1")
+			(class "Default")
+			(node
+				(ref "C37")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "5")
+				(pinfunction "20_VSH1_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "144")
+			(name "VSH2")
+			(class "Default")
+			(node
+				(ref "C34")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "20")
+				(pinfunction "5_VSH2_20")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "145")
 			(name "V_IN")
 			(class "Default")
 			(node
@@ -23454,7 +27489,18 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "146")
+			(name "unconnected-(D316-DO-Pad4)")
+			(class "Default")
+			(node
+				(ref "D316")
+				(pin "4")
+				(pinfunction "DO_4")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "147")
 			(name "unconnected-(J1-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -23465,7 +27511,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "148")
 			(name "unconnected-(J1-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -23476,7 +27522,73 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "149")
+			(name "unconnected-(J2-1_NC-Pad24)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "24")
+				(pinfunction "1_NC_24")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "150")
+			(name "unconnected-(J2-4_NC-Pad21)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "21")
+				(pinfunction "4_NC_21")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "151")
+			(name "unconnected-(J2-6_TSCL-Pad19)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "19")
+				(pinfunction "6_TSCL_19")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "152")
+			(name "unconnected-(J2-7_TSDA-Pad18)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "18")
+				(pinfunction "7_TSDA_18")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "153")
+			(name "unconnected-(J2-MP-Pad25)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "25")
+				(pinfunction "MP_25")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "154")
+			(name "unconnected-(J2-MP-Pad26)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "26")
+				(pinfunction "MP_26")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "155")
 			(name "unconnected-(SP1-TAB-Pad3)")
 			(class "Default")
 			(node
@@ -23487,7 +27599,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "156")
 			(name "unconnected-(SP1-TAB-Pad4)")
 			(class "Default")
 			(node
@@ -23498,7 +27610,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "157")
 			(name "unconnected-(U3-IO3-Pad15)")
 			(class "Default")
 			(node
@@ -23509,106 +27621,7 @@
 			)
 		)
 		(net
-			(code "120")
-			(name "unconnected-(U3-IO7-Pad7)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "7")
-				(pinfunction "IO7_7")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "121")
-			(name "unconnected-(U3-IO8-Pad12)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "12")
-				(pinfunction "IO8_12")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "122")
-			(name "unconnected-(U3-IO15-Pad8)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "8")
-				(pinfunction "IO15_8")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "123")
-			(name "unconnected-(U3-IO16-Pad9)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "9")
-				(pinfunction "IO16_9")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "124")
-			(name "unconnected-(U3-IO17-Pad10)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "10")
-				(pinfunction "IO17_10")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "125")
-			(name "unconnected-(U3-IO18-Pad11)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "11")
-				(pinfunction "IO18_11")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "126")
-			(name "unconnected-(U3-IO35-Pad28)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "28")
-				(pinfunction "IO35_28")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "127")
-			(name "unconnected-(U3-IO36-Pad29)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "29")
-				(pinfunction "IO36_29")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "128")
-			(name "unconnected-(U3-IO39-Pad32)")
-			(class "Default")
-			(node
-				(ref "U3")
-				(pin "32")
-				(pinfunction "IO39_32")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "129")
+			(code "158")
 			(name "unconnected-(U3-IO40-Pad33)")
 			(class "Default")
 			(node
@@ -23619,7 +27632,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "159")
 			(name "unconnected-(U3-IO41-Pad34)")
 			(class "Default")
 			(node
@@ -23630,7 +27643,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "160")
 			(name "unconnected-(U3-IO42-Pad35)")
 			(class "Default")
 			(node
@@ -23641,7 +27654,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "161")
 			(name "unconnected-(U3-IO45-Pad26)")
 			(class "Default")
 			(node
@@ -23652,7 +27665,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "162")
 			(name "unconnected-(U3-IO46-Pad16)")
 			(class "Default")
 			(node
@@ -23663,7 +27676,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "163")
 			(name "unconnected-(U4-INTB-Pad45)")
 			(class "Default")
 			(node
@@ -23674,7 +27687,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "164")
 			(name "unconnected-(U4-NC-Pad1)")
 			(class "Default")
 			(node
@@ -23685,7 +27698,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "165")
 			(name "unconnected-(U4-NC-Pad36)")
 			(class "Default")
 			(node
@@ -23696,7 +27709,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "166")
 			(name "unconnected-(U4-SYNC-Pad40)")
 			(class "Default")
 			(node
@@ -23707,7 +27720,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "167")
 			(name "unconnected-(U5-NC-Pad5)")
 			(class "Default")
 			(node
@@ -23718,7 +27731,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "168")
 			(name "unconnected-(U5-NC-Pad6)")
 			(class "Default")
 			(node
@@ -23729,7 +27742,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "169")
 			(name "unconnected-(U5-NC-Pad12)")
 			(class "Default")
 			(node
@@ -23740,7 +27753,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "170")
 			(name "unconnected-(U5-NC-Pad13)")
 			(class "Default")
 			(node
@@ -23751,13 +27764,57 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "171")
 			(name "unconnected-(U9-INT-Pad6)")
 			(class "Default")
 			(node
 				(ref "U9")
 				(pin "6")
 				(pinfunction "INT_6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "172")
+			(name "unconnected-(U12-INT1-Pad4)")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "4")
+				(pinfunction "INT1_4")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "173")
+			(name "unconnected-(U12-INT2-Pad9)")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "9")
+				(pinfunction "INT2_9")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "174")
+			(name "unconnected-(U12-NC-Pad10)")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "10")
+				(pinfunction "NC_10")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "175")
+			(name "unconnected-(U12-NC-Pad11)")
+			(class "Default")
+			(node
+				(ref "U12")
+				(pin "11")
+				(pinfunction "NC_11")
 				(pintype "passive+no_connect")
 			)
 		)

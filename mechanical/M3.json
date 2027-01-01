@@ -1,6 +1,6 @@
 {
-  "product": "Nod C2",
-  "option": "M2",
+  "product": "Nod C3",
+  "option": "M3",
   "disc_centres_front_xy_mm": [
     [
       24.5,
@@ -17,6 +17,14 @@
     [
       88.25,
       55.2
+    ],
+    [
+      33.0,
+      103.0
+    ],
+    [
+      67.0,
+      103.0
     ]
   ],
   "bolt_centres_front_xy_mm": [
@@ -35,13 +43,21 @@
     [
       95.5,
       75.5
+    ],
+    [
+      4.5,
+      133.5
+    ],
+    [
+      95.5,
+      133.5
     ]
   ],
   "disc_nominal_mm": [
     15.0,
     3.0
   ],
-  "disc_count": 4,
+  "disc_count": 6,
   "pocket_mm": [
     15.7,
     3.55
@@ -179,6 +195,7 @@
     "min_recess_mm": 1.29
   },
   "intersection_mm3": {
+    "rear_halo_paths": 0.0,
     "rear_probe_clearance": 0.0,
     "inner_outer": 0.0,
     "inner_magnets": 0.0,
@@ -199,6 +216,7 @@
   "nominal_clearances": {
     "closest_magnet_to_antenna_region_mm": 15.56,
     "closest_magnet_to_speaker_region_mm": 15.1,
+    "closest_magnet_to_boost_mm": 18.39,
     "closest_magnet_to_inductor_region_mm": 16.09,
     "screw_tip_recess_mm": 1.95,
     "thread_beyond_nut_mm": 0.8,
@@ -207,21 +225,21 @@
   "inner": {
     "mm": [
       99.46,
-      79.46,
+      137.46,
       13.5
     ],
-    "cm3": 7.952,
-    "triangles": 7496,
+    "cm3": 12.978,
+    "triangles": 10300,
     "watertight": true
   },
   "outer": {
     "mm": [
       99.46,
-      79.46,
+      137.46,
       6.85
     ],
-    "cm3": 7.652,
-    "triangles": 6806,
+    "cm3": 12.716,
+    "triangles": 9006,
     "watertight": true
   },
   "limits": "Nominal geometry only. No load, slip, drop, RF, audio, heat or print testing."

@@ -1,4 +1,4 @@
-# 复现 C2
+# 复现 C3
 
 工程与工厂输出都已纳入仓库。看板、编辑电路或下载模型均不需要专有服务。
 
@@ -10,7 +10,7 @@
 kicad-cli sch erc --severity-all --exit-code-violations -o erc-report.txt hardware/BL-D1.kicad_sch
 kicad-cli pcb drc --severity-all --exit-code-violations -o drc-report.txt hardware/BL-D1.kicad_pcb
 python -m pip install -r tools/requirements.txt
-python tools/export_c2.py
+python tools/export_c3.py
 python tools/verify.py
 python tools/inspect_fab.py
 python mechanical/case.py
@@ -19,7 +19,7 @@ python tools/pack.py
 python tools/check_kits.py
 ```
 
-Python 工具另需系统的 Cairo 运行库。请在工程副本中运行。export_c2.py 会从 KiCad 重新导出网表、制板和贴片文件，使用 board.json 中的 C2 采购表及核定的贴片角补偿。修改元件、坐标或封装后需先同步采购表并核对贴片库原点。校验器检查的是本次导出的 C2 快照，读取 XML 网表、板级清单、Gerber、作业文件、填孔盖帽标志、钻孔、BOM、坐标及基础固件引脚。它会刷新报告。修改原理图或 PCB 后先在 KiCad 同步并重新导出所有相关文件，更新贴片库角度与验证基线，不能只替换 Gerber。结构件脚本读取 [board.json](../hardware/board.json)，仅在器件坐标和封装包络同步后有效。
+Python 工具另需系统的 Cairo 运行库。请在工程副本中运行。export_c3.py 会从 KiCad 重新导出网表、制板和贴片文件，使用 board.json 中的 C3 采购表及核定的贴片角补偿。修改元件、坐标或封装后需先同步采购表并核对贴片库原点。校验器检查的是本次导出的 C3 快照，读取 XML 网表、板级清单、Gerber、作业文件、填孔盖帽标志、钻孔、BOM、坐标及基础固件引脚。它会刷新报告。修改原理图或 PCB 后先在 KiCad 同步并重新导出所有相关文件，更新贴片库角度与验证基线，不能只替换 Gerber。结构件脚本读取 [board.json](../hardware/board.json)，仅在器件坐标和封装包络同步后有效。
 
 可选装配渲染使用 Node.js 22、Three.js 0.181.2、Playwright 1.56.1 和 Chromium。先运行上面的结构与铜层脚本，再执行下列命令。中文纸卡需要本机 Noto Sans CJK SC。
 
@@ -30,11 +30,11 @@ node mechanical/showcase.cjs
 node tools/print.cjs
 ```
 
-打印工具读取 [装配页面](assembly.html)，验证四张纸卡尺寸、十个贴装标记、M2 坐标和 25 个背视测点后输出 [A4 手册](Nod-assembly.pdf)。如只需检查已下载的套件，可直接运行 `python tools/check_kits.py`。该工具从 ZIP 重新载入实际 STL，检查几何、螺钉通道与四枚磁铁的双面限位，不能据此推断吸附力。
+打印工具读取 [装配页面](assembly.html)，验证两张纸卡尺寸、M3 坐标和 25 个背视测点后输出 [A4 手册](Nod-assembly.pdf)。如只需检查已下载的套件，可直接运行 `python tools/check_kits.py`。该工具从 ZIP 重新载入实际 STL，检查几何、螺钉通道与六枚磁铁的双面限位，不能据此推断吸附力。
 
 ## 基础固件
 
-沿用 13 路基础信号，GPIO4/5 在启动时尝试关闭 INA219 连续采样。GPIO6 的 RGB 使能由硬件下拉关闭。程序不包含电脑端 AI、录音上传或联网逻辑。使用支持 tarfile 安全解包的 Python、ESP-IDF 5.5.2 和 TinyUSB 0.18.0。在已加载 ESP-IDF 的 POSIX 终端中运行。
+C3 未新增驱动。下述 C2 文件名保留，供共用电路的基础固件测试。沿用 13 路基础信号，GPIO4/5 在启动时尝试关闭 INA219 连续采样。GPIO6 的 RGB 使能由硬件下拉关闭。程序不包含电脑端 AI、录音上传或联网逻辑。使用支持 tarfile 安全解包的 Python、ESP-IDF 5.5.2 和 TinyUSB 0.18.0。在已加载 ESP-IDF 的 POSIX 终端中运行。
 
 ```sh
 cd firmware
@@ -67,7 +67,7 @@ python tests/verify.py
 
 ## 锁麦验收
 
-仅在获准测试的电脑和本人的 C2 首件上操作。先关闭所有可能已打开麦克风的程序，避免解除锁定时其他应用立即采集。安装 Python hidapi 后，在 firmware 目录先看状态。
+仅在获准测试的电脑和本人的 C3 首件上操作。先关闭所有可能已打开麦克风的程序，避免解除锁定时其他应用立即采集。安装 Python hidapi 后，在 firmware 目录先看状态。
 
 ```sh
 python -m pip install hidapi

@@ -41,7 +41,7 @@ glyph={
  "D":["04001021231404"],"E":["20000424","0212"],"F":["040020","0222"],
  "H":["0004","2024","0222"],"I":["0020","1014","0424"],"K":["0004","200224"],"L":["000424"],
  "M":["0400122024"],"N":["04002420"],"O":["0004242000"],"P":["0400202202"],
- "R":["0400202202","1224"],"S":["200002222404"],"T":["0020","1014"],
+ "3":["00202404","0212"],"R":["0400202202","1224"],"S":["200002222404"],"T":["0020","1014"],
  "U":["00042420"],"V":["001420"],"W":["0004122420"],"Y":["001220","1214"],
  "1":["011014","0424"],"2":["002022020424"],"/":["0420"],"X":["0024","2004"],"G":["200004242212"]
 }
@@ -62,14 +62,14 @@ def words(x,y,s,h=2.45,t=.44):
 
 def stand():
     # Cartesian XY footprint of the stand. The near edge is -Y.
-    base=extrude(rect(-40,-25,40,25,6),0,4.0)
+    base=extrude(rect(-40,-38,40,25,6),0,4.0)
     rail=extrude(rect(-40,-5,40,14,3),3.5,12.2)
     slot=M.cube((84,SLOT,25)).translate((-42,-SLOT/2,0)).rotate((-TILT,0,0)).translate((0,-5,FOOT))
     return (base+rail)-slot-extrude(words(0,19,"B E N C H L O O P",3.0,.55),3.45,4.1)
 
 
 def assembly_transform(shape):
-    return shape.translate((-50,80,.8)).rotate((90-TILT,0,0)).translate((0,-5,FOOT))
+    return shape.translate((-50,138,.8)).rotate((90-TILT,0,0)).translate((0,-5,FOOT))
 
 
 def write(name,obj,output=here):

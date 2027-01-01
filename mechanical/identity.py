@@ -89,7 +89,7 @@ def svg(items):
     return "".join(f'<path fill="{COLOR[k]}" fill-rule="evenodd" d="{path(g)}"/>' for k,g in items)
 
 
-def export(items,output=HERE,revision="C2"):
+def export(items,output=HERE,revision="C3"):
     """Print at 100% from a vector PDF. The PNG renders use tinted resin or paint."""
     import cairosvg
     artwork=svg(items)
@@ -101,7 +101,7 @@ def export(items,output=HERE,revision="C2"):
     def label(x,y,size,text):
         page.append(f'<text x="{x}" y="{y}" font-family="DejaVu Sans,sans-serif" font-size="{size}" fill="#173a39">{text}</text>')
     label(18,19,4.6,f"XIAOXING   /   NOD D1 {revision}      •      Yi Shi")
-    label(18,27,3,"Optional clear decals. Print at actual size. Cut around the artwork, never across a port.")
+    label(18,27,3,"Upper 80 mm only. Print at actual size. Cut around the artwork, never across a port.")
     for j in range(2):
         y=36+j*94
         page.append(f'<g transform="translate(22,{y})">{artwork}</g>')

@@ -9,11 +9,11 @@ root=Path(__file__).resolve().parents[1]
 kits=root/"kits"
 jobs=[
     ("Nod-fascia.stl",1,"opaque fine resin","Front face"),
-    ("Nod-stand.stl",1,"opaque resin","Desktop stand / optional with M2"),
+    ("Nod-stand.stl",1,"opaque resin","Desktop stand / optional with M3"),
     ("Nod-lens.stl",4,"clear frosted resin","Independent indicator lenses / optional"),
     ("Nod-bar.stl",1,"clear frosted resin","RGB light guide / optional"),
-    ("Nod-M2-keeper.stl",1,"tough insulating resin","Magnetic back, internal retainer"),
-    ("Nod-M2-shell.stl",1,"tough insulating resin","Magnetic back, outer shell"),
+    ("Nod-M3-keeper.stl",1,"tough insulating resin","Magnetic back, internal retainer"),
+    ("Nod-M3-shell.stl",1,"tough insulating resin","Magnetic back, outer shell"),
 ]
 
 
@@ -37,11 +37,11 @@ if __name__=="__main__":
     w=csv.writer(rows)
     w.writerow(["STL (mm, scale 100%)","Quantity","Suggested material","Use"])
     w.writerows(jobs)
-    fab={p:(root/"manufacturing"/p).read_bytes() for p in ("BL-D1-C2-Gerber.zip","BL-D1-BOM.csv","BL-D1-CPL.csv")}
-    fab["ORDER-C2.txt"]=(root/"docs/ORDER-C2.txt").read_bytes()
+    fab={p:(root/"manufacturing"/p).read_bytes() for p in ("BL-D1-C3-Gerber.zip","BL-D1-BOM.csv","BL-D1-CPL.csv")}
+    fab["ORDER-C3.txt"]=(root/"docs/ORDER-C3.txt").read_bytes()
     solid={p:(root/"mechanical"/p).read_bytes() for p,_,_,_ in jobs}
     solid["Nod-diffuser.svg"]=(root/"mechanical/Nod-diffuser.svg").read_bytes()
     solid["PRINT.csv"]=rows.getvalue().encode("utf-8-sig")
-    codes=make("Nod-C2-JLC.zip",fab)+make("Nod-C2-M2-print.zip",solid)
+    codes=make("Nod-C3-JLC.zip",fab)+make("Nod-C3-M3-print.zip",solid)
     (kits/"SHA256SUMS").write_bytes(codes.encode("ascii"))
     print(codes,end="")

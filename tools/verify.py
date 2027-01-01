@@ -15,7 +15,7 @@ from gerbonara.utils import MM
 base=Path(__file__).resolve().parents[1]
 root=base/"hardware"
 jlc=base/"manufacturing"
-placements,types,apertures,drill_count,testpoints=284,36,811,692,25
+placements,types,apertures,drill_count,testpoints=330,46,959,1013,25
 name="BL-D1"
 cfg=json.loads((root/"board.json").read_text(encoding="utf8"))
 parts=cfg["parts"]
@@ -63,7 +63,7 @@ def realnet():
     on("LRCLK","TP18.1","U3.18","U5.14")
     on("BOOT_N","TP21.1","U3.27")
     assert not any(ref.startswith("SW") for ref in parts)
-    assert cfg["rev"]=="C2"
+    assert cfg["rev"]=="C3"
     on("VBUS","R28.1","U11.8","TP2.1","J1.A4","J1.A9","J1.B4","J1.B9","C1.1","D1.5")
     on("V_IN","R28.2","U11.7","U1.1","U1.3","C2.1","TP24.1")
     assert len(nets["VBUS"])==9 and len(nets["V_IN"])==7
@@ -82,16 +82,50 @@ def realnet():
     def uf(r):
         v=parts[r]["value"]
         return float(v[:-2])*{"nF":.001,"uF":1}[v[-2:]]
-    assert len(caps)==21 and abs(sum(uf(r) for r in caps)-43.3)<1e-5
+    assert len(caps)==25 and abs(sum(uf(r) for r in caps)-44.5022)<1e-5
     for comp in netlist.findall("./components/comp"):
         ref=comp.get("ref")
         if ref in parts and parts[ref].get("lcsc"):
             assert comp.findtext("value")==parts[ref]["value"],ref
             assert comp.findtext("fields/field[@name='LCSC']")==parts[ref]["lcsc"],ref
             assert comp.findtext("footprint")==parts[ref]["fp"],ref
-    out("PASS TPS22917, 2.2 nF CT to V_IN, +3V3 nominal 43.3 uF incl. 12.2 uF local; schematic values and purchasing IDs")
+    out("PASS TPS22917, 2.2 nF CT to V_IN, +3V3 including CT 44.5022 uF incl. 12.2 uF local; schematic values and purchasing IDs")
     on("AUX_SDA","U3.4","U8.41","U9.7","U10.1","U11.3","TP22.1","R30.2")
     on("AUX_SCL","U3.5","U8.42","U9.8","U10.2","U11.4","TP23.1","R31.2")
+    on("AUX_SCL","U12.13")
+    on("AUX_SDA","U12.14")
+    on("GND","U12.1","U12.2","U12.3","U12.6","U12.7","C29.2","C30.2")
+    on("+3V3","U12.5","U12.8","U12.12","C29.1","C30.1","U13.1","C32.2")
+    on("EP_EN","U13.3","U3.28","R33.1")
+    on("RGB_EN","U14.3","U3.29","R38.1")
+    on("GND","R33.2","R38.2","R35.2","R36.2","R37.2","R40.2","U15.1","U15.3")
+    on("+5V","U14.1","C45.2")
+    on("EP_VCC","U13.6","U13.5","C42.1","L2.2","C33.2","R34.2")
+    for i,n in enumerate("EP_BUSY EP_RST EP_DC EP_CS EP_CLK EP_SDI".split()):
+        on(n,"U3."+str(7+i))
+    for flex,n in enumerate("- QGATE QRET - VSH2 - - GND EP_BUSY EP_RST EP_DC EP_CS EP_CLK EP_SDI EP_VCC EP_VCC GND EP_VDD EP_VPP VSH1 HV_P EP_VSL HV_N VCOM".split(),1):
+        lead="J2."+str(25-flex)
+        if n=="-":
+            assert any(name.startswith("unconnected-") and ("J2",str(25-flex)) in pins for name,pins in nets.items())
+        else:on(n,lead)
+    on("QSW","Q1.3","L2.1","C43.2","D8.2")
+    on("QGATE","Q1.1","R37.1")
+    on("QRET","Q1.2","R36.1")
+    on("PUMP","C43.1","D6.2","D7.1")
+    on("GND","D6.1")
+    on("HV_P","D8.1","C38.1")
+    on("HV_N","D7.2","C40.1")
+    on("RGB_IN","U3.32","R39.1")
+    on("RGB_A","R39.2","R40.1","U15.2")
+    on("RGB_5V","U14.5","U14.6","U15.5")
+    on("RGB_Y","U15.4","R41.1")
+    for i in range(4):
+        dev=f"D{313+i}"
+        assert parts[dev]["lcsc"]=="C5149201"
+        on("RGB_5V",dev+".3",f"C{48+i}.1")
+        on("GND",dev+".1",f"C{48+i}.2")
+        on(f"DIN_{i+1}",dev+".2",f"D{312+i}.4" if i else "R41.2")
+    out("PASS IMU I2C mode, all 24 flex pins, boost polarity, two switched rails and 4 reverse RGBs in order")
     on("IR_K","U9.2","U9.5")
     on("BAR_I","R29.1","U8.40")
     on("BAR_EN","U8.36","R32.1","TP25.1","U3.6")
@@ -130,7 +164,7 @@ def realnet():
 
 def check_process(job,pcb):
     g=job["GeneralSpecs"]
-    assert g["ProjectId"]["Revision"]=="C2" and g["LayerNumber"]==4
+    assert g["ProjectId"]["Revision"]=="C3" and g["LayerNumber"]==4
     assert g["BoardThickness"]==1.6 and g["Finish"]=="ENIG" and g["ImpedanceControlled"]
     mat=job["MaterialStackup"]
     assert [(r["Name"],r["Thickness"]) for r in mat if r["Type"]=="Copper"]==[
@@ -181,19 +215,26 @@ def verify():
         files={f.suffix:f for f in tmp.iterdir() if f.suffix!=".drl"}
         assert {".gtl",".g1",".g2",".gbl",".gts",".gbs",".gtp",".gbp",".gto",".gbo",".gm1",".gbrjob"}==set(files)
         check_process(json.loads(files[".gbrjob"].read_text()),(root/"BL-D1.kicad_pcb").read_text(encoding="utf8"))
-        out("PASS C2 job: ENIG, green/white, 1.6 mm 3313, 35/15.2/15.2/35 um copper; KiCad fill + cap on")
+        out("PASS C3 job: ENIG, green/white, 1.6 mm 3313, 35/15.2/15.2/35 um copper; KiCad fill + cap on")
         for ext,f in files.items():
             if ext==".gbrjob":continue
-            assert ",C2*%" in f.read_text()[:400],ext
+            assert ",C3*%" in f.read_text()[:400],ext
             layer=GerberFile.open(f)
             if ext==".gbp":assert not layer.objects
             else:assert layer.objects
             if ext==".gm1":
-                assert len(layer.objects)==8
+                assert len(layer.objects)==40
+                for x in (14,38,62,86):
+                    group=[item for item in layer.objects if abs(item.x1-50-x)<2 and abs(item.y1+166.5)<2]
+                    assert len(group)==8 and sum(hasattr(item,"cx") for item in group)==4
+                    assert all(sum(math.hypot(a.x1-b.x2,a.y1-b.y2)<.001 for b in group)+
+                               sum(math.hypot(a.x1-b.x1,a.y1-b.y1)<.001 for b in group)==2 for a in group)
+                    assert {round(abs(g.x1-50-x),3) for g in group}=={1.35,1.85}
+                    assert {round(abs(g.y1+166.5),3) for g in group}=={1.15,1.65}
                 a,b=layer.bounding_box(unit=MM)
-                assert abs(b[0]-a[0]-100.05)<1e-4 and abs(b[1]-a[1]-80.05)<1e-4
+                assert abs(b[0]-a[0]-100.05)<1e-4 and abs(b[1]-a[1]-138.05)<1e-4
             if ext==".gtp":assert len(layer.objects)==apertures
-        out("PASS Gerber decode, 4 copper layers, 100 x 80 mm at edge centreline, 4 corner arcs, 0 bottom paste")
+        out("PASS Gerber decode, 4 copper layers, 100 x 138 mm at edge centreline, 4 corner arcs, 4 reverse-light slots, 0 bottom paste")
         paste=defaultdict(list)
         owner=None
         for line in files[".gtp"].read_text().splitlines():
@@ -222,6 +263,15 @@ def verify():
         for i in range(301,313):
             rotations[f"D{i}"]=270
             pads[f"D{i}"]=[(-1.5,-.7),(-1.5,.7),(1.5,-.7),(1.5,.7)]
+        rotations.update(U12=0,U13=180,U14=180,U15=180,Q1=0,J2=270,D6=180,D7=0,D8=0)
+        pads.update(U12=[(-1.25,-.75),(-.5,1),(1.25,.75),(.5,-1)],
+                    Q1=[(1,.95),(1,-.95),(-1,0)],U15=[(1.14,.95),(-1.14,.95),(1.14,-.95)],
+                    J2=[(5.75-.5*j,1.775) for j in range(24)]+[(7.4,-1.375),(-7.4,-1.375)])
+        for i in [13,14]:pads[f"U{i}"]=[(x,y) for x in [-1.14,1.14] for y in [-.95,0,.95]]
+        for i in [6,7,8]:pads[f"D{i}"]=[(1.65,0),(-1.65,0)]
+        for i in range(313,317):
+            rotations[f"D{i}"]=180
+            pads[f"D{i}"]=[(x,y) for x in [-2.875,2.875] for y in [-.75,.75]]
         assert len(paste["U8"])==48 and len(paste["U10"])==4
         for i in (-.6,.6):
             for j in (-.6,.6):
@@ -229,13 +279,13 @@ def verify():
         for row in cpl:
             ref=row["Designator"]
             x,y=exact(row)
-            assert 50<x<150 and -120<y< -40
+            assert 50<x<150 and -178<y< -40
             angle=float(row["Rotation"])
             if ref in rotations: assert angle==rotations[ref]
             if ref=="C3":assert (x,y,angle)==(59,-78.1,180)
             # Independent of the library's centroid convention, every two-pad
             # passive must straddle the pick point on the expected axis.
-            if ref.startswith(("C","R")) or ref=="L1":
+            if ref.startswith(("C","R")) or ref in {"L1","L2"}:
                 a,b=paste[ref]
                 assert abs(a[0]+b[0]-2*x)<.001 and abs(a[1]+b[1]-2*y)<.001,ref
                 assert abs(a[0]-b[0])<.001 if angle%180 else abs(a[1]-b[1])<.001,ref
@@ -254,8 +304,8 @@ def verify():
                 warnings.filterwarnings("ignore",message=r'.*G90 header statement found after end of header.*',category=SyntaxWarning)
                 drills=ExcellonFile.open(f)
             if "NPTH" in f.name:
-                assert len(drills.objects)==6
-                for x,y in [(4.5,4.5),(95.5,4.5),(4.5,75.5),(95.5,75.5)]:
+                assert len(drills.objects)==8
+                for x,y in [(4.5,4.5),(95.5,4.5),(4.5,75.5),(95.5,75.5),(4.5,133.5),(95.5,133.5)]:
                     assert any(abs(o.x-50-x)<.001 and abs(o.y+40+y)<.001 and abs(o.tool.diameter-3.2)<.001 for o in drills.objects)
             else:
                 count=Counter(round(o.tool.diameter,2) for o in drills.objects)
@@ -266,7 +316,7 @@ def verify():
                 thermal.append((52,59.65,1.225,4))
                 for x,y,h,n in thermal:
                     assert sum(abs(a-x)<h and abs(z-y)<h for a,z in vias)==n
-                out(f"PASS {count[.3]} plated 0.30 mm holes (all ViaDrill, {sum(t[-1] for t in thermal)} thermal, POFV required), 4 connector slots, {testpoints} probe holes and 6 unplated holes")
+                out(f"PASS {count[.3]} plated 0.30 mm holes (all ViaDrill, {sum(t[-1] for t in thermal)} thermal, POFV required), 4 connector slots, {testpoints} probe holes and 8 unplated holes")
     out("PASS KiCad ERC, DRC, unconnected pads and footprint parity all zero")
     out("LIMIT No stock reservation, factory DFM, assembly, acoustic or physical USB test.")
     (root/"release-check.txt").write_text("\n".join(checks)+"\n",encoding="utf8")

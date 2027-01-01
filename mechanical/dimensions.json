@@ -1,5 +1,5 @@
 {
-  "revision": "C2",
+  "revision": "C3",
   "name": "石佚  ·  YI SHI",
   "mechanical_controls": 0,
   "screen": {
@@ -44,7 +44,41 @@
     },
     "limits": "Aperture and coverage only. Contrast, bleed, brightness and off-axis legibility are unmeasured."
   },
+  "epd": {
+    "top_left_mm": [
+      25.5,
+      93.0
+    ],
+    "size_mm": [
+      59.2,
+      29.2,
+      1
+    ],
+    "nominal_shim_mm": 0.65,
+    "window_mm": [
+      30,
+      93.3,
+      85.5,
+      121.9
+    ]
+  },
+  "nfc": {
+    "centre_mm": [
+      13.3,
+      107.4
+    ],
+    "radius_mm": 11.55,
+    "depth_mm": 0.7,
+    "label_diameter_mm": 22
+  },
   "nominal_intersections_mm3": {
+    "glass_pcb": 0.0,
+    "flex_pcb": 0.0,
+    "display_face": 0.0,
+    "display_stand": 0.0,
+    "nfc_face": 0.0,
+    "nfc_electronics": 0.0,
+    "viewing_axis": 0.0,
     "pcb_vs_fascia": 0.0,
     "plug_vs_fascia": 0.0,
     "fascia_vs_stand": 0.0,
@@ -70,7 +104,7 @@
   },
   "card_mm": [
     74,
-    106,
+    164,
     0.8
   ],
   "card_tilt_deg": 12.0,
@@ -79,21 +113,21 @@
   "stand": {
     "mm": [
       80.0,
-      50.0,
+      63.0,
       13.5
     ],
-    "cm3": 30.691,
-    "triangles": 2204,
+    "cm3": 34.851,
+    "triangles": 2194,
     "watertight": true
   },
   "fascia": {
     "mm": [
       100.0,
-      80.0,
+      138.0,
       7.25
     ],
-    "cm3": 15.044,
-    "triangles": 61968,
+    "cm3": 22.1,
+    "triangles": 64830,
     "watertight": true
   },
   "bar": {

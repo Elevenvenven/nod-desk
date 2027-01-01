@@ -1,4 +1,4 @@
-"""Regenerate the C2 manufacturing set with KiCad 10 from the current design."""
+"""Regenerate the C3 manufacturing set with KiCad 10 from the current design."""
 import csv
 import json
 from pathlib import Path
@@ -15,14 +15,14 @@ LAYER_LIST = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen
 # Placement library offsets in machine coordinates (X right, Y up), in mm.
 # Only valid for these footprints, part numbers and board rotations.
 OFFSET = {"J1": (1.571, 0), "U3": (0, -3.62)}
-TURN = {"D1": 270, "U1": 180, "U2": 180, "U5": 270, "U6": 270, "U7": 270,
+TURN = {"Q1":180, "U13":180, "U14":180, "U15":180, "D1": 270, "U1": 180, "U2": 180, "U5": 270, "U6": 270, "U7": 270,
         "U8": 270, "U9": 90, "U11": 270, **{f"D{i}": 270 for i in range(301, 313)}}
 
 
 def placements(tmp, out):
     cfg = json.loads((HW/"board.json").read_text(encoding="utf8"))
-    if cfg["rev"] != "C2":
-        raise ValueError("Use this export profile only for C2")
+    if cfg["rev"] != "C3":
+        raise ValueError("Use this export profile only for C3")
     with (tmp/"pos.csv").open(encoding="utf-8-sig", newline="") as f:
         pos = {r["Ref"]: r for r in csv.DictReader(f)}
     groups = {}
@@ -86,7 +86,7 @@ def export():
         cli("pcb","export","pos","--format","csv","--side","both","--units","mm",
             "--exclude-dnp","-o",str(tmp/"pos.csv"),PCB)
         placements(tmp, out)
-        with ZipFile(out/"BL-D1-C2-Gerber.zip","w",ZIP_DEFLATED) as z:
+        with ZipFile(out/"BL-D1-C3-Gerber.zip","w",ZIP_DEFLATED) as z:
             for layer in sorted(folder.iterdir()):
                 z.write(layer,layer.name)
         target = ROOT/"manufacturing"
